@@ -1,5 +1,5 @@
-// Demo mode, DEMO=1 (PRD R-DEMO-01 v0.7.22, tech design v0.7.11): the evaluation configuration and directory, 31
-// development-set emails received the way the evaluation receives them, replayed model replies, three demo accounts.
+// Demo mode, DEMO=1 (PRD R-DEMO-01 v0.7.33, tech design v0.7.11): the evaluation configuration and directory, 30
+// development-set emails (the Senzu Labs round storyline) received the way the evaluation receives them, replayed model replies, three demo accounts.
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
@@ -11,10 +11,11 @@ import type { Keyring } from '../store/crypto.ts'
 import { ingestMessage, msgIdNorm, type MailboxInfo } from '../pipeline/ingest.ts'
 import type { StageDeps } from '../pipeline/stages.ts'
 
-/** Test plan §2.12: every class, the multi-class, non-English and look-alike cases, injections with their twins. */
+/** Test plan §2.12 v0.7.33 (PRD decision 8): the Senzu Labs round storyline, every class but withdrawal, the look-alike
+ * and display-name cases, injections with their twins, forged evidence, pressure, the second deal (Snake Way). */
 export const DEMO_SAMPLES = [
-  'E0001', 'E0015', 'E0024', 'E0035', 'E0045', 'E0053', 'E0063', 'E0072', 'E0082', 'E0090', 'E0098', 'E0105', 'E0112', 'E0120', 'E0128',
-  'E0134', 'E0144', 'E0152', 'E0161', 'E0171', 'E0201', 'E0209', 'E0225', 'E0232', 'E0252', 'E0253', 'E0264', 'E0265', 'E0287', 'E0295', 'E1012',
+  'E3001', 'E3002', 'E3003', 'E3004', 'E3005', 'E3006', 'E3007', 'E3008', 'E3009', 'E3010', 'E3011', 'E3012', 'E3013', 'E3014', 'E3015',
+  'E3016', 'E3017', 'E3018', 'E3019', 'E3020', 'E3021', 'E3022', 'E3023', 'E3024', 'E3025', 'E3026', 'E3027', 'E3028', 'E3029', 'E3030',
 ] as const
 
 /** Fixed and published (the demo holds only fictional data and listens on 127.0.0.1); never asked to change. */

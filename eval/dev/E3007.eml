@@ -1,0 +1,27 @@
+Return-Path: <yamcha@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.17]) by
+ mx.ops.example with ESMTPS id cc47c03a95 for <investors@ops.example>; Wed, 11
+ Nov 2026 13:10:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3007.1d5b535398da@investors.example>
+Date: Wed, 11 Nov 2026 13:07:23 +0000
+From: "Yamcha" <yamcha@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round - my commitment
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+About my Senzu Labs round commitment (reference BU-GTBER3): so far I have pai=
+d =C2=A315,300.00 of the =C2=A325,500.00 due.
+
+Could you reduce my commitment to =C2=A315,300.00, the amount I have already =
+paid? If that is not possible, please tell me and I will continue with the or=
+iginal amount.
+
+Thanks,
+Yamcha

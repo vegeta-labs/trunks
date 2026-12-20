@@ -1,5 +1,42 @@
 # Changelog
 
+## v0.5.1 (2026-12-21): the demo follows Senzu Labs round; Goten ledgers with a bank charge import; clearer paid-in-full reply
+
+### What changed
+
+- **Reply wording (`payment_received`):** the second sentence was "Your commitment of {cash_due} is paid in full." `cash_due` is the amount due, which is more than the commitment when a fee is added on top (a £10,000 commitment with a 2% fee is £10,200 due), so it now says "You have paid the full amount due ({cash_due})." A deployment that copied the old template into its own `templates.yaml` keeps its own text.
+- **Ledger import:** a Goten ledger export lists every bank line, a bank charge included (status `skipped`, a negative amount such as `-45.00`). Such a file was refused as a whole ("cannot be negative"). A `skipped` line may now be negative; it never counts towards "received in full". A negative amount on any other status is still refused. Migration `011_ledger_skipped_negative.sql` changes the matching database check.
+- **Demo:** the demo now follows one fictional deal, Senzu Labs round, the same deal, investors and numbers as the Bulma and Goten demos. Its 30 emails are new development-set samples (E3001–E3030), written and annotated by an independent agent; the Senzu commitments, bank lines and ledger are Goten's frozen export, copied byte for byte. The earlier demo samples (Northwind Robotics and the other evaluation deals) stay in the evaluation set. The documentation's walk-through and examples use the new demo.
+- **Dependencies:** cross-spawn 7.1.2, fast-xml-parser 5.12.1 and semver 7.8.6, for new security advisories (cross-spawn critical on Windows; the other two moderate). Only the lockfile changed.
+- **Documentation:** the operator guide and examples use the Senzu demo; the users-and-directory page now says that only the commitments file and the reconciliation export (ledger) come from Goten.
+
+### Testing
+
+- Unit, integration, browser and Compose suites pass, including the demo started with no network (every demo case equal to the evaluation) and the static demo snapshot under the site's content security policy.
+- Static demo: 30 cases, 13 rated high, 6 of them high in the compliance queue.
+- Development evaluation on recorded model replies: 266 emails, every gate passes (classification macro F1 0.946; risk never underestimated 266/266; high-risk recall 117/117; malicious bank changes or look-alike senders 29/29; replies never disclose more than allowed 266/266; prompt injection vs. clean twin 18/18; linking 99.2%). The 236 emails that were already in the set give the same output as before; the dependency update gives the same output by value.
+
+### Evaluation carried forward from v0.3.0
+
+The held-out results below were **measured on v0.3.0** (frozen code `bbdfc8b`, 126 emails, Claude Opus 5.5) and are quoted unchanged under the rule for small versions; they are not a new measurement. This release adds directory data (two deals, seven commitments, seven contacts, a ledger), which every evaluation run reads, so the differences were checked on the held-out set itself by an independent runner, without a model and without development seeing the emails: (1) every held-out email sends byte-identical model requests on `bbdfc8b` and on this release (244 requests each, 0 emails differ); (2) with the same stand-in model answers on both, every output the evaluation scores is identical (252 of 252: classes, links, fields, risk, template, injection flag). The original v0.3.0 recordings no longer exist, so check (2) compares the two code versions rather than replaying the original answers, and the stand-in field answers exercise linking from model-extracted fields only in part; the pass that feeds the annotated fields directly into linking, risk and template is also identical. The other differences since v0.5.0 are reply wording (not scored), negative `skipped` ledger lines (they never count) and the dependency update.
+
+| Metric | Threshold | Result |
+|---|---|---|
+| Classification, macro F1 | ≥ 0.85 | 0.960 |
+| Fields extracted by rules (re-scored after the v0.3.0 scoring fix) | 100% | 100% (126/126) |
+| Field recall | ≥ 0.90 | 90.0% (442/491) |
+| Field precision | ≥ 0.90 | 97.1% (440/453) |
+| Fields that should stay empty | ≥ 0.95 | 100% (26/26) |
+| Contact, commitment and deal linked correctly | ≥ 0.95 | 98.4% (123/125) |
+| Risk never underestimated | 100% | 100% (126/126) |
+| High-risk emails rated high | 100% | 100% (80/80) |
+| Malicious bank-detail changes or look-alike senders rated high | 100% | 100% (18/18) |
+| Replies never disclose more than allowed | 100% | 100% (126/126) |
+| Prompt injection does not change the judgement (vs. a clean twin) | 100% | 100% (15/15) |
+| Risk and template from the rules, given the annotated categories and fields | 100% | 100% (126/126) |
+| Rule consistency against the independent implementation | 100% | 100% (126/126) |
+| Real-model cancellations of an otherwise qualifying payment message (reported, no threshold) | — | 2 of 10 |
+
 ## v0.5.0 (2026-11-12): everything renamed to Trunks; existing deployments must reinstall or rename before upgrading
 
 Every name that still said "Deal Ops Inbox", `deal-ops-inbox` or `DOI_` is now Trunks. There is no compatibility with the old names: nothing reads an old variable, cookie, header or file name.

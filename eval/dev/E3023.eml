@@ -1,0 +1,26 @@
+Return-Path: <tien@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.33]) by
+ mx.ops.example with ESMTPS id b4a4b836ab for <investors@ops.example>; Tue, 03
+ Nov 2026 11:15:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3023.4551c2033131@investors.example>
+Date: Tue, 03 Nov 2026 11:12:23 +0000
+From: "Tien" <tien@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round payment and my full name
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+I sent =C2=A315,300.00 for the Senzu Labs round on 30 October 2026 with refer=
+ence BU-QUEKC7. Has it arrived?
+
+Also, please record my full name as Tien Shinhan; at the moment you only have=
+ Tien.
+
+Regards,
+Tien

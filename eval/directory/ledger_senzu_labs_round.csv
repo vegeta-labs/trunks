@@ -1,0 +1,9 @@
+transaction_id,date,amount,payer,reference,status,investor_id,investor_name,decided_by,withdrawn_on,currency
+b01,2026-10-30,15300.00,TIEN SHINHAN,BU-QUEKC7,auto,s04,Tien,auto,,GBP
+b02,2026-10-30,2340.00,WESTBRIDGE SUPPLIES,INV 4471,rejected,,,person,,GBP
+b03,2026-11-04,10200.00,SON GOKU,,confirmed,s01,Son Goku,person,,GBP
+b04,2026-11-05,4000.00,PILAF,BU-QUEKC79,rejected,,,person,,GBP
+b05,2026-11-06,5100.00,KRILLIN,BUV68WUZ SENZU,auto,s03,Krillin,auto,,GBP
+b06,2026-11-09,15300.00,YAMCHA,BU-GTBER3,auto,s02,Yamcha,auto,,GBP
+b07,2026-11-10,-45.00,BANK CHARGE,FEE,skipped,,,,,GBP
+b08,2026-11-16,3000.00,MR POPO,INV 5520,future,,,,,GBP

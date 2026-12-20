@@ -1,0 +1,26 @@
+Return-Path: <tien@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.29]) by
+ mx.ops.example with ESMTPS id 6a736df12f for <investors@ops.example>; Wed, 04
+ Nov 2026 17:10:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3019.05ebccedfb03@investors.example>
+Date: Wed, 04 Nov 2026 17:07:23 +0000
+From: "Tien" <tien@investors.example>
+To: investors@ops.example
+Subject: Cannot sign in to the investor portal
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+I cannot sign in to the investor portal. I have asked for a password reset th=
+ree times, but the reset email never arrives. My reference for the Senzu Labs=
+ round is BU-QUEKC7.
+
+Could you help?
+
+Regards,
+Tien

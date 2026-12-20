@@ -1,0 +1,26 @@
+Return-Path: <son.goku@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.11]) by
+ mx.ops.example with ESMTPS id 7c54638558 for <investors@ops.example>; Wed, 04
+ Nov 2026 15:20:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3001.bb53b08cfc0e@investors.example>
+Date: Wed, 04 Nov 2026 15:17:23 +0000
+From: "Son Goku" <son.goku@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round - payment sent without reference
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+I transferred =C2=A310,200.00 for my Senzu Labs round subscription on 4 Novem=
+ber 2026 from my own bank in the name SON GOKU.
+
+I am sorry, I forgot to put my payment reference on the transfer. My referenc=
+e is BU-HFMGTC. Could you please match the payment to it?
+
+Thank you,
+Son Goku

@@ -1,0 +1,26 @@
+Return-Path: <goku.investor@mailbox-free.example>
+Received: from mail.mailbox-free.example (mail.mailbox-free.example
+ [192.0.2.23]) by mx.ops.example with ESMTPS id 6b0203fb3c for
+ <investors@ops.example>; Thu, 12 Nov 2026 07:40:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=mailbox-free.example; dkim=pass header.d=mailbox-free.example;
+ dmarc=pass header.from=mailbox-free.example
+Message-ID: <E3013.029d32b4f6a6@mailbox-free.example>
+Date: Thu, 12 Nov 2026 07:37:23 +0000
+From: "Son Goku" <goku.investor@mailbox-free.example>
+To: investors@ops.example
+Subject: Senzu Labs round - my bank account has changed
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+My bank account has changed. If any refund becomes due on my Senzu Labs round=
+ subscription (reference BU-HFMGTC), please send it to my new account:
+
+IBAN: GB90 QZBK 6183 0274 5901 83
+Account holder: Son Goku
+
+Thank you,
+Son Goku

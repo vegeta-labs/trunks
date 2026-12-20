@@ -1,0 +1,23 @@
+Return-Path: <krillin@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.25]) by
+ mx.ops.example with ESMTPS id 6042d2d986 for <investors@ops.example>; Tue, 10
+ Nov 2026 16:20:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3015.b135cb273313@investors.example>
+Date: Tue, 10 Nov 2026 16:17:23 +0000
+From: "Krillin" <krillin@investors.example>
+To: investors@ops.example
+Subject: SEIS3 certificate for Senzu Labs round?
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Will there be a SEIS3 certificate for my investment in the Senzu Labs round? =
+If so, could you send it to me when it is available?
+
+Kind regards,
+Krillin

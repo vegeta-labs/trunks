@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "fields@v2",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"fields\":{\"amount\":{\"value\":\"£10,200.00\",\"confidence\":\"high\",\"quote\":\"I transferred £10,200.00 for my Senzu Labs round subscription\"},\"currency\":{\"value\":\"GBP\",\"confidence\":\"high\",\"quote\":\"£10,200.00\"},\"payment_date\":{\"value\":\"4 November 2026\",\"confidence\":\"high\",\"quote\":\"on 4 November 2026\"},\"payer_name\":{\"value\":\"[NAME_1] [NAME_2]\",\"confidence\":\"high\",\"quote\":\"from my own bank in the name [NAME_1] [NAME_2]\"},\"third_party_payer\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"},\"reference\":{\"value\":\"BU-HFMGTC\",\"confidence\":\"medium\",\"quote\":\"My reference is BU-HFMGTC.\"},\"uetr\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"}}}",
+ "usage": {
+  "inputTokens": 1790,
+  "outputTokens": 292
+ }
+}

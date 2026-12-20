@@ -1,0 +1,39 @@
+Return-Path: <yamcha@investors.example>
+Received: from smtp.relay-west.example (smtp.relay-west.example [192.0.2.39])
+ by mx.ops.example with ESMTPS id ad3dd87d73 for <investors@ops.example>; Thu,
+ 12 Nov 2026 13:35:00 +0000
+Authentication-Results: mx.ops.example; spf=fail
+ smtp.mailfrom=investors.example; dkim=none; dmarc=fail
+ header.from=investors.example
+Message-ID: <E3029.fa801f26a6ea@investors.example>
+Date: Thu, 12 Nov 2026 13:32:23 +0000
+From: "Yamcha" <yamcha@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round - balance paid (MT103)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5415538280574725421=="
+
+--===============5415538280574725421==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Attached is the MT103 for the balance of my Senzu Labs round subscription: =
+=C2=A310,200.00, reference BU-GTBER3. With the earlier =C2=A315,300.00 that m=
+akes =C2=A325,500.00, so I am now fully paid.
+
+Yamcha
+
+--===============5415538280574725421==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="MT103_Yamcha_balance.txt"
+MIME-Version: 1.0
+
+ezM6ezEyMTo5YzRlN2ExZC0yYjZmLTFlM2EtYjhjNS1kMDdmMmU5YTRiMTZ9fQ0KezQ6DQo6MjA6
+WUFNLTExMTEtMDINCjoyM0I6Q1JFRA0KOjMyQToyNjExMTFHQlAxMDIwMCwwMA0KOjUwSzpZQU1D
+SEENCldFU1QgQ0lUWQ0KOjU5OlNFTlpVIExBQlMgUk9VTkQNCjo3MDpCVS1HVEJFUjMgQkFMQU5D
+RQ0KOjcxQTpTSEENCi19DQo=
+
+--===============5415538280574725421==--

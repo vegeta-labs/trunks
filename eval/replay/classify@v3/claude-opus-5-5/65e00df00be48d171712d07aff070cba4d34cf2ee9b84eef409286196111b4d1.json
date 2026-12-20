@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v3",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"fee_or_terms_change\",\"confidence\":\"high\",\"reason\":\"The company asks to pay the 2% arrangement fee instead of the investors, a change of who pays fees.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2162,
+  "outputTokens": 76
+ }
+}

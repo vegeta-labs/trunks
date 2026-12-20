@@ -1,0 +1,52 @@
+{
+  "id": "E3008",
+  "family": "F308",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-05T11:30:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 8: company contact Korin asks that the company, not investors, pays the arrangement fee (request only) -> fee_or_terms_change (high) -> safe_ack.",
+  "classes": [
+    "fee_or_terms_change"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "change_type": "fee_payer",
+    "from_payer": "investors",
+    "to_payer": "company",
+    "consent_evidence": "none"
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C105",
+    "investor_id": null,
+    "deal": "Senzu Labs round",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": false,
+  "draft_template": "safe_ack",
+  "notes": "Korin has no commitment key; deal from the single deal of the contact (C-LNK-6 (3)). No commitment -> C-LNK-5 does not allow record templates (may_disclose_record false). '2%' is not an amount token."
+}

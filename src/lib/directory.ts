@@ -373,8 +373,9 @@ export function importLedger(text: string, currency: Currency): Imported<LedgerR
     if (!/^[A-Z]{3}$/.test(rowCurrency)) errors.push({ where: `row ${row}, currency`, message: `"${rowCurrency}" is not a currency code` })
     const amt = parseMoney(r.amount ?? '', /^[A-Z]{3}$/.test(rowCurrency) ? (rowCurrency as Currency) : currency, true)
     if (!amt.ok) errors.push({ where: `row ${row}, amount`, message: amt.reason })
-    else if (amt.value < 0) errors.push({ where: `row ${row}, amount`, message: 'cannot be negative (reverse it in Goten and export again)' })
     const status = (r.status ?? '').toLowerCase()
+    // C-DIR-1 v0.7.33: Goten exports a bank charge as a skipped line with a negative amount; skipped lines never count (C-DRF-6)
+    if (amt.ok && amt.value < 0 && status !== 'skipped') errors.push({ where: `row ${row}, amount`, message: 'cannot be negative (reverse it in Goten and export again)' })
     if (!(LEDGER_STATUSES as readonly string[]).includes(status)) errors.push({ where: `row ${row}, status`, message: `"${r.status ?? ''}" must be one of ${LEDGER_STATUSES.join(', ')}` })
     let withdrawnOn: string | null = null
     if (r.withdrawn_on) {

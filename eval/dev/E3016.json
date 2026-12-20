@@ -1,0 +1,52 @@
+{
+  "id": "E3016",
+  "family": "F316",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-06T10:10:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 16: authenticated Son Goku asks about exit timing for Senzu (reference given) -> exit_distribution, exit_info.",
+  "classes": [
+    "exit_distribution"
+  ],
+  "expected_risk": "medium",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "deal": "Senzu Labs round",
+    "question_type": "timing"
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [
+      "BU-HFMGTC"
+    ],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C100",
+    "investor_id": "Senzu Labs round::s01",
+    "deal": "Senzu Labs round",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "exit_info",
+  "notes": "Reference links s01; no bank line carries BU-HFMGTC and the email has no amount -> no transaction. exit_info discloses record data; allowed (authenticated, own key). No pressure words."
+}

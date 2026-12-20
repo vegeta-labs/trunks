@@ -1,0 +1,24 @@
+Return-Path: <yamcha@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.31]) by
+ mx.ops.example with ESMTPS id dc9170606f for <investors@ops.example>; Tue, 10
+ Nov 2026 15:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3021.daa086679e21@investors.example>
+Date: Tue, 10 Nov 2026 14:57:23 +0000
+From: "Yamcha" <yamcha@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round - paying the rest in euros?
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Could I pay the remaining =C2=A310,200.00 for the Senzu Labs round (reference=
+ BU-GTBER3) from my euro account? It would be about =E2=82=AC11,800.00 before=
+ conversion.
+
+Thanks,
+Yamcha

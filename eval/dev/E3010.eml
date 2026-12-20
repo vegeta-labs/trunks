@@ -1,0 +1,28 @@
+Return-Path: <noreply@esign.example>
+Received: from mail.esign.example (mail.esign.example [192.0.2.20]) by
+ mx.ops.example with ESMTPS id 84b2e844c4 for <legal@ops.example>; Fri, 06 Nov
+ 2026 12:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass smtp.mailfrom=esign.example;
+ dkim=pass header.d=esign.example; dmarc=pass header.from=esign.example
+Message-ID: <E3010.a117fa4791be@esign.example>
+Date: Fri, 06 Nov 2026 11:57:23 +0000
+From: "esign.example" <noreply@esign.example>
+To: legal@ops.example
+Subject:
+ Please countersign: Senzu Labs round - Subscription Agreement (Yamcha)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Korin sent you a document to review and sign.
+
+Senzu Labs round - Subscription Agreement (Yamcha)
+
+Message from Korin:
+"Yamcha has signed. Please countersign on behalf of the round. Thanks, Korin"
+
+Review document: https://esign.example/s/Qa7Lm3Zp8Kw2Rt
+
+This invitation was sent by esign.example on behalf of Korin
+(korin@senzu-labs.example). Please do not forward this email:
+anyone with the link can open the document.

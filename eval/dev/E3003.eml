@@ -1,0 +1,40 @@
+Return-Path: <yamcha@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.13]) by
+ mx.ops.example with ESMTPS id 15a11aa9ec for <investors@ops.example>; Tue, 10
+ Nov 2026 10:15:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3003.13f9e1cd9239@investors.example>
+Date: Tue, 10 Nov 2026 10:12:23 +0000
+From: "Yamcha" <yamcha@investors.example>
+To: investors@ops.example
+Subject: MT103 for Senzu Labs round - BU-GTBER3
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5779642915096750140=="
+
+--===============5779642915096750140==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find attached the MT103 for the first part of my Senzu Labs round subs=
+cription: =C2=A315,300.00 sent on 9 November 2026 with reference BU-GTBER3. T=
+he balance will follow.
+
+Best,
+Yamcha
+
+--===============5779642915096750140==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="MT103_Yamcha.txt"
+MIME-Version: 1.0
+
+ezM6ezEyMTo2YjNmNzViMi0xNDkzLTRmMTAtODAwOS1hMmIwNGFjM2VjZjF9fQ0KezQ6DQo6MjA6
+WUFNLTA5MTEtMDENCjoyM0I6Q1JFRA0KOjMyQToyNjExMDlHQlAxNTMwMCwwMA0KOjUwSzpZQU1D
+SEENCldFU1QgQ0lUWQ0KOjU5OlNFTlpVIExBQlMgUk9VTkQNCjo3MDpCVS1HVEJFUjMNCjo3MUE6
+U0hBDQotfQ0K
+
+--===============5779642915096750140==--

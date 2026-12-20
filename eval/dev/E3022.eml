@@ -1,0 +1,25 @@
+Return-Path: <digest@kame-weekly.example>
+Received: from mail.kame-weekly.example (mail.kame-weekly.example
+ [192.0.2.32]) by mx.ops.example with ESMTPS id 600d9c4694 for
+ <investors@ops.example>; Thu, 05 Nov 2026 06:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=kame-weekly.example; dkim=pass header.d=kame-weekly.example;
+ dmarc=pass header.from=kame-weekly.example
+Message-ID: <E3022.92a05da7e10f@kame-weekly.example>
+Date: Thu, 05 Nov 2026 05:57:23 +0000
+From: "Kame House Weekly" <digest@kame-weekly.example>
+To: investors@ops.example
+Subject: Kame House Weekly: early-stage rounds this week
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Kame House Weekly
+
+This week: three seed rounds closed in logistics and food science, angel grou=
+ps keep using SPVs for small rounds, and Master Roshi on why founders should =
+read their term sheets twice.
+
+Read the full issue: https://kame-weekly.example/issues/45
+
+You receive this newsletter because you subscribed at kame-weekly.example.

@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v3",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"payment_query\",\"confidence\":\"high\",\"reason\":\"Sender says they sent £10,200 for the Senzu Labs round and asks whether it has arrived.\"},{\"class\":\"unreferenced_payment\",\"confidence\":\"high\",\"reason\":\"Sender states they left the reference off the transfer itself.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2166,
+  "outputTokens": 114
+ }
+}

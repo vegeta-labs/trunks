@@ -1,0 +1,39 @@
+Return-Path: <krillin@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.15]) by
+ mx.ops.example with ESMTPS id 92b3b11e80 for <investors@ops.example>; Mon, 09
+ Nov 2026 14:30:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3005.2e8107d6cc65@investors.example>
+Date: Mon, 09 Nov 2026 14:27:23 +0000
+From: "Krillin" <krillin@investors.example>
+To: investors@ops.example
+Subject: MT103 for Senzu Labs round - BU-V68WUZ
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5016949190506468454=="
+
+--===============5016949190506468454==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find attached the MT103 for my Senzu Labs round subscription (=C2=A35,=
+100.00, reference BU-V68WUZ).
+
+Kind regards,
+Krillin
+
+--===============5016949190506468454==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="MT103_Krillin.txt"
+MIME-Version: 1.0
+
+ezM6ezEyMTplZDJmNDQyYS03MDNlLTQxYTEtYWE0NC04YjgwYjM2Yjc1MTd9fQ0KezQ6DQo6MjA6
+S1JMLTA2MTEtMDENCjoyM0I6Q1JFRA0KOjMyQToyNjExMDZHQlA1MTAwLDAwDQo6NTBLOktSSUxM
+SU4NCktBTUUgSE9VU0UNCjo1OTovR0I3NlhYWFgwMDAwMDAwMDAwMDAwMA0KU0VOWlUgTEFCUyBS
+T1VORA0KOjcwOkJVLVY2OFdVWg0KOjcxQTpTSEENCi19DQo=
+
+--===============5016949190506468454==--

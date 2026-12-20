@@ -1,0 +1,23 @@
+Return-Path: <son.goku@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.26]) by
+ mx.ops.example with ESMTPS id 0e8d8cf008 for <investors@ops.example>; Fri, 06
+ Nov 2026 10:10:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3016.646d36ef7b8e@investors.example>
+Date: Fri, 06 Nov 2026 10:07:23 +0000
+From: "Son Goku" <son.goku@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round - exit timing
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+A question about my Senzu Labs round investment (reference BU-HFMGTC): is the=
+re any expected timeline for an exit or a distribution?
+
+Thanks,
+Son Goku

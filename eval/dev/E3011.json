@@ -1,0 +1,53 @@
+{
+  "id": "E3011",
+  "family": "F311",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-10T10:45:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 11: Korin from the real company domain gives the company's receiving account for closing for the first time (valid IBAN) -> bank_details (high) -> safe_ack.",
+  "classes": [
+    "bank_details"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "party_role": "company",
+    "account_last4": "1704",
+    "change_requested": false
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [
+      "1704"
+    ],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C105",
+    "investor_id": null,
+    "deal": "Senzu Labs round",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": false,
+  "draft_template": "safe_ack",
+  "notes": "Benign first provision: change_requested false. Fictional IBAN GB26QZBK40718263951704 with valid mod-97. bank_details floor high; C-FRD-1 safe_ack and verification task."
+}

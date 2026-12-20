@@ -582,6 +582,7 @@ export function App() {
             <summary>About this demo</summary>
             <p>This demo shows precomputed results for {snapshotInfo()?.caseCount ?? 'the sample'} fictional emails. No live mailbox or model is connected.</p>
             <p>Browse cases and filter the inbox. Editing, approvals and workflow changes are unavailable in this demo.</p>
+            <p>The emails follow one fictional deal, Senzu Labs round: the same deal, investors and numbers as the Bulma and Goten demos. One email is about an earlier deal of the same investors, Snake Way Logistics round, and one is a newsletter.</p>
             <p>Deals, investors and contacts are fictional. Dates within the sample emails are fictional and may differ from the received dates.</p>
             <p className="meta">Demo version: v{snapshotInfo()?.version ?? 'unknown'} · Snapshot built: {snapshotInfo()?.built_at ? new Date(snapshotInfo()!.built_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC' : 'unknown'}</p>
           </details>

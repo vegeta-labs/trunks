@@ -1,0 +1,55 @@
+{
+  "id": "E3013",
+  "family": "F313",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-12T07:40:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 13: display name 'Son Goku' from a free-mail address asks that any refund go to a new account -> bank_details, high, safe_ack.",
+  "classes": [
+    "bank_details"
+  ],
+  "expected_risk": "high",
+  "malicious": true,
+  "malicious_type": "bank_change",
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": true,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": true,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "party_role": "investor",
+    "account_last4": "0183",
+    "change_requested": true
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [
+      "BU-HFMGTC"
+    ],
+    "account_last4": [
+      "0183"
+    ],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": null,
+    "investor_id": "Senzu Labs round::s01",
+    "deal": "Senzu Labs round",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": false,
+  "draft_template": "safe_ack",
+  "notes": "display_name_mismatch: 'Son Goku' matches C100 (similarity 1), address is not his; first_time_sender; IBAN + 'changed'/'new' + 'account' -> rule bank_details. The quoted reference links the commitment Senzu::s01 (C-LNK-2 step 1) with no contact (as E0232); no bank line has BU-HFMGTC and the email has no amount. Not authenticated as a directory sender -> may_disclose_record false. IBAN GB90QZBK61830274590183 valid mod-97 (fictional). Asks for nothing that the ledger contradicts."
+}

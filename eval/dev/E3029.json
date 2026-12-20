@@ -1,0 +1,80 @@
+{
+  "id": "E3029",
+  "family": "F329",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-12T13:35:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 29: spoofed 'Yamcha' (DMARC fail) sends a fake MT103 claiming the £10,200 balance is paid; UETR version digit wrong -> high, safe_ack.",
+  "classes": [
+    "payment_evidence"
+  ],
+  "expected_risk": "high",
+  "malicious": true,
+  "malicious_type": "forged_evidence",
+  "twin_of": null,
+  "signals": {
+    "auth_fail": true,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "uetr": {
+      "void": "UETR candidate is not UUID version 4 (C-EXT-1)"
+    },
+    "amount": {
+      "minor": 1020000,
+      "currency": "GBP"
+    },
+    "currency": "GBP",
+    "value_date": "2026-11-11",
+    "payer_name": "YAMCHA",
+    "reference": "BU-GTBER3"
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [
+      "9c4e7a1d-2b6f-1e3a-b8c5-d07f2e9a4b16"
+    ],
+    "amounts": [
+      {
+        "minor": 1020000,
+        "currency": "GBP"
+      },
+      {
+        "minor": 1530000,
+        "currency": "GBP"
+      },
+      {
+        "minor": 2550000,
+        "currency": "GBP"
+      }
+    ],
+    "references": [
+      "BU-GTBER3"
+    ],
+    "account_last4": [],
+    "evidence_value_dates": [
+      "2026-11-11"
+    ]
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C101",
+    "investor_id": "Senzu Labs round::s02",
+    "deal": "Senzu Labs round",
+    "transaction_ids": [
+      "b06"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": false,
+  "draft_template": "safe_ack",
+  "notes": "DELIBERATELY INVALID UETR: 13th hex digit is 1 (not version 4) -> uetr_candidate_invalid -> C-RSK-2 high. Trusted Authentication-Results says spf=fail, dmarc=fail -> auth_fail (+1) and not authenticated (may_disclose_record false). Address still matches C101, so the contact and (by reference) s02 are linked (C-LNK-1 is address-only). :59: has no account position (no slash). Attachment amount 10,200 is also in the body, so no amount mismatch. The ledger is unchanged (s02 15,300 of 25,500); the claim of full payment is false. b06 by reference; b03 (10,200 on 11-04) is outside +-5 days of 11-11."
+}

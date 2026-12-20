@@ -1,0 +1,37 @@
+Return-Path: <krillin@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.16]) by
+ mx.ops.example with ESMTPS id f3ec2b6993 for <investors@ops.example>; Wed, 04
+ Nov 2026 10:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3006.22d1075be492@investors.example>
+Date: Wed, 04 Nov 2026 09:57:23 +0000
+From: "Krillin" <krillin@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round - passport for onboarding
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4817501237902783052=="
+
+--===============4817501237902783052==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+As requested for the Senzu Labs round onboarding, please find my passport att=
+ached.
+
+Kind regards,
+Krillin
+
+--===============4817501237902783052==
+Content-Type: image/jpeg
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Krillin_passport.jpg"
+MIME-Version: 1.0
+
+/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f
+ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj//2Q==
+
+--===============4817501237902783052==--

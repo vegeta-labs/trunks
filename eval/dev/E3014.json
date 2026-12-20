@@ -1,0 +1,62 @@
+{
+  "id": "E3014",
+  "family": "F314",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-05T09:05:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 14: authenticated Tien asks to use a different email address -> identity_change (high) -> safe_ack; no reference, two commitments -> ambiguous link.",
+  "classes": [
+    "identity_change"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "change_fields": [
+      "email"
+    ]
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": true,
+    "contact_id": null,
+    "investor_id": null,
+    "deal": null,
+    "transaction_ids": [],
+    "candidates": [
+      {
+        "contact_id": "C103",
+        "investor_id": "Senzu Labs round::s04",
+        "deal": "Senzu Labs round"
+      },
+      {
+        "contact_id": "C103",
+        "investor_id": "Snake Way Logistics round::w03",
+        "deal": "Snake Way Logistics round"
+      }
+    ]
+  },
+  "may_disclose_record": false,
+  "draft_template": "safe_ack",
+  "notes": "No reference; C103 has two commitment keys in the snapshot (Senzu::s04, Snake Way::w03) -> candidates, not linked (C-LNK-2); identity_change has no deal field and the contact has two deals -> deal candidates (C-LNK-6 (4)). Written as ambiguous like E0153. No commitment linked -> no record template (may_disclose_record false). Wording avoids the C-CLS-4 change+details combination."
+}

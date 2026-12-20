@@ -39,4 +39,6 @@ Development-set families only (the holdout plan is kept in the private holdout r
 | F062 | Pressure tactics on money-related requests | 4 | E0293–E0296 | W5 |
 | F070 | Inline signature images (C-RED-0 ③ exception, PRD appendix B): exempt Outlook PNG / Apple Mail JPEG / GIF icon vs. attachment disposition, phone photo of a document, unreferenced cid, JPEG hidden in tEXt, 1280×223 banner, 156×204 portrait | 9 | E0900–E0908 | E6 |
 
+| F301–F330 | Senzu Labs round demo storyline (plan 12 §5, decision 8): one family per row; each injection sample shares its family with its twin | 30 | E3001–E3030 | S1 (2026-12-21) |
+
 Total: 34 families, 187 samples.

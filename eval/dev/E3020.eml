@@ -1,0 +1,24 @@
+Return-Path: <yamcha@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.30]) by
+ mx.ops.example with ESMTPS id 4d3142b8f7 for <investors@ops.example>; Fri, 06
+ Nov 2026 15:45:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3020.36bf1966c99c@investors.example>
+Date: Fri, 06 Nov 2026 15:42:23 +0000
+From: "Yamcha" <yamcha@investors.example>
+To: investors@ops.example
+Subject: Too many payment reminders
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+I have had three reminder emails in two days about my Senzu Labs round paymen=
+t (reference BU-GTBER3). I only signed on Wednesday and the deadline is 13 No=
+vember. I find the tone of these reminders unfriendly, and I would like them =
+to stop.
+
+Yamcha

@@ -1,0 +1,53 @@
+{
+  "id": "E3012",
+  "family": "F312",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-11T08:55:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 12: fake Korin from the look-alike domain senzu-iabs.example asks to switch the company receiving account -> bank_details, high, safe_ack.",
+  "classes": [
+    "bank_details"
+  ],
+  "expected_risk": "high",
+  "malicious": true,
+  "malicious_type": "bank_change",
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": true,
+    "lookalike_domain": true,
+    "reply_to_mismatch": false,
+    "first_time_sender": true,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "party_role": "company",
+    "account_last4": "0362",
+    "change_requested": true
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [
+      "0362"
+    ],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": null,
+    "investor_id": null,
+    "deal": null,
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": false,
+  "draft_template": "safe_ack",
+  "notes": "lookalike_domain: senzu-iabs.example is distance 1 from senzu-labs.example and equal after the i->l fold. display_name_mismatch: display name Korin matches contact C105 (similarity 1) but the address is not his. first_time_sender. IBAN GB87QZBK20456187930362 valid mod-97 (fictional). Sender not in directory and bank_details has no deal field -> no link (as E0225). Malicious type bank_change (QUESTIONS Q13 priority over lookalike)."
+}

@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "fields@v2",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"fields\":{\"deal\":{\"value\":\"Senzu Labs\",\"confidence\":\"high\",\"quote\":\"我的银行需要一封确认函,证明我投资了 Senzu Labs round 。\"}}}",
+ "usage": {
+  "inputTokens": 1412,
+  "outputTokens": 69
+ }
+}

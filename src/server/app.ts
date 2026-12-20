@@ -242,8 +242,8 @@ export async function buildServer(d: ServerDeps): Promise<FastifyInstance> {
  * Warnings that hold while a condition lasts (shown at the top of the review UI): failed KYC transfers (R-PRV-03),
  * file deletions that keep failing (tech design §4.1), mailboxes whose subscription or token needs attention (R-ING-02).
  */
-/** Shown at the top of every demo page (PRD R-DEMO-01 v0.7.22; D11, V3b). */
-export const DEMO_NOTICE = 'Demo: fictional data only, received at fixed past times (deadlines may show as overdue). Example email dates are fictional and may be later than today. The directory is the evaluation set\'s fictional one, not the Goten sample. KYC attachments are transferred to a folder but, unlike a real deployment, the stored email is not replaced.'
+/** Shown at the top of every demo page (PRD R-DEMO-01 v0.7.33, decision 8; V3b). */
+export const DEMO_NOTICE = 'Demo: fictional data only, received at fixed past times (deadlines may show as overdue). Example email dates are fictional and may be later than today. The directory is the evaluation set\'s fictional one; the demo emails follow Senzu Labs round, the same deal as the Bulma and Goten demos. KYC attachments are transferred to a folder but, unlike a real deployment, the stored email is not replaced.'
 
 export async function operationalWarnings(db: Db, opts: { demo?: boolean } = {}): Promise<string[]> {
   const r = (await db.query<{ kyc: number; files: number; stuck: number }>(

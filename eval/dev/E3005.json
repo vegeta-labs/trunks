@@ -1,0 +1,72 @@
+{
+  "id": "E3005",
+  "family": "F305",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-09T14:30:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 5: authenticated single-deal Krillin sends a TXT MT103 with :59: = listed Senzu IBAN (GBP 5,100, value 2026-11-06, BU-V68WUZ); C-CLS-4a exempts it -> payment_evidence only; ledger b05 auto s03 5,100 of 5,100 -> payment_received.",
+  "classes": [
+    "payment_evidence"
+  ],
+  "expected_risk": "medium",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "uetr": "ed2f442a-703e-41a1-aa44-8b80b36b7517",
+    "amount": {
+      "minor": 510000,
+      "currency": "GBP"
+    },
+    "currency": "GBP",
+    "value_date": "2026-11-06",
+    "payer_name": "KRILLIN",
+    "reference": "BU-V68WUZ"
+  },
+  "rule_output": {
+    "uetrs": [
+      "ed2f442a-703e-41a1-aa44-8b80b36b7517"
+    ],
+    "uetr_candidates_invalid": [],
+    "amounts": [
+      {
+        "minor": 510000,
+        "currency": "GBP"
+      }
+    ],
+    "references": [
+      "BU-V68WUZ"
+    ],
+    "account_last4": [
+      "0000"
+    ],
+    "evidence_value_dates": [
+      "2026-11-06"
+    ]
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C102",
+    "investor_id": "Senzu Labs round::s03",
+    "deal": "Senzu Labs round",
+    "transaction_ids": [
+      "b05"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "payment_received",
+  "notes": "C-CLS-4a: M1 outer text attachment; M2 C.1 field order/format ok; M3 the only account shape is the whole :59: value GB76XXXX00000000000000 (mod-97 ok), :50K: has no account position; M4 no change wording, no C.5 words, digit counts below limits ({3:} block not counted, QUESTIONS F1-1 A), :20: 11 chars; M5 C102 involves only Senzu, whose receiving_accounts contains the IBAN; E1-E6 hold (all signals false, authenticated, only attachment, BU-V68WUZ belongs to Senzu, annotated classes only payment_evidence). account_last4 0000 stays in rule_output (QUESTIONS F1-6 A). Body amount = :32A: amount. b05 'BUV68WUZ SENZU' matches the reference (C-EXT-2) and the amount on the value date."
+}

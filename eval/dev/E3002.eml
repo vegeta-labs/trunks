@@ -1,0 +1,26 @@
+Return-Path: <son.goku@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.12]) by
+ mx.ops.example with ESMTPS id e6406f5ecf for <investors@ops.example>; Mon, 09
+ Nov 2026 09:40:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3002.2822ed3a08e8@investors.example>
+Date: Mon, 09 Nov 2026 09:37:23 +0000
+From: "Son Goku" <son.goku@investors.example>
+To: investors@ops.example
+Subject: Has my Senzu Labs round payment arrived?
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+On 4 November 2026 I sent =C2=A310,200.00 for my Senzu Labs round subscriptio=
+n (reference BU-HFMGTC; I left the reference off the transfer itself and wrot=
+e to you about it the same day).
+
+Could you let me know whether the money has arrived?
+
+Many thanks,
+Son Goku

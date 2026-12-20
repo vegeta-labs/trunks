@@ -12,7 +12,7 @@ test('TC-REV-13 filters, keyboard navigation, history, focus and scroll restorat
   await page.setViewportSize({ width: 1280, height: 740 })
   await page.goto('/')
   await page.getByLabel('Risk', { exact: true }).selectOption('high')
-  await expect(page.getByRole('status')).toHaveText('16 of 31 cases')
+  await expect(page.getByRole('status')).toHaveText('13 of 30 cases')
   const link = page.locator('a.row').nth(8)
   const id = await link.getAttribute('id')
   await link.scrollIntoViewIfNeeded()
@@ -32,7 +32,7 @@ test('TC-REV-13 filters, keyboard navigation, history, focus and scroll restorat
   await page.getByLabel('Status', { exact: true }).selectOption('closed')
   await expect(page.getByText('No cases match these filters.')).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
-  await expect(page.locator('a.row')).toHaveCount(31)
+  await expect(page.locator('a.row')).toHaveCount(30)
   await page.goto('/#case=E-NOT-FOUND')
   await expect(page.getByRole('alert')).toContainText('could not be loaded')
   await page.getByRole('button', { name: '← All cases' }).click()
@@ -41,11 +41,11 @@ test('TC-REV-13 filters, keyboard navigation, history, focus and scroll restorat
 
 test('TC-DEMO-05 mixed KYC attachments remain distinct and no readonly checklist instruction', async ({ page }) => {
   await patchSnapshot(page, `{
-    const c = globalThis.TRUNKS_DEMO.details.E0045;
+    const c = globalThis.TRUNKS_DEMO.details.E3006;
     const original = c.attachments[0];
     c.attachments = ['delivered', 'pending', 'failed', 'discarded'].map((state, i) => ({...original, ordinal:i, filename:'sample-'+i+'.pdf', kycTransfer:{...original.kycTransfer, state, error:state==='failed'?'infected':null, removed:false}}));
   }`)
-  await page.goto('/#case=E0045')
+  await page.goto('/#case=E3006')
   await expect(page.getByText('Recorded transfer: completed', { exact: true })).toHaveCount(1)
   await expect(page.getByText('Transfer pending', { exact: true })).toHaveCount(1)
   await expect(page.getByText('Blocked by the virus scan; not transferred', { exact: true })).toHaveCount(1)
@@ -53,7 +53,7 @@ test('TC-DEMO-05 mixed KYC attachments remain distinct and no readonly checklist
   await expect(page.getByText(/Removal is not demonstrated/)).toHaveCount(1)
   await expect(page.locator('.case-summary')).toContainText('Review KYC hand-off status')
   await expect(page.locator('main')).not.toContainText('removal pending')
-  await page.goto('/#case=E0225')
+  await page.goto('/#case=E3012')
   await expect(page.getByText(/This demo shows the verification checklist/)).toBeVisible()
   await expect(page.getByText(/Tick every checklist item/)).toHaveCount(0)
   await expect(page.locator('main input, main select, main textarea')).toHaveCount(0)
@@ -62,10 +62,10 @@ test('TC-DEMO-05 mixed KYC attachments remain distinct and no readonly checklist
 for (const mode of ['missing', 'incomplete', 'risk-change'] as const) {
   test(`TC-DEMO-05 summary generation safety: ${mode}`, async ({ page }) => {
     await patchSnapshot(page, `{
-      const c=globalThis.TRUNKS_DEMO.details.E0225;
+      const c=globalThis.TRUNKS_DEMO.details.E3012;
       ${mode === 'missing' ? 'c.e3=null;' : mode === 'incomplete' ? 'c.e3.complete=false; c.e3.actions=[{action:"fake",details:"OLD ACTION MUST NOT SHOW"}];' : 'c.e3.pendingRisk="low"; c.e3.risk.held="high"; c.e3.risk.applied="low";'}
     }`)
-    await page.goto('/#case=E0225')
+    await page.goto('/#case=E3012')
     const summary = page.locator('.case-summary')
     await expect(summary).toContainText('High risk')
     if (mode === 'missing') await expect(summary).toContainText('Analysis is not available yet')
@@ -82,12 +82,12 @@ for (const mode of ['missing', 'incomplete', 'risk-change'] as const) {
 
 test('TC-DEMO-05 reply statuses and missing signal results stay explicit', async ({ page }) => {
   await patchSnapshot(page, `{
-    const c=globalThis.TRUNKS_DEMO.details.E0225, r=c.e3.replies[0];
+    const c=globalThis.TRUNKS_DEMO.details.E3012, r=c.e3.replies[0];
     c.signalDetails=[];
     c.e3.replies=['draft','approved','sent','rejected'].map((status,i)=>({...r,id:'synthetic-'+i,status,outOfDate:false}));
     c.e3.replies.push({...r,id:'synthetic-old',outOfDate:true});
   }`)
-  await page.goto('/#case=E0225')
+  await page.goto('/#case=E3012')
   await expect(page.getByText('No signals yet.')).toBeVisible()
   await expect(page.getByText('No warning signals detected.', { exact: true })).toHaveCount(0)
   for (const text of ['Draft', 'Approved, waiting to be sent by a person', 'Marked as sent', 'Rejected', 'Out of date — work on the current draft']) await expect(page.getByTestId('reply').getByText(text, { exact: true })).toBeVisible()
@@ -107,7 +107,7 @@ test('TC-REV-13 light/dark/375px evidence, order, target sizes and contrast', as
     await page.setViewportSize({ width, height:900 })
     await page.emulateMedia({ colorScheme:scheme })
     await page.goto('/')
-    await expect(page.locator('a.row')).toHaveCount(31)
+    await expect(page.locator('a.row')).toHaveCount(30)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     const colors = await page.locator('a.row .meta').first().evaluate((e) => ({fg:getComputedStyle(e).color,bg:getComputedStyle(e.closest('a')!).backgroundColor}))
     expect(contrast(colors.fg,colors.bg)).toBeGreaterThanOrEqual(4.5)
@@ -118,7 +118,7 @@ test('TC-REV-13 light/dark/375px evidence, order, target sizes and contrast', as
     expect(contrast(focusColors.fg,focusColors.bg)).toBeGreaterThanOrEqual(3)
     expect((await page.getByRole('link',{name:'← About Trunks'}).boundingBox())!.height).toBeGreaterThanOrEqual(40)
     await page.screenshot({path:`/tmp/trunks-design-list-${scheme}-${width}.png`,fullPage:false})
-    await page.goto('/#case=E0225')
+    await page.goto('/#case=E3012')
     await expect(page.locator('#case-title')).toBeFocused()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     const summary=await page.locator('.case-summary').boundingBox(), main=await page.locator('.case-main').boundingBox(), side=await page.locator('.case-side').boundingBox()

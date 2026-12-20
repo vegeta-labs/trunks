@@ -1,0 +1,53 @@
+Return-Path: <tien@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.14]) by
+ mx.ops.example with ESMTPS id bc203cb635 for <investors@ops.example>; Mon, 02
+ Nov 2026 11:05:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3004.a9fc77e4908e@investors.example>
+Date: Mon, 02 Nov 2026 11:02:23 +0000
+From: "Tien" <tien@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round - payment message
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2964132119859381161=="
+
+--===============2964132119859381161==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+For your records, attached is the pacs.008 from my bank for my Senzu Labs rou=
+nd subscription (reference BU-QUEKC7).
+
+Regards,
+Tien
+
+--===============2964132119859381161==
+Content-Type: application/xml
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="pacs008_Tien.xml"
+MIME-Version: 1.0
+
+PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPERvY3VtZW50IHhtbG5zPSJ1
+cm46aXNvOnN0ZDppc286MjAwMjI6dGVjaDp4c2Q6cGFjcy4wMDguMDAxLjA4Ij4KICA8RklUb0ZJ
+Q3N0bXJDZHRUcmY+CiAgICA8R3JwSGRyPgogICAgICA8TXNnSWQ+VFNILU1TRy0zMDEwPC9Nc2dJ
+ZD4KICAgICAgPENyZUR0VG0+MjAyNi0xMC0zMFQwODoxMjo0MFo8L0NyZUR0VG0+CiAgICAgIDxO
+Yk9mVHhzPjE8L05iT2ZUeHM+CiAgICAgIDxTdHRsbUluZj4KICAgICAgICA8U3R0bG1NdGQ+Q0xS
+RzwvU3R0bG1NdGQ+CiAgICAgIDwvU3R0bG1JbmY+CiAgICA8L0dycEhkcj4KICAgIDxDZHRUcmZU
+eEluZj4KICAgICAgPFBtdElkPgogICAgICAgIDxJbnN0cklkPklOU1RSLTE8L0luc3RySWQ+CiAg
+ICAgICAgPEVuZFRvRW5kSWQ+VElFTi1TRU5aVS0xPC9FbmRUb0VuZElkPgogICAgICAgIDxVRVRS
+PjRjZWRjMWM4LTliZWUtNDliMS1hZWZmLWNlMjQ4YzZiYmM0NjwvVUVUUj4KICAgICAgPC9QbXRJ
+ZD4KICAgICAgPEludHJCa1N0dGxtQW10IENjeT0iR0JQIj4xNTMwMC4wMDwvSW50ckJrU3R0bG1B
+bXQ+CiAgICAgIDxJbnRyQmtTdHRsbUR0PjIwMjYtMTAtMzA8L0ludHJCa1N0dGxtRHQ+CiAgICAg
+IDxDaHJnQnI+U0hBUjwvQ2hyZ0JyPgogICAgICA8RGJ0cj48Tm0+VElFTiBTSElOSEFOPC9ObT48
+L0RidHI+CiAgICAgIDxEYnRyQWd0PjxGaW5JbnN0bklkPjxCSUNGST5RWkJLR0IyTFhYWDwvQklD
+Rkk+PC9GaW5JbnN0bklkPjwvRGJ0ckFndD4KICAgICAgPENkdHJBZ3Q+PEZpbkluc3RuSWQ+PEJJ
+Q0ZJPlFaQktHQjJMWFhYPC9CSUNGST48L0Zpbkluc3RuSWQ+PC9DZHRyQWd0PgogICAgICA8Q2R0
+cj48Tm0+U0VOWlUgTEFCUyBST1VORDwvTm0+PC9DZHRyPgogICAgICA8Um10SW5mPjxVc3RyZD5C
+VS1RVUVLQzc8L1VzdHJkPjwvUm10SW5mPgogICAgPC9DZHRUcmZUeEluZj4KICA8L0ZJVG9GSUNz
+dG1yQ2R0VHJmPgo8L0RvY3VtZW50Pgo=
+
+--===============2964132119859381161==--

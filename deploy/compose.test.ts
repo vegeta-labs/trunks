@@ -132,7 +132,7 @@ describe('docker compose', () => {
     }
     expect(demo.length).toBe(DEMO_SAMPLES.length)
     // TC-DEMO-02 (PRD R-DEMO-01 v0.7.22): the demo directory is eval/directory — deals, currencies, commitments and
-    // amounts due as in its files — and every page says so (not the Goten sample)
+    // amounts due as in its files — and every page says so (the emails follow Senzu Labs round, PRD decision 8)
     const csvRows = (f: string) => readFileSync(join('eval', 'directory', f), 'utf8').trim().split(/\r?\n/).slice(1)
     const commitmentFiles = readdirSync(join('eval', 'directory')).filter((f) => f.startsWith('commitments_'))
     const wantDue = commitmentFiles.flatMap(csvRows).reduce((t, l) => t + Math.round(Number(l.split(',')[4]) * 100), 0)
@@ -143,7 +143,7 @@ describe('docker compose', () => {
 const b = 'http://127.0.0.1:8080'
 const r = await fetch(b + '/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: 'demo-reviewer', password: 'demo-reviewer-password' }) })
 const s = await (await fetch(b + '/api/session', { headers: { cookie: r.headers.get('set-cookie').split(';')[0] } })).json()
-console.log(s.warnings.join(' '))`)).toMatch(/the evaluation set's fictional one, not the Goten sample/)
+console.log(s.warnings.join(' '))`)).toMatch(/the evaluation set's fictional one; the demo emails follow Senzu Labs round, the same deal as the Bulma and Goten demos/)
     expect(Object.fromEntries(group)).toEqual(Object.fromEntries(want))
     stop(s)
   })

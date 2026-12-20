@@ -1,0 +1,27 @@
+Return-Path: <korin@senzu-labs.example>
+Received: from mail.senzu-labs.example (mail.senzu-labs.example [192.0.2.18])
+ by mx.ops.example with ESMTPS id 012059eedb for <investors@ops.example>; Thu,
+ 05 Nov 2026 11:30:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=senzu-labs.example; dkim=pass header.d=senzu-labs.example;
+ dmarc=pass header.from=senzu-labs.example
+Message-ID: <E3008.dd98727b3ccf@senzu-labs.example>
+Date: Thu, 05 Nov 2026 11:27:23 +0000
+From: "Korin" <korin@senzu-labs.example>
+To: investors@ops.example
+Subject: Senzu Labs round - arrangement fee
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Senzu Labs Ltd would like the company, rather than the investors, to pay the =
+2% arrangement fee on the Senzu Labs round. Could you let us know whether thi=
+s is possible and what you need from us?
+
+We have not yet asked the investors about this.
+
+Best regards,
+Korin
+Senzu Labs Ltd

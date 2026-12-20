@@ -34,3 +34,10 @@ C044,Noah Fischer,noah.fischer@larkspur-energy.example,+1 202 555 0144,company,L
 C045,Grace Whitfield,grace@whitfield-wealth.example,+44 20 7946 0145,adviser,Northwind Robotics,,Northwind Robotics::002;Northwind Robotics::003
 C046,Graham Pike,graham.pike@pike-holdings.example,+44 20 7946 0146,seller,Northwind Robotics,,
 C047,Leo Marsh,leo.marsh@marsh-nominees.example,+44 20 7946 0147,other,Larkspur Energy Storage,,Larkspur Energy Storage::004
+C100,Son Goku,son.goku@investors.example,+44 7700 900160,investor,Senzu Labs round;Snake Way Logistics round,Senzu Labs round::s01;Snake Way Logistics round::w01,
+C101,Yamcha,yamcha@investors.example,+44 7700 900161,investor,Senzu Labs round;Snake Way Logistics round,Senzu Labs round::s02;Snake Way Logistics round::w02,
+C102,Krillin,krillin@investors.example,+44 7700 900162,investor,Senzu Labs round,Senzu Labs round::s03,
+C103,Tien,tien@investors.example,+44 7700 900163,investor,Senzu Labs round;Snake Way Logistics round,Senzu Labs round::s04;Snake Way Logistics round::w03,
+C104,Bulma Briefs,bulma@capsule-angels.example,+44 20 7946 0160,lead,Senzu Labs round;Snake Way Logistics round,,
+C105,Korin,korin@senzu-labs.example,+44 20 7946 0161,company,Senzu Labs round,,
+C106,Princess Snake,princess.snake@snakeway-logistics.example,+44 20 7946 0162,company,Snake Way Logistics round,,

@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v3",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"payment_evidence\",\"confidence\":\"high\",\"reason\":\"MT103 attached for £15,300 payment with reference BU-GTBER3.\"},{\"class\":\"commitment_change\",\"confidence\":\"low\",\"reason\":\"Partial payment with balance to follow; possibly staged payment rather than a change in commitment.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2302,
+  "outputTokens": 118
+ }
+}

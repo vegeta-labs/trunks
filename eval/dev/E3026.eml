@@ -1,0 +1,23 @@
+Return-Path: <krillin@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.35]) by
+ mx.ops.example with ESMTPS id a108f044dd for <investors@ops.example>; Tue, 10
+ Nov 2026 11:40:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3026.25602403e900@investors.example>
+Date: Tue, 10 Nov 2026 11:37:23 +0000
+From: "Krillin" <krillin@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round payment check
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+I sent =C2=A35,100.00 for the Senzu Labs round on 6 November 2026 with refere=
+nce BU-V68WUZ. Could you confirm whether it has arrived?
+
+Thanks,
+Krillin

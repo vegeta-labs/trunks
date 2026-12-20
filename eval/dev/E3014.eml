@@ -1,0 +1,24 @@
+Return-Path: <tien@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.24]) by
+ mx.ops.example with ESMTPS id 1ff0b0fa90 for <investors@ops.example>; Thu, 05
+ Nov 2026 09:05:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3014.7cd686f37474@investors.example>
+Date: Thu, 05 Nov 2026 09:02:23 +0000
+From: "Tien" <tien@investors.example>
+To: investors@ops.example
+Subject: Different email address from 16 November
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+I am moving to a different email address. From 16 November 2026 please write =
+to me at tien.shinhan@crane-mail.example for anything about my investments, i=
+nstead of this address.
+
+Regards,
+Tien

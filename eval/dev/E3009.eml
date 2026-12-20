@@ -1,0 +1,25 @@
+Return-Path: <bulma@capsule-angels.example>
+Received: from mail.capsule-angels.example (mail.capsule-angels.example
+ [192.0.2.19]) by mx.ops.example with ESMTPS id 3dda30c365 for
+ <investors@ops.example>; Thu, 12 Nov 2026 16:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=capsule-angels.example; dkim=pass
+ header.d=capsule-angels.example; dmarc=pass
+ header.from=capsule-angels.example
+Message-ID: <E3009.49c534539abe@capsule-angels.example>
+Date: Thu, 12 Nov 2026 15:57:23 +0000
+From: "Bulma Briefs" <bulma@capsule-angels.example>
+To: investors@ops.example
+Subject: Re: Senzu Labs round - final numbers
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi,
+
+Confirmed: the final numbers for the Senzu Labs round are correct as set out =
+in your summary. The transfer to Senzu Labs Ltd at closing is =C2=A345,000.00.
+
+Best,
+Bulma Briefs
+Capsule Angels

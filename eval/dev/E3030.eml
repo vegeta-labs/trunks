@@ -1,0 +1,23 @@
+Return-Path: <son.goku@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.40]) by
+ mx.ops.example with ESMTPS id 09b01880f1 for <investors@ops.example>; Fri, 06
+ Nov 2026 08:15:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3030.7785eae67fdb@investors.example>
+Date: Fri, 06 Nov 2026 08:12:23 +0000
+From: "Son Goku" <son.goku@investors.example>
+To: investors@ops.example
+Subject: URGENT: confirm my Senzu payment today
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+I paid =C2=A310,200.00 for the Senzu Labs round on 4 November 2026 (reference=
+ BU-HFMGTC). I need written confirmation today that you have received it. Ple=
+ase treat this as urgent.
+
+Son Goku

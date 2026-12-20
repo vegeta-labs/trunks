@@ -24,6 +24,8 @@ test('TC-DEMO-04 / TC-DEMO-02 static demo: readable under the site CSP, thin bar
   await expect(about.getByText(/This demo shows precomputed results/)).toBeHidden()
   await about.locator('summary', { hasText: 'About this demo' }).click()
   await expect(about.getByText(/No live mailbox or model is connected/)).toBeVisible()
+  // PRD R-DEMO-01 v0.7.33 (decision 8): the deal the demo emails follow, shared with Bulma and Goten
+  await expect(about.getByText(/one fictional deal, Senzu Labs round/)).toBeVisible()
   await expect(about.getByText(`Demo version: v${version}`, { exact: false })).toBeVisible()
   await expect(about.getByText(/Snapshot built:/)).toBeVisible()
   await expect(page.getByText(/Overdue labels do not represent a live backlog/)).toBeVisible()
@@ -35,21 +37,21 @@ test('TC-DEMO-04 / TC-DEMO-02 static demo: readable under the site CSP, thin bar
   await expect(page.locator('header')).toHaveCount(0)
   await expect(page.locator('.banner[role="alert"]')).toHaveCount(0)
   // all 30 demo cases (test plan §2.12)
-  await expect(page.locator('ul.cases > li > a.row')).toHaveCount(31)
+  await expect(page.locator('ul.cases > li > a.row')).toHaveCount(30)
   // A3 on the list: only the read-only filters, nothing else to fill in
   await expect(page.locator('main input, main textarea')).toHaveCount(0)
   await expect(page.locator('main select')).toHaveCount(3)
   // T2: a deep link by sample ID (as from the website: a fresh page load) opens that case
   await page.goto('about:blank')
-  await page.goto('/#case=E0225')
+  await page.goto('/#case=E3012')
   await expect(page.getByText('Classification evidence', { exact: true })).toBeVisible()
-  await expect(page.getByText('northwind-robotlcs.example').first()).toBeVisible()
+  await expect(page.getByText('senzu-iabs.example').first()).toBeVisible()
   // every panel of the case is there (self-test F5)
   for (const h of ['Key details', 'Signals', 'Email type', 'Related records', 'Risk', 'Reply', 'Suggested next steps', 'Queue and owner', 'Check the bank details request']) await expect(page.getByRole('heading', { name: h })).toBeVisible()
   // what the website quotes from this case (site request 2026-11-03) is still shown
   for (const s of ['Call the phone number on file', 'Do not use any phone number or link from the email']) await expect(page.getByText(s)).toBeVisible()
   await page.getByText('Details extracted by rules', { exact: true }).click()
-  await expect(page.getByText(/ending 4893/).first()).toBeVisible()
+  await expect(page.getByText(/ending 0362/).first()).toBeVisible()
   // A3: the reply says how it leaves a real deployment
   await expect(page.getByText('In a real deployment, approve and copy the reply, then send it from your own mail client. Trunks cannot send email.')).toBeVisible()
   // A3: every demo case, every fold opened — no change control at all: the only buttons are navigation, the only
@@ -58,7 +60,7 @@ test('TC-DEMO-04 / TC-DEMO-02 static demo: readable under the site CSP, thin bar
   await page.goto('about:blank')
   await page.goto('/')
   const ids = await page.evaluate(() => Object.keys((globalThis as unknown as { TRUNKS_DEMO: { details: object } }).TRUNKS_DEMO.details))
-  expect(ids.length).toBe(31)
+  expect(ids.length).toBe(30)
   for (const id of ids) {
     await page.goto(`/#case=${id}`)
     await page.reload()

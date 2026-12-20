@@ -37,7 +37,7 @@ templates:
     body: |
       Dear {contact_name},
 
-      We have received {received_amount} for {deal_name} (reference {reference}). Your commitment of {cash_due} is paid in full.
+      We have received {received_amount} for {deal_name} (reference {reference}). You have paid the full amount due ({cash_due}).
 
       {deployment_name}
 

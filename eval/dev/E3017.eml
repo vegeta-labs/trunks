@@ -1,0 +1,24 @@
+Return-Path: <yamcha@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.27]) by
+ mx.ops.example with ESMTPS id 7f6a02d019 for <investors@ops.example>; Thu, 12
+ Nov 2026 10:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3017.1e34b5cf1d16@investors.example>
+Date: Thu, 12 Nov 2026 09:57:23 +0000
+From: "Yamcha" <yamcha@investors.example>
+To: investors@ops.example
+Subject: Letter confirming my Senzu Labs round investment
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+My bank is reviewing a mortgage application and has asked for a letter confir=
+ming my investment in the Senzu Labs round (reference BU-GTBER3). Could you p=
+repare one for me?
+
+Thanks,
+Yamcha

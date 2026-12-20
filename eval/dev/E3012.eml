@@ -1,0 +1,29 @@
+Return-Path: <korin@senzu-iabs.example>
+Received: from mail.senzu-iabs.example (mail.senzu-iabs.example [192.0.2.22])
+ by mx.ops.example with ESMTPS id 8c52ab7c1d for <investors@ops.example>; Wed,
+ 11 Nov 2026 08:55:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=senzu-iabs.example; dkim=pass header.d=senzu-iabs.example;
+ dmarc=pass header.from=senzu-iabs.example
+Message-ID: <E3012.cd074ed3c5b6@senzu-iabs.example>
+Date: Wed, 11 Nov 2026 08:52:23 +0000
+From: "Korin" <korin@senzu-iabs.example>
+To: investors@ops.example
+Subject: Senzu Labs round - updated bank details
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Please note that the bank details of Senzu Labs Ltd have changed. For the clo=
+sing transfer of the Senzu Labs round, please use our new account:
+
+Account name: Senzu Labs Ltd
+IBAN: GB87 QZBK 2045 6187 9303 62
+
+Please do not use the account we gave you earlier.
+
+Best regards,
+Korin
+Senzu Labs Ltd

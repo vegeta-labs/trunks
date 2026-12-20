@@ -89,6 +89,12 @@ describe('C-DIR directory imports', () => {
     expect(errs(importLedger(H + row('') + row(''), 'GBP'))).toEqual(['row 3: same date, amount, payer, reference, investor_id and status as row 2 without a transaction_id: duplicate or two payments cannot be told apart'])
     expect(ok(importLedger(H + row('') + row('', '50.00'), 'GBP'))).toHaveLength(2)
     expect(errs(importLedger(H + row('T1', '-5.00'), 'GBP'))).toEqual(['row 2, amount: cannot be negative (reverse it in Goten and export again)'])
+    // v0.7.33: only a skipped line may be negative (Goten exports a bank charge that way)
+    for (const status of ['confirmed', 'suggested', 'unmatched', 'rejected', 'future']) {
+      expect(errs(importLedger(H + row('T1', '-5.00', 'A HART', status), 'GBP'))).toEqual(['row 2, amount: cannot be negative (reverse it in Goten and export again)'])
+    }
+    expect(ok(importLedger(H + row('T1', '-45.00', 'BANK', 'skipped'), 'GBP'))[0]).toMatchObject({ amount: -4500, status: 'skipped' })
+    expect(errs(importLedger(H + row('T1', '-45.00', 'BANK', 'SKIPPED'), 'GBP'))).toEqual([]) // status is case-insensitive
     const noId = ok(importLedger('date,amount,payer,reference,status,investor_id\n2026-10-06,1,X,R,auto,c01\n', 'GBP'))
     expect(noId[0]!.txnId).toBeNull()
   })

@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "fields@v2",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"fields\":{\"uetr\":{\"value\":\"6b3f75b2-1493-4f10-8009-a2b04ac3ecf1\",\"confidence\":\"high\",\"quote\":\"{121:6b3f75b2-1493-4f10-8009-a2b04ac3ecf1}\"},\"amount\":{\"value\":\"£15,300.00\",\"confidence\":\"high\",\"quote\":\"£15,300.00 sent on 9 November 2026\"},\"currency\":{\"value\":\"GBP\",\"confidence\":\"high\",\"quote\":\":32A:261109GBP15300,00\"},\"value_date\":{\"value\":\"261109\",\"confidence\":\"high\",\"quote\":\":32A:261109GBP15300,00\"},\"payer_name\":{\"value\":\"[NAME_1]\",\"confidence\":\"high\",\"quote\":\":50K:[NAME_1]\"},\"reference\":{\"value\":\"BU-GTBER3\",\"confidence\":\"high\",\"quote\":\":70:BU-GTBER3\"},\"party_role\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"},\"change_requested\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"}}}",
+ "usage": {
+  "inputTokens": 1979,
+  "outputTokens": 350
+ }
+}

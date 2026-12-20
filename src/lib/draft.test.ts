@@ -132,6 +132,9 @@ describe('templates that assert receipt (C-DRF-7 v0.7.15)', () => {
     expect(readFileSync('eval/config/templates.yaml', 'utf8')).toBe(def)
     const received = def.slice(def.indexOf('- id: payment_received'), def.indexOf('- id: payment_wait'))
     expect(received.trimEnd().endsWith('{deployment_name}')).toBe(true)
+    // v0.7.33: cash_due is the amount due, not the commitment (a fee may be added on top)
+    expect(received).toContain('You have paid the full amount due ({cash_due}).')
+    expect(received.toLowerCase()).not.toContain('commitment')
     for (const id of ['payment_wait', 'payment_need_evidence']) {
       const block = def.slice(def.indexOf(`- id: ${id}`), def.indexOf('- id:', def.indexOf(`- id: ${id}`) + 5))
       expect(block).toContain('(your payment reference {reference})')

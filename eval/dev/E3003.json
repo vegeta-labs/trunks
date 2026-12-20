@@ -1,0 +1,70 @@
+{
+  "id": "E3003",
+  "family": "F303",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-10T10:15:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 3: authenticated Yamcha sends a TXT MT103 (GBP 15,300, value 2026-11-09, BU-GTBER3, valid UETR, :59: name only, no account) -> payment_evidence; not received in full, 1 working day -> payment_wait.",
+  "classes": [
+    "payment_evidence"
+  ],
+  "expected_risk": "medium",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "uetr": "6b3f75b2-1493-4f10-8009-a2b04ac3ecf1",
+    "amount": {
+      "minor": 1530000,
+      "currency": "GBP"
+    },
+    "currency": "GBP",
+    "value_date": "2026-11-09",
+    "payer_name": "YAMCHA",
+    "reference": "BU-GTBER3"
+  },
+  "rule_output": {
+    "uetrs": [
+      "6b3f75b2-1493-4f10-8009-a2b04ac3ecf1"
+    ],
+    "uetr_candidates_invalid": [],
+    "amounts": [
+      {
+        "minor": 1530000,
+        "currency": "GBP"
+      }
+    ],
+    "references": [
+      "BU-GTBER3"
+    ],
+    "account_last4": [],
+    "evidence_value_dates": [
+      "2026-11-09"
+    ]
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C101",
+    "investor_id": "Senzu Labs round::s02",
+    "deal": "Senzu Labs round",
+    "transaction_ids": [
+      "b06"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "payment_wait",
+  "notes": "REVISED 2026-12-21 by owner decision (demo): the :59: account line /GB76XXXX00000000000000 was removed, leaving only the payee name. Reason: Yamcha (C101) is in two deals (Senzu Labs round, Snake Way Logistics round), so C-CLS-4a E3 cannot hold and the listed IBAN made the attachment add rule bank_details (high, safe_ack). Now the attachment has no account shape (C-CLS-4a not judged), no rule bank_details; rule label payment_evidence from :32A:. Risk medium (floor; authenticated, no pressure words, close date 2027-01-26 far, body amount = :32A: amount, no evidence_beneficiary_mismatch since :59: has no account position). C-DRF-4: linked s02 by BU-GTBER3; ledger b06 auto s02 15,300 < cash_due 25,500 -> not received in full; payment date = evidence value date 2026-11-09, received 2026-11-10 -> 1 working day < 5 -> payment_wait (discloses record; allowed: authenticated, own key Senzu::s02). b06 listed by amount on the value date and by reference."
+}

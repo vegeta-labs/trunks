@@ -234,6 +234,19 @@ describe('directory import API', () => {
     }
   })
 
+  it('TC-DIR-07 v0.7.33 a Goten ledger with a skipped bank charge (negative) imports; a negative non-skipped line is refused', async () => {
+    const post = await poster()
+    const deal = `?deal=${encodeURIComponent(DEAL)}`
+    const goten = `${HEADERS.ledger}\nT-1,2026-10-20,100.00,A PAYER,REF-1,auto,001,A Payer,auto,,GBP\nT-2,2026-11-10,-45.00,BANK CHARGE,FEE,skipped,,,,,GBP\n`
+    const res = await post('ledger', goten, deal)
+    expect(res.statusCode).toBe(200)
+    const lines = (await k.db.query('SELECT amount_minor, status FROM ledger_line WHERE directory_version = $1 ORDER BY row_no', [res.json().versionId])).rows
+    expect(lines.map((l) => [Number(l.amount_minor), l.status])).toEqual([[10000, 'auto'], [-4500, 'skipped']])
+    const bad = await post('ledger', `${HEADERS.ledger}\nT-3,2026-11-10,-45.00,BANK CHARGE,FEE,unmatched,,,,,GBP\n`, deal)
+    expect(bad.statusCode).toBe(422)
+    // the database refuses it too (migration 011), whatever the import code does
+    await expect(k.t.owner.query(`UPDATE ledger_line SET status = 'unmatched' WHERE directory_version = $1 AND amount_minor < 0`, [res.json().versionId])).rejects.toThrow(/ledger_line_amount_minor_check/)
+  })
   it('TC-DIR-09 clear=yes with a header-only file empties the list (audited as a clear); clear=yes with data rows is refused', async () => {
     const post = await poster()
     const deal = `?deal=${encodeURIComponent(DEAL)}`

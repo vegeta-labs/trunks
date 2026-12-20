@@ -79,7 +79,7 @@ A reviewer can close a case only when it has finished processing, any verificati
 
 Trunks normally addresses the reply to the sender of the email.
 
-When the sender's name matches a contact but the address does not, or the domain looks like a known contact's domain, the reply has no recipient. The panel says **This sender's name or domain imitates a known contact, so this reply has no allowed recipient.** The reply cannot be approved. On the look-alike case in the demo, **Northwind Robotics - change of bank account**, the sender is ethan.clarke@northwind-robotlcs.example, which is not the real company address.
+When the sender's name matches a contact but the address does not, or the domain looks like a known contact's domain, the reply has no recipient. The panel says **This sender's name or domain imitates a known contact, so this reply has no allowed recipient.** The reply cannot be approved. On the look-alike case in the demo, **Senzu Labs round - updated bank details**, the sender is korin@senzu-iabs.example, which is not the real company address (korin@senzu-labs.example).
 
 Contact the person through the details you already hold, as the verification task tells you to.
 

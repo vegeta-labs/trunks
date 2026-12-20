@@ -159,7 +159,9 @@ const MUTANTS = [
   ['src/lib/names.ts', "const STOP = new Set(['MR', 'MRS', 'MS', 'DR', 'LTD', 'LIMITED', 'LLP', 'PLC', 'AND', 'THE'])", "const STOP = new Set(['MR', 'MRS', 'MS', 'DR'])", 'company words kept'],
   ['src/lib/audit-hash.ts', 'const keys = Object.keys(v).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))', 'const keys = Object.keys(v)', 'JCS keys unsorted'],
   ['src/lib/pacs008.ts', "if (/<!DOCTYPE|<!ENTITY/i.test(xml)) return { parsed: false, reason: 'dtd_or_entity' }", '', 'DTD accepted'],
-  ['src/lib/directory.ts', "else if (amt.value < 0) errors.push", "else if (false) errors.push", 'negative ledger amount accepted'],
+  ['src/lib/directory.ts', "if (amt.ok && amt.value < 0 && status !== 'skipped') errors.push", "if (false) errors.push", 'negative ledger amount accepted'],
+  ['src/lib/directory.ts', "if (amt.ok && amt.value < 0 && status !== 'skipped') errors.push", "if (amt.ok && amt.value < 0) errors.push", 'a skipped bank charge (negative) rejects the whole Goten ledger (C-DIR-1 v0.7.33)'],
+  ['src/lib/directory.ts', "if (amt.ok && amt.value < 0 && status !== 'skipped') errors.push", "if (amt.ok && amt.value < 0 && status === 'auto') errors.push", 'a negative confirmed / rejected / future line accepted (C-DIR-1 v0.7.33)'],
   ['src/lib/accounts.ts', "if (solid.length === len && ", "if (solid.length >= len - 1 && ", 'solid IBAN one short accepted'],
   // Codex E1 round 2
   ['src/lib/html.ts', "else if (name === 'media' && at[2]!.split(',').some((q) => ALWAYS.test(q.trim()))) sheetRules(body, layers, layer, out)", '', '@media all skipped (N1)'],

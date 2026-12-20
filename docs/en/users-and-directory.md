@@ -113,8 +113,10 @@ mind:
 ## 3. Directory
 
 The directory is what the app links emails to: your deals, the commitments of each deal, the bank lines and ledger
-of each deal, and your contacts. You import it as CSV files. Files exported by Goten — Deal Calculations, the companion browser tool in Vegeta, import unchanged, except a file without data rows,
-which is refused (see below).
+of each deal, and your contacts. You import it as CSV files. Two of these files come from Goten — Deal Calculations, the companion browser tool in Vegeta: its commitments file and
+its reconciliation export (the ledger). Both import unchanged, except a file without data rows, which is refused (see
+below). The deals, contacts and bank lines files come from your own records; the bank lines file is your bank
+statement export.
 
 - Each import is a **new version** of that list. It replaces the current version of the same kind (for commitments,
   bank lines and ledger: of the same deal). Nothing is merged, so always import the complete list.
@@ -140,7 +142,7 @@ deal's currency, for example `10000.00`, `10,000` or `£10,000.00`.
 | Contacts | `contact_id` (`id`), **`name`**, **`email`**, `phone`, **`role`**, `deal`, `investor_id`, `authorised_for` | `role` is one of `investor`, `lead`, `company`, `seller`, `adviser`, `other`. `email` and `deal` may hold several values separated by `;`. `investor_id` and `authorised_for` hold commitment keys `<deal name>::<investor_id>`, several separated by `;`; a bare id without the deal name is an error. `phone` is the number on file that verification tasks tell you to call. A `deal` name is not checked against the deals list. |
 | Commitments (per deal) | `investor_id` (`id`), **`name`** (`investor name`, `investor`), `email`, **`reference`** (`payment reference`, `ref`), **`cash_due`** (`cash due`, `amount due`, `expected`), `scheme` | The Goten commitments file. |
 | Bank lines (per deal) | `transaction_id` (`id`, `transaction id`), **`date`** (`value date`, `booking date`), **`amount`** (`credit`, `paid in`), `payer` (`counterparty`, `from`), `reference` (`description`, `narrative`) | Your bank statement export for the deal's account. Shown on Cases only; nothing is changed. |
-| Ledger (per deal) | `transaction_id`, **`date`**, **`amount`**, `payer`, `reference`, **`status`**, `investor_id`, `investor_name`, `decided_by`, `withdrawn_on`, `currency` | The Goten reconciliation export, exact column names. Rows with status `auto` or `confirmed` count as received. An empty `currency` means the deal's currency. A negative amount, or two different rows with the same `transaction_id`, is an error. |
+| Ledger (per deal) | `transaction_id`, **`date`**, **`amount`**, `payer`, `reference`, **`status`**, `investor_id`, `investor_name`, `decided_by`, `withdrawn_on`, `currency` | The Goten reconciliation export, exact column names. Rows with status `auto` or `confirmed` count as received. An empty `currency` means the deal's currency. A negative amount is an error, except on a `skipped` line: Goten exports a bank charge that way, and it never counts as received. Two different rows with the same `transaction_id` are an error. |
 
 `receiving_accounts` lists the accounts a deal collects into, separated by semicolons. Values need not be IBANs; an
 IBAN-shaped value with a bad check digit is an error. Only an admin can import it, and only a keyed hash and the last
@@ -161,33 +163,37 @@ These fictional files are the ones the test imports.
 <!-- tested: file deals.csv -->
 ```csv
 name,currency,planned_close_date,reference_prefix
-Northwind Robotics,GBP,2026-11-20,NW
+Senzu Labs round,GBP,2027-01-26,BU
 ```
 
 <!-- tested: file contacts.csv -->
 ```csv
 contact_id,name,email,phone,role,deal,investor_id,authorised_for
-C001,Amelia Hart,amelia@hartfamily.example,+44 7700 900101,investor,Northwind Robotics,Northwind Robotics::001,
-C002,Grace Whitfield,grace@whitfield-advisers.example,+44 20 7946 0150,adviser,Northwind Robotics,,Northwind Robotics::001
+C001,Son Goku,son.goku@investors.example,+44 7700 900160,investor,Senzu Labs round,Senzu Labs round::s01,
+C002,Chi-Chi,chi-chi@investors.example,+44 7700 900170,adviser,Senzu Labs round,,Senzu Labs round::s01
 ```
 
 <!-- tested: file commitments.csv -->
 ```csv
 investor_id,name,email,reference,cash_due,scheme
-001,Amelia Hart,amelia@hartfamily.example,NW-001,10000.00,SEIS
-002,Oliver Bennett,oliver.bennett@bennettmail.example,NW-002,25000.00,EIS
+s01,Son Goku,son.goku@investors.example,BU-HFMGTC,10200.00,none
+s02,Yamcha,yamcha@investors.example,BU-GTBER3,25500.00,none
 ```
 
 <!-- tested: file bank.csv -->
 ```csv
 transaction_id,date,amount,payer,reference
-T-NW-0001,2026-10-20,10000.00,A HART,NW-001 Hart
+b03,2026-11-04,10200.00,SON GOKU,
+b06,2026-11-09,15300.00,YAMCHA,BU-GTBER3
+b07,2026-11-10,-45.00,BANK CHARGE,FEE
 ```
 
 <!-- tested: file ledger.csv -->
 ```csv
 transaction_id,date,amount,payer,reference,status,investor_id,investor_name,decided_by,withdrawn_on,currency
-T-NW-0001,2026-10-20,10000.00,A HART,NW-001 Hart,auto,001,Amelia Hart,system,,GBP
+b03,2026-11-04,10200.00,SON GOKU,,confirmed,s01,Son Goku,person,,GBP
+b06,2026-11-09,15300.00,YAMCHA,BU-GTBER3,auto,s02,Yamcha,auto,,GBP
+b07,2026-11-10,-45.00,BANK CHARGE,FEE,skipped,,,,,GBP
 ```
 
 ### Import
@@ -197,7 +203,7 @@ T-NW-0001,2026-10-20,10000.00,A HART,NW-001 Hart,auto,001,Amelia Hart,system,,GB
 imp() { curl -sS --fail-with-body -b trunks-cookies.txt -H "x-csrf-token: $CSRF" -H 'content-type: text/csv' "$@"; echo; }
 imp --data-binary @deals.csv "$TRUNKS_URL/api/directory/deals"
 imp --data-binary @contacts.csv "$TRUNKS_URL/api/directory/contacts"
-DEAL='Northwind Robotics'
+DEAL='Senzu Labs round'
 imp --url-query "deal=$DEAL" --data-binary @commitments.csv "$TRUNKS_URL/api/directory/commitments"
 imp --url-query "deal=$DEAL" --data-binary @bank.csv "$TRUNKS_URL/api/directory/bank"
 imp --url-query "deal=$DEAL" --data-binary @ledger.csv "$TRUNKS_URL/api/directory/ledger"

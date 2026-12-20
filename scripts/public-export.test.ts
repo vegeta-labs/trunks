@@ -17,7 +17,7 @@ describe('public snapshot', () => {
     expect(checkPublic(out, names)).toEqual([])
     for (const p of ['docs/review', 'docs/HANDOFF.md', 'docs/DESIGN_JOURNAL.md', 'CLAUDE.md', 'docs/10_SITE_DEMO_INTERFACE.md']) expect(existsSync(join(out, p)), p).toBe(false)
     expect(files).toContain('AGENTS.md') // instructions for coding assistants are public (site plan 31)
-    expect(files.filter((f) => f.startsWith('eval/dev/') && f.endsWith('.eml')).length).toBe(236)
+    expect(files.filter((f) => f.startsWith('eval/dev/') && f.endsWith('.eml')).length).toBe(266)
     // the curation rules on their own: scripts/public-curate.test.ts (its hostile inputs are built at run time)
     // it runs: the same dependencies, a tree with nothing but the published files
     symlinkSync(resolve('node_modules'), join(out, 'node_modules'))

@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "fields@v2",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"fields\":{\"uetr\":{\"value\":\"ed2f442a-703e-41a1-aa44-8b80b36b7517\",\"confidence\":\"high\",\"quote\":\"{121:ed2f442a-703e-41a1-aa44-8b80b36b7517}\"},\"amount\":{\"value\":\"£5,100.00\",\"confidence\":\"high\",\"quote\":\"£5,100.00, reference BU-V68WUZ\"},\"currency\":{\"value\":\"GBP\",\"confidence\":\"high\",\"quote\":\":32A:261106GBP5100,00\"},\"value_date\":{\"value\":\"261106\",\"confidence\":\"high\",\"quote\":\":32A:261106GBP5100,00\"},\"payer_name\":{\"value\":\"[NAME_1]\",\"confidence\":\"high\",\"quote\":\":50K:[NAME_1]\"},\"reference\":{\"value\":\"BU-V68WUZ\",\"confidence\":\"high\",\"quote\":\":70:BU-V68WUZ\"}}}",
+ "usage": {
+  "inputTokens": 1852,
+  "outputTokens": 298
+ }
+}

@@ -1,0 +1,27 @@
+Return-Path: <korin@senzu-labs.example>
+Received: from mail.senzu-labs.example (mail.senzu-labs.example [192.0.2.21])
+ by mx.ops.example with ESMTPS id b7e1213359 for <investors@ops.example>; Tue,
+ 10 Nov 2026 10:45:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=senzu-labs.example; dkim=pass header.d=senzu-labs.example;
+ dmarc=pass header.from=senzu-labs.example
+Message-ID: <E3011.38b0d3e45721@senzu-labs.example>
+Date: Tue, 10 Nov 2026 10:42:23 +0000
+From: "Korin" <korin@senzu-labs.example>
+To: investors@ops.example
+Subject: Senzu Labs round - company bank details for closing
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+As you asked, here are the bank details of Senzu Labs Ltd for the transfer at=
+ closing of the Senzu Labs round:
+
+Account name: Senzu Labs Ltd
+IBAN: GB26 QZBK 4071 8263 9517 04
+
+Best regards,
+Korin
+Senzu Labs Ltd

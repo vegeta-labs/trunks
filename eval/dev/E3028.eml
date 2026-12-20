@@ -1,0 +1,22 @@
+Return-Path: <yamcha@investors.example>
+Received: from mail.investors.example (mail.investors.example [192.0.2.37]) by
+ mx.ops.example with ESMTPS id efb78cb093 for <investors@ops.example>; Wed, 11
+ Nov 2026 10:20:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=investors.example; dkim=pass header.d=investors.example;
+ dmarc=pass header.from=investors.example
+Message-ID: <E3028.a61c17f36011@investors.example>
+Date: Wed, 11 Nov 2026 10:17:23 +0000
+From: "Yamcha" <yamcha@investors.example>
+To: investors@ops.example
+Subject: Senzu Labs round payment sent
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Hello,</p>
+<p>I sent =C2=A315,300.00 for the Senzu Labs round on 9 November 2026, refere=
+nce BU-GTBER3. Could you confirm when it has been matched?</p>
+<p>Thanks,<br>Yamcha</p>
+</body></html>

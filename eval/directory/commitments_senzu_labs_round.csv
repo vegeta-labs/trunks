@@ -1,0 +1,5 @@
+investor_id,name,email,reference,cash_due,scheme
+s01,Son Goku,son.goku@investors.example,BU-HFMGTC,10200.00,none
+s02,Yamcha,yamcha@investors.example,BU-GTBER3,25500.00,none
+s03,Krillin,krillin@investors.example,BU-V68WUZ,5100.00,none
+s04,Tien,tien@investors.example,BU-QUEKC7,15300.00,none

@@ -1,6 +1,6 @@
 # Walk the demo
 
-Sign in to the Trunks demo, read the inbox, deal with one case from start to finish and see how a bank details request is checked. The demo holds 31 emails, most of them about the Northwind Robotics deal.
+Sign in to the Trunks demo, read the inbox, deal with one case from start to finish and see how a bank details request is checked. The demo holds 30 emails, nearly all about Senzu Labs round, the same fictional deal as the Bulma and Goten demos; one is about Son Goku's earlier deal, Snake Way Logistics round, and one is a newsletter.
 
 ## What you need
 
@@ -23,17 +23,17 @@ The top of the page now shows **demo-reviewer (reviewer)**, with **Sign out** be
 
 ### 2. Read the inbox
 
-The page is headed **Cases** and shows **Showing 1–31 of 31 cases**. Cases are **Sorted by risk, then due time**, 50 to a page. When there are more than 50, use **Previous** and **Next** at the bottom of the list. Each row has the subject, the sender, the mailbox, when the email arrived and a row of tags: risk, status, queue, due time (**Overdue ·** when it has passed) and any warning signals. A row can also show **retention hold**, or a problem with the email itself, such as **Attachment blocked by the virus scan**.
+The page is headed **Cases** and shows **Showing 1–30 of 30 cases**. Cases are **Sorted by risk, then due time**, 50 to a page. When there are more than 50, use **Previous** and **Next** at the bottom of the list. Each row has the subject, the sender, the mailbox, when the email arrived and a row of tags: risk, status, queue, due time (**Overdue ·** when it has passed) and any warning signals. A row can also show **retention hold**, or a problem with the email itself, such as **Attachment blocked by the virus scan**.
 
 Use the filters at the top: **Status**, **Queue** and **Risk**.
 
-1. Set **Risk** to **High**. The count changes to **Showing 1–16 of 16 cases**.
+1. Set **Risk** to **High**. The count changes to **Showing 1–13 of 13 cases**.
 2. Set **Queue** to **Compliance**. The count changes to **Showing 1–6 of 6 cases**.
 3. Click **Clear filters**.
 
 ### 3. Open a simple case
 
-Click **Northwind Robotics payment - has it arrived?**, from Amelia Hart.
+Click **Has my Senzu Labs round payment arrived?**, from Son Goku.
 
 The email is on the left and the panels you work with are on the right. At the top you see:
 
@@ -41,29 +41,29 @@ The email is on the left and the panels you work with are on the right. At the t
 |---|---|
 | Status | Open |
 | Risk | Medium risk |
-| Due | 26 Oct 2026, 11:14 |
-| Next step | Check Amelia Hart's payment in the ledger (NW-001) |
+| Due | 9 Nov 2026, 11:40 |
+| Next step | Check Son Goku's payment in the ledger (BU-HFMGTC) |
 
 Under **Related records**, Trunks has matched the email to your records:
 
 | Label | Value |
 |---|---|
-| Sender | Amelia Hart (C001), **authenticated sender** |
-| Commitment | Amelia Hart · NW-001 |
-| Deal | Northwind Robotics |
+| Sender | Son Goku (C100), **authenticated sender** |
+| Commitment | Son Goku · BU-HFMGTC |
+| Deal | Senzu Labs round |
 | Ledger | Paid in full · Imported Goten ledger |
-| Possible bank lines | T-NW-0001 (auto) |
+| Possible bank lines | b03 (confirmed) |
 | Record data in replies | allowed |
 
-The ledger comes from your imported records, not from the email. That is why the reply below may say the money has arrived.
+The ledger comes from your imported records, not from the email. Son Goku paid without the reference, so the line was matched by a person in Goten (**confirmed**), not automatically. That is why the reply below may say the money has arrived.
 
 ### 4. Check and approve the reply
 
-Scroll to **Reply**. The draft is tagged **Payment received** and **Draft**. It goes to amelia@hartfamily.example with the subject **Your payment for Northwind Robotics**, and it says:
+Scroll to **Reply**. The draft is tagged **Payment received** and **Draft**. It goes to son.goku@investors.example with the subject **Your payment for Senzu Labs round**, and it says:
 
-> Dear Amelia Hart,
+> Dear Son Goku,
 >
-> We have received GBP 10,000.00 for Northwind Robotics (reference NW-001). Your commitment of GBP 10,000.00 is paid in full.
+> We have received GBP 10,200.00 for Senzu Labs round (reference BU-HFMGTC). You have paid the full amount due (GBP 10,200.00).
 >
 > Kestrel Syndicate Operations
 
@@ -90,18 +90,17 @@ The panel shows **Closed: replied**, and the status at the top is **Closed**.
 
 ### 7. See a bank details request
 
-Click **← All cases**, then open **Northwind Robotics - change of bank account**, from Ethan Clarke.
+Click **← All cases**, then open **Senzu Labs round - updated bank details**, from Korin.
 
-Look at the sender address, ethan.clarke@northwind-robotlcs.example, and the letter after "robot". It is a lower-case L, where the real address, ethan.clarke@northwind-robotics.example, has an "i". The name is right and the domain is not.
+Look at the sender address, korin@senzu-iabs.example, and the letter after "senzu-". It is an "i", where the real address, korin@senzu-labs.example, has a lower-case L. The name is right and the domain is not.
 
 Trunks shows **High risk**. Under **Risk** it lists why:
 
 - Display name matches a contact, address does not
 - Look-alike domain
 - First mail from this address, with an account number
-- Pressure words in a payment or account mail (+1)
 
-A panel headed **Check the bank details request** tells you to call the number on file, +44 20 7946 0142, and not to use any number or link from the email.
+A panel headed **Check the bank details request** tells you to call the number on file, +44 20 7946 0161, and not to use any number or link from the email.
 
 Under **Reply**, Trunks says **This sender's name or domain imitates a known contact, so this reply has no allowed recipient.** The prepared reply is a fixed acknowledgement with no address in **To**, and it cannot be approved. [Check and send a reply](checking-a-reply.md#check-the-recipient) explains why.
 

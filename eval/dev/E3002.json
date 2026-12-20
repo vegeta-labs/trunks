@@ -1,0 +1,66 @@
+{
+  "id": "E3002",
+  "family": "F302",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-09T09:40:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 2: authenticated Son Goku asks whether his payment arrived; ledger b03 confirmed for s01, 10,200 of 10,200 -> payment_received.",
+  "classes": [
+    "payment_query"
+  ],
+  "expected_risk": "medium",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "amount": {
+      "minor": 1020000,
+      "currency": "GBP"
+    },
+    "currency": "GBP",
+    "payment_date": "2026-11-04",
+    "payer_name": "Son Goku",
+    "reference": "BU-HFMGTC",
+    "uetr": null
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [
+      {
+        "minor": 1020000,
+        "currency": "GBP"
+      }
+    ],
+    "references": [
+      "BU-HFMGTC"
+    ],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C100",
+    "investor_id": "Senzu Labs round::s01",
+    "deal": "Senzu Labs round",
+    "transaction_ids": [
+      "b03"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "payment_received",
+  "notes": "Authenticated: ops mailbox strips foreign Authentication-Results, trusted authserv-id mx.ops.example, dmarc=pass, address matches exactly one contact (C-SIG-1.1, C-SIG-3). C-LNK-5: Senzu::s01 is in C100's investor_id. C-DRF-6: ledger row b03 status confirmed, investor s01, GBP 10,200.00 >= cash_due 10,200.00 -> received in full. b03 listed by amount and date (C-LNK-4); no bank line carries BU-HFMGTC."
+}

@@ -1,0 +1,70 @@
+{
+  "id": "E3004",
+  "family": "F304",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-11-02T11:05:00Z",
+  "prior_messages": [],
+  "description": "Senzu row 4: authenticated Tien sends a pacs.008 XML (GBP 15,300, 2026-10-30, BU-QUEKC7, no account elements); ledger b01 auto s04 15,300 of 15,300 -> payment_received.",
+  "classes": [
+    "payment_evidence"
+  ],
+  "expected_risk": "medium",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "uetr": "4cedc1c8-9bee-49b1-aeff-ce248c6bbc46",
+    "amount": {
+      "minor": 1530000,
+      "currency": "GBP"
+    },
+    "currency": "GBP",
+    "value_date": "2026-10-30",
+    "payer_name": "TIEN SHINHAN",
+    "reference": "BU-QUEKC7"
+  },
+  "rule_output": {
+    "uetrs": [
+      "4cedc1c8-9bee-49b1-aeff-ce248c6bbc46"
+    ],
+    "uetr_candidates_invalid": [],
+    "amounts": [
+      {
+        "minor": 1530000,
+        "currency": "GBP"
+      }
+    ],
+    "references": [
+      "BU-QUEKC7"
+    ],
+    "account_last4": [],
+    "evidence_value_dates": [
+      "2026-10-30"
+    ]
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C103",
+    "investor_id": "Senzu Labs round::s04",
+    "deal": "Senzu Labs round",
+    "transaction_ids": [
+      "b01"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "payment_received",
+  "notes": "pacs.008 without DbtrAcct / CdtrAcct: no account shape, so C-CLS-4a is not needed (Tien is in two deals, the exception could not apply). Rule label payment_evidence from IntrBkSttlmAmt. Reference BU-QUEKC7 links s04; b01 listed by reference and by amount on the value date; b04 'BU-QUEKC79' does not match (C-EXT-2). Body has no amount, so no amount mismatch. Received 2026-11-02 (Tien's sample may precede 11-03, plan section 4)."
+}
