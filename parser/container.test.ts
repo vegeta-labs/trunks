@@ -45,6 +45,7 @@ describe('parser container (tech design T7)', () => {
     expect(p.write_in!.ok).toBe(false)
     expect(p.jobs_dir!.ok).toBe(false) // other tasks' inputs and outputs are not even visible
     expect(p.other_job!.ok).toBe(false)
+    expect(p.proc_self!.ok, JSON.stringify(p.proc_self)).toBe(false)
     expect(p.proc_1_environ!.ok).toBe(false)
     expect(p.uid!.value).not.toBe(0)
     expect(p.unshare!.ok, JSON.stringify(p.unshare)).toBe(false) // no new namespaces inside a task (self-test WR-F3)

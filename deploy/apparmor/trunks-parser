@@ -33,6 +33,11 @@ profile trunks-parser flags=(attach_disconnected,mediate_deleted) {
   mount options in (rw, bind, rbind) /tmp/newroot/ -> /tmp/newroot/,
   mount options=(rw, silent, rprivate) -> /oldroot/,
   mount options=(rw, rprivate) -> /oldroot/,
+  # bubblewrap 0.12 (upstream 01e9432) binds the container's own /proc into the staging root, only while it builds the
+  # sandbox (for /proc/self/fd/N mount sources); the second pivot_root detaches the staging root with it, so a task
+  # never sees it. Exact source, target and flags as logged on Ubuntu 24.04 ("rw, rbind"; AppArmor matches a bind mount
+  # on MS_BIND|MS_REC only, so bubblewrap's MS_SILENT needs no second rule).
+  mount options=(rw, rbind) /oldroot/proc/ -> /proc/,
   mount fstype=tmpfs -> /newroot/**,
   mount fstype=devpts -> /newroot/**,
   mount fstype=mqueue -> /newroot/**,

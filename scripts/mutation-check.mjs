@@ -348,7 +348,7 @@ const MUTANTS = [
   ['src/pipeline/stages-e3.ts', "ORDER BY (status IN ('approved', 'sent')) DESC, approved_at DESC NULLS LAST, created_at DESC LIMIT 1", "ORDER BY (status IN ('approved', 'sent')) DESC, created_at DESC LIMIT 1", 'an older sent reply decides the actions (F23)', DB],
   ['src/pipeline/stages-e3.ts', 'const facts: CaseFacts = lk && cr.risk ?', 'if (!lk || !cr.risk) return 0\n  const facts: CaseFacts = lk && cr.risk ?', 'no assignment events before the first link step (F22)', DB],
   ['eval/metrics-e3.ts', "'party_role', 'account_last4', 'change_fields', 'document_types', 'deal'", "'party_role', 'deal'", 'injection scoring skips the enum arrays (F24)'],
-  ['eval/metrics-e3.ts', '[...new Set(v.map((x) => JSON.stringify(x)))].sort() : null', 'v.map((x) => JSON.stringify(x)) : null', 'enum arrays compared in order (F24)'],
+  ['eval/metrics-e3.ts', '[...new Set(v.map((x) => canonicalJson(x)))].sort() : null', 'v.map((x) => canonicalJson(x)) : null', 'enum arrays compared in order (F24)'],
   // self-review of the round-3 fixes
   ['src/pipeline/stages-e3.ts', '  const { gen, coherent } = await outputGeneration(', '  if (!cr.queue) return 0\n  const { gen, coherent } = await outputGeneration(', 'no case.closed before the Case is routed (S1)', DB],
   ['src/pipeline/stages-e3.ts', "filter((e) => coherent || e.type === 'case.created' || e.type", "filter((e) => coherent || e.type", 'assignments sent before case.created (S2)', DB],

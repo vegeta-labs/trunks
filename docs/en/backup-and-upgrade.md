@@ -100,6 +100,13 @@ When you are satisfied, either keep the restored project as your deployment, or 
    docker compose build
    ```
 
+   If the release notes say the parser's AppArmor profile changed (as in v0.5.2), load the new profile on the host
+   before starting:
+
+   ```sh
+   sudo cp deploy/apparmor/trunks-parser /etc/apparmor.d/ && sudo apparmor_parser -r -W /etc/apparmor.d/trunks-parser
+   ```
+
 4. Start it:
 
    ```sh

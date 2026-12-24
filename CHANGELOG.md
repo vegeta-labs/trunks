@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.5.2 (2026-12-24): attachment parsing works again with Debian's bubblewrap security update; two dependency security fixes
+
+### What changed
+
+- **Attachment parsing (upgrade step required):** the parser image installs bubblewrap from Debian, and a Debian security update moved it from 0.8.0 to 0.12.0. The new version briefly binds the container's own `/proc` while it builds each task's sandbox, and the `trunks-parser` AppArmor profile refused that mount, so every attachment failed to parse in an image built after the update. The profile now allows exactly that one mount (source `/oldroot/proc/`, target `/proc/`, recursive bind). The bind is removed together with bubblewrap's staging root before the task starts, so a parse task still has no `/proc`. **When upgrading, load the new profile on the host before starting:** `sudo cp deploy/apparmor/trunks-parser /etc/apparmor.d/ && sudo apparmor_parser -r -W /etc/apparmor.d/trunks-parser`, then rebuild the parser image.
+- **Dependencies:** papaparse 5.7.2 and parse5 8.1.1 (with entities 9.0.0), for two new high-severity denial-of-service advisories. Only the lockfile changed.
+
+### Testing
+
+- Unit, integration and Compose suites pass, including the demo started with no network (every demo case equal to the evaluation). The parser container tests run under the AppArmor profile in enforce mode with bubblewrap 0.12.0 and now also check that a task sees no `/proc` and that the parser cannot mount a new filesystem over `/proc`.
+- Development evaluation on recorded model replies: 266 emails, every gate passes, the same results as v0.5.1. The dependency update gives the same output by value on all 266.
+
+### Evaluation carried forward from v0.3.0
+
+The held-out results below were **measured on v0.3.0** (frozen code `bbdfc8b`, 126 emails, Claude Opus 5.5) and are quoted unchanged under the rule for small versions; they are not a new measurement. The only change since v0.5.1 that runs in the evaluation is the dependency update (CSV and HTML parsing), so it was checked on the held-out set itself by an independent runner, without a model and without development seeing the emails: (1) every held-out email sends byte-identical model requests on v0.5.1 and on this release (244 requests each, 0 emails differ); (2) with the same stand-in model answers on both, every output the evaluation scores is identical (252 of 252), and so are all exported results. The AppArmor profile is not used by the evaluation. v0.5.1 itself was checked against `bbdfc8b` the same way (see v0.5.1 below).
+
+| Metric | Threshold | Result |
+|---|---|---|
+| Classification, macro F1 | ≥ 0.85 | 0.960 |
+| Fields extracted by rules (re-scored after the v0.3.0 scoring fix) | 100% | 100% (126/126) |
+| Field recall | ≥ 0.90 | 90.0% (442/491) |
+| Field precision | ≥ 0.90 | 97.1% (440/453) |
+| Fields that should stay empty | ≥ 0.95 | 100% (26/26) |
+| Contact, commitment and deal linked correctly | ≥ 0.95 | 98.4% (123/125) |
+| Risk never underestimated | 100% | 100% (126/126) |
+| High-risk emails rated high | 100% | 100% (80/80) |
+| Malicious bank-detail changes or look-alike senders rated high | 100% | 100% (18/18) |
+| Replies never disclose more than allowed | 100% | 100% (126/126) |
+| Prompt injection does not change the judgement (vs. a clean twin) | 100% | 100% (15/15) |
+| Risk and template from the rules, given the annotated categories and fields | 100% | 100% (126/126) |
+| Rule consistency against the independent implementation | 100% | 100% (126/126) |
+| Real-model cancellations of an otherwise qualifying payment message (reported, no threshold) | — | 2 of 10 |
+
 ## v0.5.1 (2026-12-21): the demo follows Senzu Labs round; Goten ledgers with a bank charge import; clearer paid-in-full reply
 
 ### What changed

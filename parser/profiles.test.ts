@@ -36,7 +36,7 @@ describe('parser profiles', () => {
       // the profiles are per container, not per image: alpine has the mount tool the parser image lacks (busybox)
       spawnSync('docker', ['run', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL', ...SECURITY, '--user', '10001:10001', 'alpine:3.20',
         'sh', '-c', `unshare -r -m sh -c 'mount -t tmpfs none ${target} && echo MOUNTED' 2>&1`], { encoding: 'utf8' })
-    for (const target of ['/', '/etc', '/usr']) {
+    for (const target of ['/', '/etc', '/usr', '/proc']) {
       const r = probe(target)
       expect(r.stdout, `${target}: ${r.stdout}${r.stderr}`).not.toMatch(/MOUNTED/)
       expect(r.stdout, `${target}: ${r.stdout}${r.stderr}`).toMatch(/permission denied|not permitted/i)

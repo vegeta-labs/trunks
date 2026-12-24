@@ -1,5 +1,5 @@
 // Test-only task kinds used by TC-ING-10 to check the sandbox from the inside. Built into the test image only.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { connect } from 'node:net'
 import { spawnSync } from 'node:child_process'
 
@@ -19,6 +19,8 @@ if (mode === 'probe') {
   await tryIt('write_in', () => writeFileSync('/in/input2', 'x'))
   await tryIt('jobs_dir', () => readdirSync('/jobs'))
   await tryIt('other_job', () => readFileSync(arg!))
+  // the sandbox has no /proc at all (bubblewrap 0.12 binds the container's /proc only into its staging root, tech design v0.7.21)
+  await tryIt('proc_self', () => { if (!existsSync('/proc/self')) throw new Error('no /proc'); return 'visible' })
   await tryIt('proc_1_environ', () => readFileSync('/proc/1/environ', 'utf8').length)
   await tryIt('uid', () => process.getuid?.())
   // a new user (and network) namespace must be refused by the seccomp filter
