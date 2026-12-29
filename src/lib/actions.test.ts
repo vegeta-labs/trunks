@@ -33,4 +33,13 @@ describe('suggested actions (C-OUT-3)', () => {
     expect(closingLeadConfirmed({ ...ok, confirms: 'question' })).toBe(false)
     expect(run({ adopted: ['closing_confirmation'], leadConfirmed: true, deal: 'Northwind Robotics' })).toEqual(['record_lead_confirmation'])
   })
+
+  it('TC-OUT-13 tax_self_certification → forward_tax_forms with fixed details, after forward_to_legal', () => {
+    const a = suggestedActions({ adopted: ['tax_certificates', 'tax_self_certification'], fields: {}, template: null, commitment: null, deal: null, leadConfirmed: false })
+    expect(a).toEqual([
+      { action: 'forward_to_legal', details: 'Forward to the legal team' },
+      { action: 'forward_tax_forms', details: 'Forward the tax form to compliance and check that the investor has submitted it through the portal' },
+    ])
+    expect(run({ adopted: ['kyc_documents', 'tax_self_certification'] })).toEqual(['forward_kyc_documents', 'forward_tax_forms'])
+  })
 })

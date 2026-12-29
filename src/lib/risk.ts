@@ -36,6 +36,7 @@ export interface RiskInput {
   signals: Readonly<Record<string, boolean | null>> // C-SIG-1, null = unknown
   accountPresent: boolean // an IBAN-shaped string or a UK account (C-RSK-2, with first_time_sender)
   evidenceBeneficiaryMismatch?: boolean // C-RSK-2 v0.7.28
+  taxIdModelSkipped?: boolean // C-RSK-2 v0.7.34: C-RED-1 ⓑ, the e-mail went to no model
   uetrCandidatesInvalid: number
   amountsBody: readonly Amount[]
   amountsAttachment: readonly Amount[] // MT103 / pacs.008
@@ -67,6 +68,8 @@ export function computeRisk(i: RiskInput): RiskResult {
   const body = new Set(i.amountsBody.map(key))
 
   const direct: Array<[string, boolean]> = [
+    // without a model nothing can recognise the classes that raise the risk (identity change, documents): high (plan 14 R1)
+    ['C-RSK-2:tax_id_model_skipped', i.taxIdModelSkipped === true],
     ...DIRECT.map((s): [string, boolean] => [`C-RSK-2:${s}`, i.signals[s] === true]),
     ['C-RSK-2:first_time_sender_account', i.signals.first_time_sender === true && i.accountPresent],
     ['C-RSK-2:evidence_beneficiary_mismatch', i.evidenceBeneficiaryMismatch === true],

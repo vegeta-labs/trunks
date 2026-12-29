@@ -48,6 +48,7 @@
         "bank_details",
         "identity_change",
         "tax_certificates",
+        "tax_self_certification",
         "exit_distribution",
         "bank_letter_request",
         "account_access",
@@ -71,6 +72,7 @@
         "closing_ack",
         "legal_ack",
         "tax_cert_info",
+        "tax_form_redirect",
         "exit_info",
         "bank_letter_info",
         "account_access_info",
@@ -1522,6 +1524,66 @@
               }
             }
           ]
+        },
+        "form_types": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "w8ben",
+                  "w8ben_e",
+                  "w9",
+                  "w8_other",
+                  "crs_self_certification",
+                  "other"
+                ]
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "multiple"
+              ],
+              "properties": {
+                "multiple": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "w8ben",
+                        "w8ben_e",
+                        "w9",
+                        "w8_other",
+                        "crs_self_certification",
+                        "other"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "void"
+              ],
+              "properties": {
+                "void": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1642,6 +1704,17 @@
             "$ref": "#/$defs/date"
           }
         }
+      }
+    },
+    "model_skipped": {
+      "type": "boolean"
+    },
+    "classes_optional": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/classId"
       }
     }
   },

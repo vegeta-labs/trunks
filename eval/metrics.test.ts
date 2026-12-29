@@ -8,6 +8,18 @@ const out = (id: string, adopted: string[], fields: SystemOutput['fields'] = {},
 const floors = { payment_query: 'medium', complaint: 'medium', bank_details: 'high', bank_letter_request: 'low', unclassified: 'medium' } as const
 
 describe('PRD §6 E2 metrics', () => {
+  it('SCHEMA v0.7.3 classes_optional: adopted or not, the class and its own fields are not counted', () => {
+    const opt: Annotation = { ...ann('E1', ['payment_query'], { amount: { minor: 100, currency: 'GBP' } }), classes_optional: ['complaint'] }
+    const fields = new Map([['payment_query', ['amount']], ['complaint', ['complaint_topic']]])
+    for (const adopted of [['payment_query'], ['payment_query', 'complaint']]) {
+      const r = score([opt, ann('E2', ['complaint'])], [out('E1', adopted, { amount: { status: 'ok', value: { minor: 100, currency: 'GBP' }, candidates: [] }, complaint_topic: { status: 'ok', value: 'x', candidates: [] } }), out('E2', ['complaint'])], floors, fields)
+      expect(r.classification.perClass.complaint).toEqual({ f1: 1, tp: 1, fp: 0, fn: 0 })
+      expect(r.fieldPrecision.value).toBe(1)
+    }
+    // without the field table the optional class's field counts against precision
+    expect(score([opt], [out('E1', ['payment_query'], { complaint_topic: { status: 'ok', value: 'x', candidates: [] } })], floors).fieldPrecision.value).toBe(0)
+  })
+
   it('classification macro F1 over classes whose floor is not high, with positives only', () => {
     const r = score(
       [ann('E1', ['payment_query']), ann('E2', ['payment_query', 'bank_details']), ann('E3', ['complaint'])],

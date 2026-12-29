@@ -8,7 +8,7 @@ import type { ClassFloor } from './risk.ts'
 const classes: ClassFloor[] = [
   ['payment_query', 'medium'], ['payment_evidence', 'medium'], ['unreferenced_payment', 'medium'], ['kyc_documents', 'high'], ['withdrawal', 'high'],
   ['commitment_change', 'medium'], ['fee_or_terms_change', 'high'], ['closing_confirmation', 'medium'], ['legal_documents', 'high'], ['bank_details', 'high'],
-  ['identity_change', 'high'], ['tax_certificates', 'medium'], ['exit_distribution', 'medium'], ['bank_letter_request', 'low'], ['account_access', 'medium'],
+  ['identity_change', 'high'], ['tax_certificates', 'medium'], ['tax_self_certification', 'medium'], ['exit_distribution', 'medium'], ['bank_letter_request', 'low'], ['account_access', 'medium'],
   ['complaint', 'medium'], ['other_known', 'high'], ['unclassified', 'medium'],
 ].map(([id, risk_floor]) => ({ id: id!, risk_floor: risk_floor as ClassFloor['risk_floor'] }))
 const disclosing = new Set(['payment_received', 'payment_wait', 'payment_need_evidence', 'exit_info', 'withdrawal_ack', 'commitment_change_ack'])
@@ -156,5 +156,21 @@ describe('templates that assert receipt (C-DRF-7 v0.7.15)', () => {
     asserting.set('closing_ack', { id: 'closing_ack', discloses: true, asserts: true, placeholders: [] })
     expect(selectTemplate({ ...base, adopted: ['closing_confirmation'], templates: asserting })).toMatchObject({ template: 'safe_ack', step: '5' })
     expect(selectTemplate({ ...base, adopted: ['closing_confirmation'], ledger: 'received', templates: asserting }).template).toBe('closing_ack')
+  })
+
+  it('TC-DRF-29 tax_self_certification → tax_form_redirect (optional); with kyc → high → safe_ack; identity change → safe_ack; payment first', () => {
+    const withTax = new Map(templates).set('tax_form_redirect', { id: 'tax_form_redirect', discloses: false, asserts: false, placeholders: ['deployment_name'] })
+    const tax = (o: Partial<SelectInput>) => sel({ adopted: ['tax_self_certification'], linkedCommitment: false, ledger: null, templates: withTax, ...o })
+    expect(tax({})).toMatchObject({ template: 'tax_form_redirect', primary: 'tax_self_certification', step: '4' })
+    expect(tax({ mayDisclose: false }).template).toBe('tax_form_redirect') // not discloses_record
+    expect(tax({ adopted: ['tax_self_certification', 'kyc_documents'], risk: 'high' }).template).toBe('safe_ack')
+    expect(tax({ adopted: ['tax_self_certification', 'identity_change'], risk: 'high' }).template).toBe('safe_ack')
+    expect(tax({ adopted: ['tax_self_certification', 'payment_query'] }).primary).toBe('payment_query')
+    // after tax_certificates in the table: a tie goes to tax_certificates
+    expect(tax({ adopted: ['tax_self_certification', 'tax_certificates'] }).primary).toBe('tax_certificates')
+    // not configured → safe_ack, and the configuration need not provide it
+    expect(tax({ templates })).toMatchObject({ template: 'safe_ack', primary: 'tax_self_certification' })
+    expect(REQUIRED_TEMPLATES).not.toContain('tax_form_redirect')
+    expect(allowedManualTemplates({ classes, adopted: ['tax_self_certification'], risk: 'medium', linkedCommitment: false, ledger: null, payment: null, receivedDate: '2026-10-29', holidays, mayDisclose: true, templates: withTax })).toContain('tax_form_redirect')
   })
 })

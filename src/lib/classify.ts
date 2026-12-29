@@ -28,6 +28,7 @@ export interface RuleInput {
   evidenceAnywhere?: boolean // D7 (C-CLS-4a): an amount the rules parsed from a payment message, body or attachment
   exemptAttachment?: number | null // C-CLS-4a: index in attachmentTexts whose account shapes do not count
   priorBankRule?: boolean // C-CLS-4a E6: a bank_details rule label in any generation stays
+  taxFormAttachment?: boolean // C-CLS-4 v0.7.34: an attachment with tax-form evidence (C-RED-0 ① tax words, ② ⓑ ⓒ), now or kept
 }
 
 /** C-CLS-4 (v0.7.8): labels added whatever the model says. */
@@ -46,6 +47,8 @@ export function ruleLabels(i: RuleInput): string[] {
   if (i.priorBankRule) out.add('bank_details')
   if (i.esignInvite) out.add('legal_documents')
   if (i.paymentEvidenceParsed) out.add('payment_evidence')
+  // v0.7.34: any attachment with tax-form evidence (C-RED-0), whatever else it holds and whether or not a model was called
+  if (i.taxFormAttachment) out.add('tax_self_certification')
   return [...out]
 }
 

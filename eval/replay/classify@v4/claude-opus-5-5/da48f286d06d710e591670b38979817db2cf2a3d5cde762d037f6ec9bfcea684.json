@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"account_access\",\"confidence\":\"high\",\"reason\":\"Investor cannot sign in to the portal and password reset emails never arrive.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2219,
+  "outputTokens": 61
+ }
+}

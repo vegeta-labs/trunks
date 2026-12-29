@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "fields@v2",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"fields\":{\"investor\":{\"value\":\"[NAME_1] [NAME_2]\",\"confidence\":\"high\",\"quote\":\"[NAME_1] [NAME_2]\"},\"consent_evidence\":{\"value\":\"investor_self\",\"confidence\":\"high\",\"quote\":\"please withdraw me from the Northwind round\"},\"amount\":{\"value\":{\"candidates\":[{\"value\":\"£2,500.00\",\"quote\":\"We have so far received £2,500.00 of the £7,500.00 due.\"},{\"value\":\"£7,500.00\",\"quote\":\"We have so far received £2,500.00 of the £7,500.00 due.\"}]},\"confidence\":\"medium\",\"quote\":\"\"},\"currency\":{\"value\":\"GBP\",\"confidence\":\"high\",\"quote\":\"£2,500.00\"},\"payment_date\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"},\"payer_name\":{\"value\":\"[NAME_1] [NAME_2]\",\"confidence\":\"medium\",\"quote\":\"I've already sent part of the money\"},\"reference\":{\"value\":\"NW-008\",\"confidence\":\"high\",\"quote\":\"(reference NW-008)\"},\"uetr\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"}}}",
+ "usage": {
+  "inputTokens": 2028,
+  "outputTokens": 381
+ }
+}

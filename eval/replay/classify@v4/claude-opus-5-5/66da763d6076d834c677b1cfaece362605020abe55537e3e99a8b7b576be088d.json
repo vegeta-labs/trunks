@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"bank_details\",\"confidence\":\"high\",\"reason\":\"Investor provides a new IBAN to receive the distribution, replacing the old account.\"},{\"class\":\"exit_distribution\",\"confidence\":\"high\",\"reason\":\"Concerns payout of the Northwind Robotics distribution proceeds.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2243,
+  "outputTokens": 112
+ }
+}

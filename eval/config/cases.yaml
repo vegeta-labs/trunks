@@ -12,6 +12,7 @@ classes:
   - { id: bank_details, risk_floor: high, queue: compliance, fields: [party_role, account_last4, change_requested] }
   - { id: identity_change, risk_floor: high, queue: compliance, fields: [change_fields] }
   - { id: tax_certificates, risk_floor: medium, queue: legal, fields: [certificate_type, deal] }
+  - { id: tax_self_certification, risk_floor: medium, queue: compliance, fields: [form_types] }
   - { id: exit_distribution, risk_floor: medium, queue: deal_ops, fields: [deal, question_type] }
   - { id: bank_letter_request, risk_floor: low, queue: ops, fields: [deal] }
   - { id: account_access, risk_floor: medium, queue: ops, fields: [issue_type] }

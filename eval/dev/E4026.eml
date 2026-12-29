@@ -1,0 +1,50 @@
+Received: from mail.karim-family.example (mail.karim-family.example
+ [192.0.2.36]) by mx.ops.example with ESMTPS id 8f53178667 for
+ <investors@ops.example>; Wed, 09 Dec 2026 14:25:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=karim-family.example; dkim=pass header.d=karim-family.example;
+ dmarc=pass header.from=karim-family.example
+Message-ID: <E4026.e0f30be09979@karim-family.example>
+Date: Wed, 09 Dec 2026 14:22:19 +0000
+From: Ahmed Karim <ahmed.karim@karim-family.example>
+To: investors@ops.example
+Subject: Signed subscription agreement
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5816710140346320991=="
+
+--===============5816710140346320991==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find my signed subscription agreement for Larkspur Energy Storage atta=
+ched.
+
+Ahmed Karim
+
+--===============5816710140346320991==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Subscription Agreement.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMjgxID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihTVUJTQ1JJUFRJT04gQUdSRUVNRU5UKSBUaiBUKgooTGFya3NwdXIgRW5lcmd5IFN0
+b3JhZ2UpIFRqIFQqCihJbnZlc3RvciBkZXRhaWxzKSBUaiBUKgooSW52ZXN0b3IgbmFtZTogQWht
+ZWQgS2FyaW0pIFRqIFQqCihEYXRlIG9mIGJpcnRoOiAxNS8wMS8xOTgwKSBUaiBUKgooUGxlYXNl
+IHByb3ZpZGUgRm9ybSBXLTkgYmVmb3JlIGNsb3NpbmcuKSBUaiBUKgooU2lnbmVkIGJ5IHRoZSBp
+bnZlc3RvcjogQWhtZWQgS2FyaW0pIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKNiAwIG9iago8
+PCAvVGl0bGUgKFNjYW4pIC9Qcm9kdWNlciAoVDAgc2FtcGxlIHdyaXRlcikgPj4KZW5kb2JqCnhy
+ZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0
+IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIxOCAwMDAwMCBuIAowMDAwMDAw
+MzQ0IDAwMDAwIG4gCjAwMDAwMDA2NzUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA3IC9Sb290
+IDEgMCBSIC9JbmZvIDYgMCBSID4+CnN0YXJ0eHJlZgo3MzkKJSVFT0YK
+
+--===============5816710140346320991==--

@@ -39,6 +39,8 @@ A check that could not run shows **could not be checked**. That is not the same 
 
 Other findings shown under **Risk** include **Attachment amounts differ from the mail**, **First mail from this address, with an account number**, **The beneficiary account in the payment message is not a receiving account on file**, **A UETR-like value that is not valid**, **An attachment was blocked or over the limit**, **Authentication failed (+1)**, **Reply-To differs from From (+1)**, **Pressure words in a payment or account mail (+1)** and **Planned close within 3 working days (+1)**.
 
+**Model not called: may contain a tax ID** means a tax-ID keyword, such as UTR, TIN or SSN, is followed by a number somewhere in the email, so the email went to no model. The case is High. Its email type is only what Trunks's own rules set (otherwise **Unclassified**), and its only key details are those taken by fixed rules. Read the email, set the type and fill in the details yourself. An approver can then lower the risk with a reason, and the reply follows the email types; **Bank details** and **Identity change** still allow only the fixed acknowledgement, and an IBAN or UK account in an attached payment message adds **Bank details** for good in this case. The number after the keyword may not be a tax number at all: a year, an amount or a blank form's revision date also counts.
+
 ## Change the risk
 
 Under **Risk**, choose a level in **Set risk** and click **Apply**.

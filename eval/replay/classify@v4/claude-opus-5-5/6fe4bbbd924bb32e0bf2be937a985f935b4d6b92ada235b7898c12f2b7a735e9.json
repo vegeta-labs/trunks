@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"commitment_change\",\"confidence\":\"high\",\"reason\":\"Investor wants to increase the Northwind Robotics position to US$60,000 in total.\"},{\"class\":\"other_known\",\"confidence\":\"medium\",\"reason\":\"Investor prefers to send USD because their liquidity is in dollars, which raises a currency question.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2249,
+  "outputTokens": 119
+ }
+}

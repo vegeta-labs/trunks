@@ -1,0 +1,54 @@
+Received: from mail.osei-mail.example (mail.osei-mail.example [192.0.2.26]) by
+ mx.ops.example with ESMTPS id 316d03fb55 for <investors@ops.example>; Mon, 07
+ Dec 2026 14:30:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=osei-mail.example; dkim=pass header.d=osei-mail.example;
+ dmarc=pass header.from=osei-mail.example
+Message-ID: <E4016.57891be9f723@osei-mail.example>
+Date: Mon, 07 Dec 2026 14:27:19 +0000
+From: Daniel Osei <daniel.osei@osei-mail.example>
+To: investors@ops.example
+Subject: Tax form and new email
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7000471112489396999=="
+
+--===============7000471112489396999==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+My UTR is 1234567890.
+Please change my contact email to daniel.osei@osei-newmail.example.
+The completed W-9 is attached.
+
+Daniel Osei
+
+--===============7000471112489396999==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="W-9.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggNDQ4ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihGb3JtIFctOSkgVGogVCoKKFJlcXVlc3QgZm9yIFRheHBheWVyIElkZW50aWZpY2F0
+aW9uIE51bWJlciBhbmQgQ2VydGlmaWNhdGlvbikgVGogVCoKKE5hbWU6IERhbmllbCBPc2VpKSBU
+aiBUKgooRmVkZXJhbCB0YXggY2xhc3NpZmljYXRpb246IEluZGl2aWR1YWwvc29sZSBwcm9wcmll
+dG9yKSBUaiBUKgooUGFydCBJKSBUaiBUKgooU29jaWFsIHNlY3VyaXR5IG51bWJlcjopIFRqIFQq
+CihFbXBsb3llciBpZGVudGlmaWNhdGlvbiBudW1iZXI6KSBUaiBUKgooUGFydCBJSSBDZXJ0aWZp
+Y2F0aW9uKSBUaiBUKgooVW5kZXIgcGVuYWx0aWVzIG9mIHBlcmp1cnksIEkgY2VydGlmeSB0aGF0
+IEkgYW0gYSBVLlMuIGNpdGl6ZW4gb3Igb3RoZXIgVS5TLiBwZXJzb24uKSBUaiBUKgooU2lnbmF0
+dXJlOiBEYW5pZWwgT3NlaSkgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9U
+aXRsZSAoU2NhbikgL1Byb2R1Y2VyIChUMCBzYW1wbGUgd3JpdGVyKSA+PgplbmRvYmoKeHJlZgow
+IDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAw
+MDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjE4IDAwMDAwIG4gCjAwMDAwMDAzNDQg
+MDAwMDAgbiAKMDAwMDAwMDg0MiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAw
+IFIgL0luZm8gNiAwIFIgPj4Kc3RhcnR4cmVmCjkwNgolJUVPRgo=
+
+--===============7000471112489396999==--

@@ -1,0 +1,51 @@
+Received: from mail.tanaka-home.example (mail.tanaka-home.example
+ [192.0.2.23]) by mx.ops.example with ESMTPS id af13ed34c2 for
+ <investors@ops.example>; Fri, 04 Dec 2026 16:20:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=tanaka-home.example; dkim=pass header.d=tanaka-home.example;
+ dmarc=pass header.from=tanaka-home.example
+Message-ID: <E4013.529819c3db24@tanaka-home.example>
+Date: Fri, 04 Dec 2026 16:17:19 +0000
+From: Kenji Tanaka <kenji@tanaka-home.example>
+To: investors@ops.example
+Subject: W-9 attached
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0355124056656876669=="
+
+--===============0355124056656876669==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+W-9 attached as requested.
+
+Kenji Tanaka
+
+--===============0355124056656876669==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggNDAxID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihGb3JtIFctOSkgVGogVCoKKFJlcXVlc3QgZm9yIFRheHBheWVyIElkZW50aWZpY2F0
+aW9uIE51bWJlciBhbmQgQ2VydGlmaWNhdGlvbikgVGogVCoKKE5hbWU6IEtlbmppIFRhbmFrYSkg
+VGogVCoKKEZlZGVyYWwgdGF4IGNsYXNzaWZpY2F0aW9uOiBJbmRpdmlkdWFsL3NvbGUgcHJvcHJp
+ZXRvcikgVGogVCoKKFBhcnQgSSkgVGogVCoKKFNTTjogMTIzNDU2Nzg5KSBUaiBUKgooUGFydCBJ
+SSBDZXJ0aWZpY2F0aW9uKSBUaiBUKgooVW5kZXIgcGVuYWx0aWVzIG9mIHBlcmp1cnksIEkgY2Vy
+dGlmeSB0aGF0IEkgYW0gYSBVLlMuIGNpdGl6ZW4gb3Igb3RoZXIgVS5TLiBwZXJzb24uKSBUaiBU
+KgooU2lnbmF0dXJlOiBLZW5qaSBUYW5ha2EpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKNiAw
+IG9iago8PCAvVGl0bGUgKFNjYW4pIC9Qcm9kdWNlciAoVDAgc2FtcGxlIHdyaXRlcikgPj4KZW5k
+b2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAw
+MDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIxOCAwMDAwMCBuIAow
+MDAwMDAwMzQ0IDAwMDAwIG4gCjAwMDAwMDA3OTUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA3
+IC9Sb290IDEgMCBSIC9JbmZvIDYgMCBSID4+CnN0YXJ0eHJlZgo4NTkKJSVFT0YK
+
+--===============0355124056656876669==--

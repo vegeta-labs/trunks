@@ -32,7 +32,7 @@ Read the email before you read what Trunks says about it.
 
 Each attachment shows its file name, type and two results, for example **MT103_Krillin.txt — txt, scan clean, parse parsed**. **scan** is the virus scan. **parse** is whether Trunks could read the file's contents.
 
-A file marked **Possible KYC document** may be an identity document. KYC stands for "know your customer": the identity checks on investors. Trunks does not send the contents of these files to any model, and it passes them on to your KYC location. The tag next to the file shows how that went:
+A file marked **Possible KYC document** may be an identity document or an investor's tax form (W-8, W-9, self-certification). KYC stands for "know your customer": the identity checks on investors. Trunks does not send the contents of these files to any model, and it passes them on to your KYC location. The tag next to the file shows how that went:
 
 | Tag | Meaning |
 |---|---|
@@ -78,12 +78,15 @@ Each type has a starting risk and a usual queue. These are the defaults; your ad
 | Bank details | High | Compliance |
 | Identity change | High | Compliance |
 | Tax certificates | Medium | Legal |
+| Tax self-certification | Medium | Compliance |
 | Exit distribution | Medium | Deal operations |
 | Bank letter request | Low | Operations |
 | Account access | Medium | Operations |
 | Complaint | Medium | Operations lead |
 | Other known request | High | Operations lead |
 | Unclassified | Medium | Operations |
+
+**Tax self-certification** is an investor's own tax form: W-8BEN, W-8BEN-E, W-9, a CRS self-certification or a tax residence declaration. **Tax certificates** are certificates the deal issues, such as EIS or SEIS certificates. When an attachment looks like a tax form, Trunks sets **Tax self-certification** itself, whatever the model says; the form's contents go to no model and are passed on to your KYC location. When the risk allows it, the reply **Tax form: use the investor portal** asks the investor not to send tax forms or tax numbers by email. Check that your team has passed the form to compliance.
 
 ## 3. Check the key details
 

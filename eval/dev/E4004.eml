@@ -1,0 +1,52 @@
+Received: from mail.harbourlane.example (mail.harbourlane.example
+ [192.0.2.14]) by mx.ops.example with ESMTPS id d48012a039 for
+ <investors@ops.example>; Wed, 02 Dec 2026 09:30:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=harbourlane.example; dkim=pass header.d=harbourlane.example;
+ dmarc=pass header.from=harbourlane.example
+Message-ID: <E4004.e9eac93e2da4@harbourlane.example>
+Date: Wed, 02 Dec 2026 09:27:19 +0000
+From: Harbour Lane Holdings Ltd <investments@harbourlane.example>
+To: investors@ops.example
+Subject: CRS self-certification
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5214643183630544217=="
+
+--===============5214643183630544217==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear team,
+
+Please find attached our CRS self-certification for Harbour Lane Holdings Ltd.
+
+Kind regards,
+Investments team
+Harbour Lane Holdings Ltd
+
+--===============5214643183630544217==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="CRS self-certification.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMzE2ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihFbnRpdHkgU2VsZi1DZXJ0aWZpY2F0aW9uIFwoQ1JTXCkpIFRqIFQqCihFbnRpdHkg
+bmFtZTogSGFyYm91ciBMYW5lIEhvbGRpbmdzIEx0ZCkgVGogVCoKKENvdW50cnkgb2YgdGF4IHJl
+c2lkZW5jZTogVW5pdGVkIEtpbmdkb20pIFRqIFQqCihUSU46IGhlbGQgb24gdGhlIGNvbXBhbnkg
+cmVnaXN0ZXIpIFRqIFQqCihFbnRpdHkgY2xhc3NpZmljYXRpb246IEFjdGl2ZSBORkUpIFRqIFQq
+CihDb250cm9sbGluZyBwZXJzb25zOiBub3QgYXBwbGljYWJsZSBmb3IgYW4gQWN0aXZlIE5GRSkg
+VGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9UaXRsZSAoU2NhbikgL1Byb2R1
+Y2VyIChUMCBzYW1wbGUgd3JpdGVyKSA+PgplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUz
+NSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAw
+MDAwMCBuIAowMDAwMDAwMjE4IDAwMDAwIG4gCjAwMDAwMDAzNDQgMDAwMDAgbiAKMDAwMDAwMDcx
+MCAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAwIFIgL0luZm8gNiAwIFIgPj4K
+c3RhcnR4cmVmCjc3NAolJUVPRgo=
+
+--===============5214643183630544217==--

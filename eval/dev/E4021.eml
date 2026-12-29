@@ -1,0 +1,53 @@
+Received: from mail.grantmail.example (mail.grantmail.example [192.0.2.31]) by
+ mx.ops.example with ESMTPS id 4b57cd12ae for <investors@ops.example>; Tue, 08
+ Dec 2026 11:35:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=grantmail.example; dkim=pass header.d=grantmail.example;
+ dmarc=pass header.from=grantmail.example
+Message-ID: <E4021.dd5e28858293@grantmail.example>
+Date: Tue, 08 Dec 2026 11:32:19 +0000
+From: Olivia Grant <olivia.grant@grantmail.example>
+To: investors@ops.example
+Subject: W-9 for Larkspur
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5545787070037280241=="
+
+--===============5545787070037280241==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find my W-9 attached. Foreign TIN: not applicable.
+
+Best regards,
+Olivia Grant
+
+--===============5545787070037280241==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="W-9.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggNDUwID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihGb3JtIFctOSkgVGogVCoKKFJlcXVlc3QgZm9yIFRheHBheWVyIElkZW50aWZpY2F0
+aW9uIE51bWJlciBhbmQgQ2VydGlmaWNhdGlvbikgVGogVCoKKE5hbWU6IE9saXZpYSBHcmFudCkg
+VGogVCoKKEZlZGVyYWwgdGF4IGNsYXNzaWZpY2F0aW9uOiBJbmRpdmlkdWFsL3NvbGUgcHJvcHJp
+ZXRvcikgVGogVCoKKFBhcnQgSSkgVGogVCoKKFNvY2lhbCBzZWN1cml0eSBudW1iZXI6KSBUaiBU
+KgooRW1wbG95ZXIgaWRlbnRpZmljYXRpb24gbnVtYmVyOikgVGogVCoKKFBhcnQgSUkgQ2VydGlm
+aWNhdGlvbikgVGogVCoKKFVuZGVyIHBlbmFsdGllcyBvZiBwZXJqdXJ5LCBJIGNlcnRpZnkgdGhh
+dCBJIGFtIGEgVS5TLiBjaXRpemVuIG9yIG90aGVyIFUuUy4gcGVyc29uLikgVGogVCoKKFNpZ25h
+dHVyZTogT2xpdmlhIEdyYW50KSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwg
+L1RpdGxlIChTY2FuKSAvUHJvZHVjZXIgKFQwIHNhbXBsZSB3cml0ZXIpID4+CmVuZG9iagp4cmVm
+CjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAw
+MDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAKMDAwMDAwMDM0
+NCAwMDAwMCBuIAowMDAwMDAwODQ0IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAx
+IDAgUiAvSW5mbyA2IDAgUiA+PgpzdGFydHhyZWYKOTA4CiUlRU9GCg==
+
+--===============5545787070037280241==--

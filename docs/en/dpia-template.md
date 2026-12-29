@@ -37,7 +37,7 @@ For each inbound email in the configured mailboxes, the software:
    flags or deletes mail.
 2. Scans attachments for viruses, then parses those that passed in a sandbox with no network.
 3. Extracts facts with fixed rules: references, amounts, dates, UETRs, payment messages.
-4. Decides with fixed code which attachments may be KYC documents. Their content is never sent to any model.
+4. Decides with fixed code which attachments may be KYC documents (tax forms included). Their content is never sent to any model. An email in which a tax-ID keyword (UTR, TIN, SSN and others) is followed by a digit within 120 characters, in the same text, is not sent to any model at all.
 5. Redacts sensitive values (account numbers, sort codes, ID numbers, dates of birth, addresses, phone numbers, email
    local parts, names in the directory) and sends the **redacted** text to the configured language model. The model
    classifies the email and extracts fields. It writes no outbound text and takes no action.
@@ -68,7 +68,7 @@ What the software does **not** do:
 |---|---|---|
 | Mailboxes | Any number of IMAP, Gmail, Microsoft 365 or `.eml` mailboxes, each configured by name | [to complete: which mailboxes, whose mail] |
 | Data subjects | Senders and recipients of emails; people named in emails and attachments; investors and contacts in your directory; your staff who use the app | [to complete: e.g. investors, their representatives, advisers, counterparties, staff; any children or vulnerable people?] |
-| Personal data | Names, email addresses, phone numbers, postal addresses; email contents and attachments; bank account details and payment information in emails; identity documents in attachments (possible-KYC); commitment and ledger amounts from your directory; user accounts and actions of your staff | [to complete] |
+| Personal data | Names, email addresses, phone numbers, postal addresses; email contents and attachments; bank account details and payment information in emails; identity documents and investors' tax forms (W-8, W-9, CRS self-certifications) in attachments (possible-KYC); tax identification numbers in emails; commitment and ledger amounts from your directory; user accounts and actions of your staff | [to complete] |
 | Special category / criminal offence data | The software does not look for these. It may receive them if senders include them. | [to complete: your assessment] |
 | Volume | [to complete: emails per month, number of directory entries] | |
 | Geography | Where your hosts and providers process data | [to complete] |
@@ -106,11 +106,11 @@ Complete one row per target you enable. Rows you do not enable: write "not used"
 | **Google token endpoint** (`oauth2.googleapis.com`) | OAuth client id and secret, refresh token | [to complete] | [to complete] | [to complete] | [to complete] |
 | **Microsoft Graph** (`graph.microsoft.com`) | full emails (read), folder names, the app's own permission records | [to complete] | [to complete] | [to complete] | [to complete] |
 | **Microsoft token endpoint** (`login.microsoftonline.com`) | client credentials | [to complete] | [to complete] | [to complete] | [to complete] |
-| **Language model provider** (hosted, or a local Ollama) | **redacted** email text and file names; never possible-KYC attachment content | [to complete] | [to complete] | [to complete: the `model.dpa` setting records only your declaration] | [to complete: `model.region`, `model.transfer_basis`] |
+| **Language model provider** (hosted, or a local Ollama) | **redacted** email text and file names; never possible-KYC attachment content; nothing of an email in which a tax-ID keyword is followed by a number | [to complete] | [to complete] | [to complete: the `model.dpa` setting records only your declaration] | [to complete: `model.region`, `model.transfer_basis`] |
 | **S3-compatible storage** | encrypted raw emails and attachments | [to complete]. This release stores files on the local `files` volume; S3 is listed in the design for later use. | [to complete] | [to complete] | [to complete] |
 | **OIDC identity provider**, optional | staff sign-in (subject id, email or user name, role claim) | [to complete] | [to complete] | [to complete] | [to complete] |
 | **Event webhook**, optional | events with a closed list of fields (Case ids, categories, risk, actions, amounts; bank account numbers as the last 4 digits only) | [to complete] | [to complete] | [to complete] | [to complete] |
-| **KYC webhook or KYC folder** | possible-KYC attachment files, with Case id and SHA-256 | [to complete] | [to complete] | [to complete] | [to complete] |
+| **KYC webhook or KYC folder** | possible-KYC attachment files (identity documents and tax forms), with Case id and SHA-256 | [to complete] | [to complete] | [to complete] | [to complete] |
 
 Other connections of the standard Compose set-up that carry no email content:
 
@@ -162,7 +162,7 @@ Details: [Retention](retention.md).
 | Question | Software facts | Your answer |
 |---|---|---|
 | Does the processing achieve the purpose? Is there a less intrusive way? | — | [to complete] |
-| Data minimisation | Only configured mailboxes and labels or folders are read. Sent, drafts, spam and trash are never received from Gmail. The model receives redacted text only, and no possible-KYC content. Events and CSV exports have a fixed list of fields. | [to complete] |
+| Data minimisation | Only configured mailboxes and labels or folders are read. Sent, drafts, spam and trash are never received from Gmail. The model receives redacted text only, no possible-KYC content, and nothing of an email in which a tax-ID keyword is followed by a number. Events and CSV exports have a fixed list of fields. | [to complete] |
 | Accuracy | People review every Case. Model fields need provenance quotes, and invalid values are discarded. Emailed payment confirmations never count as received. Emailed bank details are never applied. | [to complete] |
 | Transparency to data subjects | — | [to complete: privacy notice wording] |
 | Data subject rights (access, erasure, objection) | The software has no dedicated rights-request feature. Data is encrypted per value. The review UI has no search: it lists Cases with filters by status, queue and risk only. To find a person's Cases, search the Case CSV export (it lists each Case's sender address) and the action CSV export (it lists investor names), then open each Case at `https://<your app>/#case=<case_id>`. This finds only Cases where the person is the sender or the linked investor; Cases where they are only mentioned (in the text, in Cc or in an attachment) cannot be found with this version's tools, so cover them in your own procedure. | [to complete: your procedure] |
@@ -178,7 +178,7 @@ they do not decide the residual risk.
 | # | Risk to individuals | Software measures | Likelihood | Severity | Residual risk |
 |---|---|---|---|---|---|
 | R1 | Unauthorised access to emails and identity documents | Encryption at rest of all text and files; roles; read-only root file systems; parser with no network and no secrets; HTTPS-only cookies; CSRF protection; no secrets in logs | [to complete] | [to complete] | [to complete] |
-| R2 | Disclosure to the model provider | Redaction before every call; possible-KYC content never sent; start-up refusal without an agreement; option of a local model | [to complete] | [to complete] | [to complete] |
+| R2 | Disclosure to the model provider | Redaction before every call; possible-KYC content never sent; emails with a tax-ID keyword and a number never sent (a tax number with no keyword may still reach the model); start-up refusal without an agreement; option of a local model | [to complete] | [to complete] | [to complete] |
 | R3 | A wrong reply sent to a fraudster, or record data disclosed to the wrong person | Fixed templates; record data only for authenticated senders linked to the commitment; bank-detail Cases get `safe_ack` only; a person approves and sends every reply | [to complete] | [to complete] | [to complete] |
 | R4 | Payment-redirection fraud succeeds | Emailed bank details never applied; verification task with a call to the number on file, two people and a cooling-off period | [to complete] | [to complete] | [to complete] |
 | R5 | A risk flag leaks to the sender ("tipping off") | Risk flags never in outbound text; internal-term checks on templates and final replies | [to complete] | [to complete] | [to complete] |

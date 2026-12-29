@@ -137,3 +137,27 @@ Extend `selfcheck.py` with every concrete example in TC-CLS-10 to TC-CLS-18, TC-
 
 ## Done when
 `python3 eval/oracle/selfcheck.py` passes and `check_actual.py` handles files with and without `f1_input`; list your new readings in `eval/oracle/READINGS.md`. Report back a short summary, the readings, and every place the PRD was ambiguous or contradicted a test case. Do not resolve those silently.
+
+# Oracle brief, part 6 (T0: tax IDs and tax forms)
+
+Same rules as above: read **only** `docs/01_PRD.md` (v0.7.34), `docs/04_TEST_PLAN.md` (v0.7.34), `eval/SCHEMA.md` (v0.7.2), this file, the existing files in `eval/oracle/`, the sample files `eval/dev/<id>.eml` / `.json`, and the regression inputs the T0 plan-review regression inputs (2026-12-22, not published) (inputs only: its «预期» column is a claim to verify against the PRD, not an answer; report every disagreement). Never `src/`, `parser/`, `scripts/`, `eval/*.ts`, any TypeScript, any other file in `docs/review/`, the holdout or `.env*`. Python standard library only. Keep every earlier function working. Add `# READING:` comments and `READINGS.md` entries for every interpretation.
+
+## Goal
+Independent Python reference for the T0 rules (PRD v0.7.34): C-RED-1 tax IDs ⓐ (shape → `[ID_n]`) and ⓑ (keyword followed within 120 characters by any digit → the whole email goes to no model); C-RED-0 ① tax-form file-name words, ② the three new content clauses (title line ⓑ, title line + second signal ⓒ, the tax-ID rule ⓓ), and the split between «tax-form evidence» and «other evidence»; the note given to the model (`[content withheld: possible tax form]` / `[content withheld: possible KYC document]`); C-CLS-4's `tax_self_certification` rule label; C-RSK-2 `tax_id_model_skipped`; C-DRF-5 `tax_form_redirect` (optional template: absent from the configuration → `safe_ack`); C-OUT-3 `forward_tax_forms`.
+
+## Functions (add to the CLI)
+40. Extend `redact` with C-RED-1 ⓐ (both shapes, `ID` kind). ⓑ never produces spans.
+41. `tax_id_stop` `{segments: [str]}` → `{hit: bool, hits: [{segment: int, keyword: str, start: int}]}` (C-RED-1 ⓑ; each segment judged on its own, never across segments; groups A, B, C as the PRD lists them, longest keyword at one position, the C-group case rule, suffixes, the «not preceded by a letter or digit / not followed by a letter» boundaries, 120 characters after the keyword ends, a line break counts as one character — decide CRLF from the PRD text and record it).
+42. `tax_email_stop` `{t0_input}` (shape in test plan §3, T0 paragraph) → `{hit: bool}`: builds the segment list the PRD names (subject, sender display name, plain body, HTML body text, every attachment file name, every attachment's own text including nested children) and calls 41.
+43. Extend `kyc`: output adds `tax_form_evidence: bool`, `other_evidence: bool`, `note: "possible tax form"|"possible KYC document"|null`, and `clauses` gains labels for the new clauses (choose names, record them). Decide from the PRD how nested children's text counts for ② ⓑ ⓒ ⓓ and record it.
+44. Extend `rule_labels` (or add a function) so `tax_self_certification` is added when any attachment has tax-form evidence, also when the email was stopped by ⓑ.
+45. Extend `risk` with the `tax_id_model_skipped` signal (reason id `C-RSK-2:tax_id_model_skipped`), `template` with `tax_form_redirect` and a `templates_configured` input (missing → today's behaviour: all configured), `actions` with `forward_tax_forms`. Use the class order of PRD §3.1 v0.7.34.
+
+## Consistency check
+Extend `check_actual.py`: when an `<id>.actual.json` has `t0_input` / `t0_output` (test plan §3, T0 paragraph), read `Subject` and the `From` display name from `eval/dev/<id>.eml` yourself and compare with `t0_input`; recompute the stop decision (compare with `model_skipped`; stopped ⇒ `model_requests == 0`, not stopped ⇒ `> 0`), each top-level attachment's evidence, `maybe_kyc` and note, the `tax_self_certification` rule label, risk and template; report each mismatch with sample id (and ordinal).
+
+## Self-check
+Extend `selfcheck.py` with every concrete example in TC-RED-14 to TC-RED-17, TC-CLS-19, TC-DRF-29, TC-OUT-13, every inline example in PRD C-RED-1 / C-RED-0 (v0.7.34 parts), and every row of the regression-inputs file that can be written as a function input (sections A, B, C). For each, name the check after the TC id or the regression row (e.g. `REG-A11`).
+
+## Done when
+`python3 eval/oracle/selfcheck.py` passes (all old checks too) and `check_actual.py` handles files with and without `t0_input`; list your new readings in `READINGS.md`. Report back a short summary, the readings, and every place where the PRD was ambiguous, contradicted a test case, or disagreed with the regression file's «预期». Do not resolve those silently.

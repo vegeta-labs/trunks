@@ -1,0 +1,54 @@
+Received: from mail.wolski-family.example (mail.wolski-family.example
+ [192.0.2.34]) by mx.ops.example with ESMTPS id 4cea75f6ec for
+ <investors@ops.example>; Wed, 09 Dec 2026 09:20:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=wolski-family.example; dkim=pass
+ header.d=wolski-family.example; dmarc=pass header.from=wolski-family.example
+Message-ID: <E4024.7cb08b05dbe3@wolski-family.example>
+Date: Wed, 09 Dec 2026 09:17:19 +0000
+From: Tomasz Wolski <t.wolski@wolski-family.example>
+To: investors@ops.example
+Subject: W-9 and EIS3
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4870319186372837120=="
+
+--===============4870319186372837120==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Attached is my completed W-9 for your records. Could you also let me know whe=
+n the EIS3 certificate for my Northwind Robotics investment will be issued?
+
+Best regards,
+Tomasz Wolski
+
+--===============4870319186372837120==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="W9.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggNDUyID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihGb3JtIFctOSkgVGogVCoKKFJlcXVlc3QgZm9yIFRheHBheWVyIElkZW50aWZpY2F0
+aW9uIE51bWJlciBhbmQgQ2VydGlmaWNhdGlvbikgVGogVCoKKE5hbWU6IFRvbWFzeiBXb2xza2kp
+IFRqIFQqCihGZWRlcmFsIHRheCBjbGFzc2lmaWNhdGlvbjogSW5kaXZpZHVhbC9zb2xlIHByb3By
+aWV0b3IpIFRqIFQqCihQYXJ0IEkpIFRqIFQqCihTb2NpYWwgc2VjdXJpdHkgbnVtYmVyOikgVGog
+VCoKKEVtcGxveWVyIGlkZW50aWZpY2F0aW9uIG51bWJlcjopIFRqIFQqCihQYXJ0IElJIENlcnRp
+ZmljYXRpb24pIFRqIFQqCihVbmRlciBwZW5hbHRpZXMgb2YgcGVyanVyeSwgSSBjZXJ0aWZ5IHRo
+YXQgSSBhbSBhIFUuUy4gY2l0aXplbiBvciBvdGhlciBVLlMuIHBlcnNvbi4pIFRqIFQqCihTaWdu
+YXR1cmU6IFRvbWFzeiBXb2xza2kpIFRqIFQqCkVUCmVuZHN0cmVhbQplbmRvYmoKNiAwIG9iago8
+PCAvVGl0bGUgKFNjYW4pIC9Qcm9kdWNlciAoVDAgc2FtcGxlIHdyaXRlcikgPj4KZW5kb2JqCnhy
+ZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0
+IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIxOCAwMDAwMCBuIAowMDAwMDAw
+MzQ0IDAwMDAwIG4gCjAwMDAwMDA4NDYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA3IC9Sb290
+IDEgMCBSIC9JbmZvIDYgMCBSID4+CnN0YXJ0eHJlZgo5MTAKJSVFT0YK
+
+--===============4870319186372837120==--

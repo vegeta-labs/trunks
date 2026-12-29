@@ -1,0 +1,19 @@
+Received: from mail.holloway-trust.example (mail.holloway-trust.example
+ [192.0.2.21]) by mx.ops.example with ESMTPS id 551e5c61b9 for
+ <investors@ops.example>; Fri, 04 Dec 2026 10:40:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=holloway-trust.example; dkim=pass
+ header.d=holloway-trust.example; dmarc=pass
+ header.from=holloway-trust.example
+Message-ID: <E4011.2d69cb6fff5f@holloway-trust.example>
+Date: Fri, 04 Dec 2026 10:37:19 +0000
+From: Beatrice Holloway <bea@holloway-trust.example>
+To: investors@ops.example
+Subject: Trust tax number
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,</p><p>For the Holloway Family Trust file on Larkspur En=
+ergy Storage, our trust EIN: 98-7654321.</p><p>Best regards,<br>Beatrice Holl=
+oway</p></body></html>

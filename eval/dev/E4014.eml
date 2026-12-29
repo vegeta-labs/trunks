@@ -1,0 +1,47 @@
+Received: from mail.wangfang-home.example (mail.wangfang-home.example
+ [192.0.2.24]) by mx.ops.example with ESMTPS id 29cd61ccd0 for
+ <investors@ops.example>; Mon, 07 Dec 2026 09:25:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=wangfang-home.example; dkim=pass
+ header.d=wangfang-home.example; dmarc=pass header.from=wangfang-home.example
+Message-ID: <E4014.6c427c3baf33@wangfang-home.example>
+Date: Mon, 07 Dec 2026 09:22:19 +0000
+From: Wang Fang <wang.fang@wangfang-home.example>
+To: investors@ops.example
+Subject: Residence permit for KYC
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3605227495173893168=="
+
+--===============3605227495173893168==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find my residence permit attached for the Solent Biotherapeutics KYC.
+
+Wang Fang
+
+--===============3605227495173893168==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMTc0ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihSZXNpZGVuY2UgUGVybWl0KSBUaiBUKgooTmFtZTogV2FuZyBGYW5nKSBUaiBUKgoo
+RGF0ZSBvZiBiaXJ0aDogMTUvMDEvMTk4MCkgVGogVCoKKE5hdGlvbmFsaXR5OiBFeGFtcGxlbGFu
+ZCkgVGogVCoKKFRheCBJRDogMTIzNDU2Nzg5KSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYg
+MCBvYmoKPDwgL1RpdGxlIChTY2FuKSAvUHJvZHVjZXIgKFQwIHNhbXBsZSB3cml0ZXIpID4+CmVu
+ZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAw
+MDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAK
+MDAwMDAwMDM0NCAwMDAwMCBuIAowMDAwMDAwNTY4IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUg
+NyAvUm9vdCAxIDAgUiAvSW5mbyA2IDAgUiA+PgpzdGFydHhyZWYKNjMyCiUlRU9GCg==
+
+--===============3605227495173893168==--

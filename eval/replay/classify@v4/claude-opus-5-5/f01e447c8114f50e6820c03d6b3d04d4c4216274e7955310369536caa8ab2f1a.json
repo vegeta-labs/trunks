@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"tax_self_certification\",\"confidence\":\"high\",\"reason\":\"Subject 'W-9' with an attached scan indicates the investor is sending their W-9 tax form.\"},{\"class\":\"other_known\",\"confidence\":\"low\",\"reason\":\"A W-9 suggests a US investor, which falls under other_known.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2194,
+  "outputTokens": 116
+ }
+}

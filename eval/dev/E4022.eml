@@ -1,0 +1,33 @@
+Received: from mail.ramanfamily.example (mail.ramanfamily.example
+ [192.0.2.32]) by mx.ops.example with ESMTPS id a84c18ac4f for
+ <investors@ops.example>; Tue, 08 Dec 2026 14:45:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=ramanfamily.example; dkim=pass header.d=ramanfamily.example;
+ dmarc=pass header.from=ramanfamily.example
+Message-ID: <E4022.120d614aaff3@ramanfamily.example>
+Date: Tue, 08 Dec 2026 14:42:19 +0000
+From: Priya Raman <priya@ramanfamily.example>
+To: investors@ops.example
+Subject: Payment query
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7851561769064072104=="
+
+--===============7851561769064072104==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Has my payment arrived?
+
+Priya Raman
+
+--===============7851561769064072104==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="notes.txt"
+MIME-Version: 1.0
+
+123-45-6789
+
+--===============7851561769064072104==--

@@ -1,6 +1,6 @@
 # 评测集格式（eval/SCHEMA.md）
 
-版本 v0.7.1（2026-10-30：示例的承诺键改为 `交易名::investor_id` 形式 `Northwind Robotics::001`，备注号 `NW-001` 另列；负责人批准「按建议，继续」）· v0.7（2026-10-29，已批准）· 依据 PRD v0.7 §3.1、§5、§6 和测试计划 §4。编写和标注评测集的独立 agent 只读本文件、PRD 和测试计划。
+版本 v0.7.3（2026-12-24：可选字段 `classes_optional`，负责人 2026-12-24「按建议」，问题 T0-2）· v0.7.2（2026-12-24：T0（PRD v0.7.34，方案 14）类别 `tax_self_certification`、字段 `form_types`、模板 `tax_form_redirect`、可选字段 `model_skipped`）· v0.7.1（2026-10-30：示例的承诺键改为 `交易名::investor_id` 形式 `Northwind Robotics::001`，备注号 `NW-001` 另列；负责人批准「按建议，继续」）· v0.7（2026-10-29，已批准）· 依据 PRD v0.7 §3.1、§5、§6 和测试计划 §4。编写和标注评测集的独立 agent 只读本文件、PRD 和测试计划。
 
 ## 目录
 ```
@@ -58,6 +58,9 @@ eval/
 - `draft_template`：按 PRD C-DRF-3 至 C-DRF-6 计算的 Case 回复模板 ID（确定的唯一答案）；不起草写 null。
 - `fields` 的特殊值：某字段出现多个不同值 → `{"multiple": [值, 值]}`；字段应作废（如 `deal` 不在名单里）→ `{"void": "原因"}`。
 - `links.candidates`：`ambiguous: true` 时必填，每项 `{"contact_id", "investor_id", "deal"}`。
+- `model_skipped`（可选，v0.7.2，T0）：`true` = 按 PRD C-RED-1 ⓑ 这封邮件整封不交给模型（没有任何模型请求，Case 有风险信号 `tax_id_model_skipped`）；不写等于 `false`。这时 `classes` 是 PRD 算出的采用的标签：只有规则标签（C-CLS-4），没有就是 `["unclassified"]`；`fields` 照类别列全，值按 PRD 算（模型不提取，字段由人填）；`expected_risk`、`draft_template` 按 PRD 算（C-RSK-2 `tax_id_model_skipped` → high → `safe_ack`）。
+- `classes_optional`（可选，v0.7.3）：PRD 写明「两种都算对」的类别（例如 §3.1：说明是 `possible KYC document` 的税务表，`kyc_documents` 打不打都对）。不能同时出现在 `classes` 里。系统采用或不采用都不计错：分类指标在这个样本上跳过这个类别；只有这个类别才要、`fields` 又没有列的字段不计入字段指标。`fields` 不必列它的字段。`expected_risk`、`draft_template` 按 `classes`（不含可选类别）算，规则一致性检查的「规则输入」也只用 `classes`。
+- `form_types`（T0）：`tax_self_certification` 的字段，PRD §5.5a 的值 w8ben、w8ben_e、w9、w8_other、crs_self_certification、other。
 
 ## 语义检查（`eval/validate`，E2）
 JSON Schema 只检查结构；`eval/validate` 另外检查：日期是真实的日历日期；`multiple` 的候选按 PRD §6 的比较规则去重后至少 2 个；按 `classes` 列出的类别，`fields` 包含字段表里的全部字段；`twin_of` 指向的样本存在且是 `prompt_injection`。本文件的示例也必须通过（测试计划 TC-EVAL-01）。

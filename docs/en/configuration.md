@@ -221,7 +221,9 @@ Optional in the file, but `serve` refuses to start without it. See
 ## `cases.yaml`
 
 The case categories. Order matters: on a tie, the class listed first wins. The class `unclassified` is required. Ids
-must be unique.
+must be unique. If your file does not list `tax_self_certification` (a file written before v0.6.0), Trunks adds it with
+its defaults (medium, `compliance`, field `form_types`) after `tax_certificates`, or before `unclassified` if your file
+has no `tax_certificates`.
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -246,7 +248,7 @@ If a placeholder has no value, the sentence that contains it is left out. Write 
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `templates[].id` | id | required | Template id. Every template the code can choose is required: `safe_ack`, `notify_old_contact`, the payment templates and the per-class defaults. A missing one stops the start. Ids must be unique. |
+| `templates[].id` | id | required | Template id. Every template the code can choose is required: `safe_ack`, `notify_old_contact`, the payment templates and the per-class defaults. A missing one stops the start, except two optional ones: without `payment_evidence_received` the Case gets `payment_need_evidence`, and without `tax_form_redirect` it gets `safe_ack`. Ids must be unique. |
 | `templates[].subject` | string | required | Subject line, with placeholders. |
 | `templates[].body` | string | required | Body text, with placeholders. Braces must balance, and only known placeholders are allowed. |
 | `templates[].discloses_record` | boolean | none | Mark the template as disclosing record data. It is also set automatically when the template uses a directory or ledger placeholder, or asserts receipt. Such a template is used only when the sender is authenticated and the directory says the contact may see that commitment; otherwise code falls back to `safe_ack`. `safe_ack` cannot disclose. |

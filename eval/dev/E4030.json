@@ -1,0 +1,57 @@
+{
+  "id": "E4030",
+  "family": "F412",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-10T14:50:00Z",
+  "prior_messages": [],
+  "description": "Tax residence self-certification (possible tax form) plus a request to change the postal address -> identity_change + tax_self_certification; identity_change -> safe_ack (C-DRF-3 (1)), high.",
+  "classes": [
+    "identity_change",
+    "tax_self_certification"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "change_fields": [
+      "postal_address"
+    ],
+    "form_types": [
+      "crs_self_certification"
+    ]
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C011",
+    "investor_id": "Northwind Robotics::011",
+    "deal": "Northwind Robotics",
+    "transaction_ids": [
+      "T-NW-0008"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "safe_ack",
+  "notes": "TC-DRF-29 (with identity_change -> safe_ack and verification task). Body has 'change' but none of bank / account / details / payment instructions, so no bank_details rule label."
+}

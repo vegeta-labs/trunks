@@ -1,0 +1,55 @@
+{
+  "id": "E4015",
+  "family": "F406",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-07T11:05:00Z",
+  "prior_messages": [],
+  "description": "receipt.txt 'TIN: not applicable. Payment: 25000 GBP.': the amount digits are within 120 characters of 'TIN' -> whole email withheld (accepted cost); attachment held as possible KYC by (d) without tax label; unclassified, high, safe_ack.",
+  "classes": [
+    "unclassified"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {},
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [
+      {
+        "minor": 2500000,
+        "currency": "GBP"
+      }
+    ],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C002",
+    "investor_id": "Northwind Robotics::002",
+    "deal": "Northwind Robotics",
+    "transaction_ids": [
+      "T-NW-0002"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "safe_ack",
+  "notes": "TC-RED-15, TC-RED-16 (accepted cost); REG-C6 (one-line version). '25000 GBP.' is an amount token (I-01, sentence-final '.'), so rule_output.amounts has GBP 25,000. T-NW-0002 listed by reference NW002 (C-LNK-4).",
+  "model_skipped": true
+}

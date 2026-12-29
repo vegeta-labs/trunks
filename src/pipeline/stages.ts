@@ -33,10 +33,12 @@ import { readFileSync } from 'node:fs'
 import { createDeliveries } from '../maintenance/kyc.ts'
 import { toJSONSchema, type z } from 'zod'
 import { adoptLabels, adoptedClasses, classificationSchema, maskUnknownPlaceholders, riskClasses, ruleLabels, type Classification, type Label } from '../lib/classify.ts'
-import { inlineSignature, kycReason } from '../lib/kyc.ts'
+import { inlineSignature, kycVerdict, TAX_FORM, withheldNote } from '../lib/kyc.ts'
+import { taxIdStop } from '../lib/tax-id.ts'
 import { failureCode, originalText, sanitised, tagged } from './failure.ts'
 import { LlmOutputError, SetupError, type LlmAdapter, type LlmRequest } from '../adapters/llm/types.ts'
 import { inputSha } from '../adapters/llm/replay.ts'
+import { restartFrom } from './restart.ts'
 import { CLASS_TEXT, FIELD_TEXT } from './prompts/catalogue.ts'
 import { fieldSchema, fieldsFor, modelFields, resolveFields, type FieldOutput, type FieldResult } from '../lib/fields.ts'
 import { PROTECTED_CLASSES } from '../lib/gates.ts'
@@ -55,7 +57,7 @@ export interface StageDeps {
 
 const sha256 = (s: string | Buffer) => createHash('sha256').update(s).digest('hex')
 const PARSEABLE = new Set(['pdf', 'txt', 'csv', 'eml', 'docx', 'xml'])
-export const PIPELINE_VERSION = 'f1.1' // bump when stage logic changes (part of the input identity)
+export const PIPELINE_VERSION = 't0' // bump when stage logic changes (part of the input identity)
 
 export interface Applied {
   audit: Record<string, Json>
@@ -105,10 +107,11 @@ interface AttRow {
   html_referenced: boolean | null
   inline_eligible: boolean | null
   image_facts: ImageFacts | null
+  tax_form_evidence: boolean
 }
 
 const attachments = async (c: Pick<Tx, 'query'>, messageId: string) =>
-  (await c.query<AttRow>('SELECT id, ordinal, kind, name_blob, file_ref, scan_status, parse_status, source_deleted, kyc_recheck_pending, maybe_kyc, kyc_reason, content_id_hmac, disposition, html_referenced, inline_eligible, image_facts FROM attachment WHERE message_id = $1 ORDER BY ordinal', [messageId])).rows
+  (await c.query<AttRow>('SELECT id, ordinal, kind, name_blob, file_ref, scan_status, parse_status, source_deleted, kyc_recheck_pending, maybe_kyc, kyc_reason, content_id_hmac, disposition, html_referenced, inline_eligible, image_facts, tax_form_evidence FROM attachment WHERE message_id = $1 ORDER BY ordinal', [messageId])).rows
 
 export interface MessageView {
   headers: Array<[string, string]>
@@ -118,15 +121,27 @@ export interface MessageView {
   text: string // plain body, or the HTML body as text when there is no plain part
   htmlText: string // the HTML body as text ('' when there is none); extracted and redacted too (self-test RK-F2)
   html: string | null
-  attachments: Array<{ id: string; ordinal: number; kind: string; filename: string; parseStatus: string; scanStatus: string; text: string; facts: TaskResult['facts'] | null; inline: InlineMetadata | null; imageFacts: ImageFacts | null; maybeKyc: boolean | null; kycReason: string | null; sourceDeleted: boolean }>
+  taxIdModelSkipped: boolean // C-RED-1 ⓑ mark kept on the message (v0.7.34); never cleared
+  attachments: Array<{ id: string; ordinal: number; kind: string; filename: string; parseStatus: string; scanStatus: string; text: string; facts: TaskResult['facts'] | null; inline: InlineMetadata | null; imageFacts: ImageFacts | null; maybeKyc: boolean | null; kycReason: string | null; taxFormEvidence: boolean; sourceDeleted: boolean }>
 }
+
+/**
+ * C-RED-1 ⓑ «看哪里»: every piece of text the model input is built from (modelView), each judged on its own. Keep this
+ * list and modelView in step: a new kind of text in the model input must be added here too.
+ */
+export const modelTextParts = (m: Pick<MessageView, 'subject' | 'fromName' | 'text' | 'htmlText' | 'attachments'>): string[] =>
+  [m.subject, m.fromName, m.text, m.htmlText, ...m.attachments.flatMap((a) => [a.filename, a.text, ...nestedNames(a.facts?.nested)])]
+// the file names inside an attached message are not sent to a model, but they are checked too (the safer reading)
+const nestedNames = (n: TaskResult['facts']['nested']): string[] => (n ?? []).flatMap((x) => [x.filename, ...nestedNames(x.result.facts.nested)])
+/** The e-mail goes to no model: marked earlier, or a keyword followed by a number in any part now (C-RED-1 ⓑ). */
+export const modelSkipped = (m: MessageView): boolean => m.taxIdModelSkipped || taxIdStop(modelTextParts(m).map((x) => normalise(x).text))
 
 /** Bodies come from the archived original; attachment texts from the parser's output. */
 export async function loadMessage(deps: Pick<StageDeps, 'db' | 'k' | 'files' | 'config'>, messageId: string, judgeImages = false): Promise<MessageView> {
   const { db, k, files, config } = deps
   const f = (await db.query<{ file_ref: string }>(`SELECT file_ref FROM message_file WHERE message_id = $1 ORDER BY kind = 'kyc_stripped' DESC, created_at DESC LIMIT 1`, [messageId])).rows[0]
   const raw = await files.get(f!.file_ref)
-  const meta = (await db.query<{ header_blob: string; mime_version: number }>('SELECT header_blob, mime_version FROM message WHERE id = $1', [messageId])).rows[0]!
+  const meta = (await db.query<{ header_blob: string; mime_version: number; tax_id_model_skipped: boolean }>('SELECT header_blob, mime_version, tax_id_model_skipped FROM message WHERE id = $1', [messageId])).rows[0]!
   const m = decodeMime(raw, { maxAttachmentBytes: config.attachments.max_attachment_bytes, maxTotalBytes: config.attachments.max_total_bytes, legacyOrdinals: meta.mime_version === 1 })
   const hdr = (await getJson<{ subject: string | null; from: string | null; from_name: string | null }>(db, k, meta.header_blob))!
   const atts = await attachments(db, messageId)
@@ -141,6 +156,7 @@ export async function loadMessage(deps: Pick<StageDeps, 'db' | 'k' | 'files' | '
     text: m.text ?? (m.html ? htmlToText(m.html) : ''),
     htmlText: m.text !== null && m.html ? htmlToText(m.html) : '',
     html: m.html,
+    taxIdModelSkipped: meta.tax_id_model_skipped,
     attachments: await Promise.all(atts.map(async (a) => {
       const t = byAtt.get(a.id)
       const part = m.attachments.find((p) => p.ordinal === a.ordinal)
@@ -153,7 +169,7 @@ export async function loadMessage(deps: Pick<StageDeps, 'db' | 'k' | 'files' | '
       return {
         id: a.id, ordinal: a.ordinal, kind: a.kind, filename: meta.mime_version === 1 && !a.source_deleted && part ? part.filename : blobs.get(a.name_blob)!.toString('utf8'), parseStatus: a.parse_status, scanStatus: a.scan_status,
         text: t && !a.source_deleted ? blobs.get(t.text_blob)!.toString('utf8') : '',
-        inline, imageFacts, maybeKyc: a.maybe_kyc, kycReason: a.kyc_reason, sourceDeleted: a.source_deleted,
+        inline, imageFacts, maybeKyc: a.maybe_kyc, kycReason: a.kyc_reason, taxFormEvidence: a.tax_form_evidence, sourceDeleted: a.source_deleted,
         facts: t?.facts_blob && !a.source_deleted ? (JSON.parse(blobs.get(t.facts_blob)!.toString('utf8')) as TaskResult['facts']) : null,
       }
     })),
@@ -356,7 +372,11 @@ export interface Redaction {
   bodyHtml: string
   attachments: Array<{ ordinal: number; filename: string; text: string }>
   counts: Record<string, number>
+  rules?: string // REDACT_RULES when it was made; absent before T0
 }
+/** The redaction rules in force (C-RED-1): a model request is built only from a redaction made with them. Bump it when
+ * the redaction rules change (Codex T0 round 1 F1). */
+export const REDACT_RULES = 't0'
 
 async function prepRedact(d: StageDeps, cr: CaseRow): Promise<Prepared> {
   const m = await loadMessage(d, cr.message_id, true)
@@ -400,16 +420,19 @@ async function prepRedact(d: StageDeps, cr: CaseRow): Promise<Prepared> {
     bodyHtml: t(3),
     attachments: m.attachments.map((a, j) => ({ ordinal: a.ordinal, filename: t(4 + 2 * j), text: t(5 + 2 * j) })),
     counts: {},
+    rules: REDACT_RULES,
   }
   for (const p of r.map.keys()) {
     const kind = /^\[([A-Z]+)_/.exec(p)![1]!
     out.counts[kind] = (out.counts[kind] ?? 0) + 1
   }
+  const skipped = modelSkipped(m)
   return {
-    inputHash: sha256(JSON.stringify([m.subject, m.fromName, m.text, m.htmlText, m.attachments.map((a) => [a.filename, a.text, a.facts]), cr.snapshot_id])),
+    inputHash: sha256(JSON.stringify([m.subject, m.fromName, m.text, m.htmlText, m.attachments.map((a) => [a.filename, a.text, a.facts]), cr.snapshot_id, skipped])),
     result: out,
     kycJudgements: judgeAttachments(d, m),
     async apply(c) {
+      if (skipped) await markModelSkipped(c, cr.message_id)
       for (const [placeholder, value] of r.map) {
         await c.query('INSERT INTO redaction_map (message_id, placeholder, value_blob, source_attachment_id) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING', [
           cr.message_id, placeholder, await putBlob(c, d.k, value), sourceOf.get(placeholder) ?? null,
@@ -450,16 +473,17 @@ export interface KycJudgement {
   id: string
   ordinal: number
   reason: string | null
+  taxForm: boolean // C-RED-0 tax-form evidence (v0.7.34)
   label: string | null
   inline: InlineMetadata | null
   imageFacts: ImageFacts | null
 }
 
-function judgeAttachments(d: Pick<StageDeps, 'config'>, m: MessageView): KycJudgement[] {
+export function judgeAttachments(d: Pick<StageDeps, 'config'>, m: MessageView): KycJudgement[] {
   return m.attachments.map((a) => {
     const input = { ...a, inlineLimits: d.config.kyc.inline_image }
-    const reason = kycReason(input)
-    return { id: a.id, ordinal: a.ordinal, reason, label: reason ?? (inlineSignature(input) ? 'inline_signature' : null), inline: a.inline, imageFacts: a.imageFacts }
+    const { reason, taxForm } = kycVerdict(input)
+    return { id: a.id, ordinal: a.ordinal, reason, taxForm, label: reason ?? (inlineSignature(input) ? 'inline_signature' : null), inline: a.inline, imageFacts: a.imageFacts }
   })
 }
 
@@ -484,6 +508,8 @@ export async function ensureKycJudgement(c: Tx, k: Keyring, cr: CaseRow, judgeme
          html_referenced = coalesce(html_referenced, $5), inline_eligible = coalesce(inline_eligible, $6) WHERE id = $1`,
       [a.id, j.imageFacts ? JSON.stringify(j.imageFacts) : null, j.inline?.contentId ? k.hmac(`content-id\0${j.inline.contentId}`) : null, storedDisposition(j.inline?.disposition ?? null), j.inline?.htmlReferenced ?? false, j.inline?.eligible ?? false],
     )
+    // tax-form evidence is only ever added, like the KYC decision (the rule label must survive a replacement, C-CLS-4)
+    if (j.taxForm && !a.tax_form_evidence) await c.query('UPDATE attachment SET tax_form_evidence = true WHERE id = $1', [a.id])
     if (a.maybe_kyc === true || a.maybe_kyc === false && j.reason === null) {
       if (a.kyc_recheck_pending) await c.query('UPDATE attachment SET kyc_recheck_pending = false WHERE id = $1', [a.id])
       continue
@@ -500,6 +526,18 @@ export async function ensureKycJudgement(c: Tx, k: Keyring, cr: CaseRow, judgeme
   if (deferred) await appendAudit(c, k, [{ actor: 'system', type: 'kyc.reclassify_deferred', caseId: cr.id, payload: { attachments: deferred } }])
 }
 
+/** Sets the C-RED-1 ⓑ mark on the message (a database trigger refuses to clear it). */
+async function markModelSkipped(c: Pick<Tx, 'query'>, messageId: string): Promise<void> {
+  await c.query('UPDATE message SET tax_id_model_skipped = true WHERE id = $1 AND NOT tax_id_model_skipped', [messageId])
+}
+
+/** Why an attachment is withheld from the model (null: it is not): the stored judgement, except that a stored «tax form
+ * only» never hides identity-document evidence found now. The evaluation export uses the same function. */
+export function withheldReason(raw: Pick<MessageView['attachments'][number], 'maybeKyc' | 'kycReason'>, fresh: Pick<KycJudgement, 'reason'>): string | null {
+  const stored = raw.maybeKyc === true ? raw.kycReason ?? 'previously_judged' : null
+  return stored === TAX_FORM && fresh.reason !== null && fresh.reason !== TAX_FORM ? fresh.reason : stored ?? fresh.reason
+}
+
 /** The model's input: redacted text only; a possible-KYC attachment contributes its redacted name and type (C-RED-0). */
 async function modelView(d: StageDeps, cr: CaseRow, generation: number): Promise<ModelView> {
   const red = await resultOf<Redaction>(d, cr.id, 'redact', generation)
@@ -511,10 +549,9 @@ async function modelView(d: StageDeps, cr: CaseRow, generation: number): Promise
   if (red.bodyHtml.trim() !== '' && red.bodyHtml !== red.body) parts.push(`<body_html_text>${clean(red.bodyHtml)}</body_html_text>`)
   for (const a of red.attachments) {
     const raw = m.attachments.find((x) => x.ordinal === a.ordinal)!
-    const fresh = judgements.find((j) => j.ordinal === a.ordinal)!
-    const reason = raw.maybeKyc === true ? raw.kycReason ?? 'previously_judged' : fresh.reason
+    const reason = withheldReason(raw, judgements.find((j) => j.ordinal === a.ordinal)!)
     if (reason) kyc.push({ ordinal: a.ordinal, reason })
-    const content = reason ? '[content withheld: possible KYC document]' : raw.kind === 'image' ? '[image: not read]' : clean(a.text)
+    const content = reason ? withheldNote(reason) : raw.kind === 'image' ? '[image: not read]' : clean(a.text)
     parts.push(`<attachment number="${a.ordinal + 1}" name="${clean(a.filename).replace(/"/g, "'")}" type="${raw.kind}">${content}</attachment>`)
   }
   return { user: `<email>\n${parts.join('\n')}\n</email>`, kyc, judgements }
@@ -541,6 +578,9 @@ const MAX_RAW = 64 * 1024
 async function callModel<S extends z.ZodType>(d: StageDeps, caseId: string, req: LlmRequest<S>): Promise<ModelCall<z.infer<S>>> {
   if (!d.llm) throw new SetupError('no model configured (model in deployment.yaml)')
   const llm = d.llm
+  // C-RED-1 ⓑ, defence in depth: a message marked «no model» never reaches the adapter, whatever the caller decided
+  const marked = (await d.db.query<{ skipped: boolean }>('SELECT m.tax_id_model_skipped AS skipped FROM "case" c JOIN message m ON m.id = c.message_id WHERE c.id = $1', [caseId])).rows[0]
+  if (marked?.skipped) throw new Error('model call refused: the message is marked tax_id_model_skipped (C-RED-1)')
   const sha = inputSha(req)
   const attempts: ModelCall<z.infer<S>>['attempts'] = []
   // one request at a time per request identity, across workers: look up, call and save under one lock (F5)
@@ -625,7 +665,7 @@ async function callModelLocked<S extends z.ZodType>(d: StageDeps, caseId: string
   return { parsed: null, attempts }
 }
 
-export const CLASSIFY_PROMPT = 'classify@v3'
+export const CLASSIFY_PROMPT = 'classify@v4' // v4 (T0): the same text, the class list adds tax_self_certification
 
 export interface ClassifyResult {
   evidenceExemption?: Exemption | null // C-CLS-4a; null: no account in an attachment, nothing to decide. Absent before v0.7.28
@@ -635,6 +675,7 @@ export interface ClassifyResult {
   risk: string[] // C-RSK-1 input: adopted + model low labels
   language: string | null
   modelFailed: boolean
+  modelSkipped?: boolean // C-RED-1 ⓑ (v0.7.34): no model request at all; absent before v0.7.34
   kyc: ModelView['kyc']
 }
 
@@ -674,9 +715,11 @@ async function prepClassify(d: StageDeps, cr: CaseRow): Promise<Prepared> {
   const view = await modelView(d, cr, cr.processing_generation)
   const ids = d.config.classes.map((c) => c.id)
   const system = prompt(CLASSIFY_PROMPT).replace('{{classes}}', ids.map((id) => `- ${id}: ${CLASS_TEXT[id] ?? id}`).join('\n'))
-  const call = await callModel(d, cr.id, { system, user: view.user, schema: classificationSchema(ids), promptVersion: CLASSIFY_PROMPT })
   // rule labels read the original text (an IBAN is a placeholder in the redacted text) and the extraction result
   const m = await loadMessage(d, cr.message_id)
+  // C-RED-1 ⓑ: a tax-ID keyword followed by a number anywhere in the model input → no model request at all
+  const skipped = modelSkipped(m)
+  const call: ModelCall<unknown> = skipped ? { parsed: null, attempts: [] } : await callModel(d, cr.id, { system, user: view.user, schema: classificationSchema(ids), promptVersion: CLASSIFY_PROMPT })
   const ex = await resultOf<Extraction>(d, cr.id, 'extract', cr.processing_generation)
   const model = call.parsed ? maskUnknownPlaceholders(call.parsed as Classification, view.user) : null
   const priorBankRule = (await d.db.query(`SELECT 1 FROM case_label WHERE case_id = $1 AND class_id = 'bank_details' AND source = 'rule' LIMIT 1`, [cr.id])).rows.length > 0
@@ -695,11 +738,12 @@ async function prepClassify(d: StageDeps, cr: CaseRow): Promise<Prepared> {
     priorBankRule,
     // C-EXT-3 parsed `:32A:` or `IntrBkSttlmAmt` (an amount); a value date alone is not enough (CF-F9)
     paymentEvidenceParsed: (ex?.evidence ?? []).some((e) => e.part.startsWith('attachment') && e.minor !== null),
+    taxFormAttachment: view.judgements.some((j) => j.taxForm) || m.attachments.some((a) => a.taxFormEvidence),
   })
   const labels = adoptLabels(model, rules)
-  const out: ClassifyResult = { evidenceExemption: exemption, ...(exemptionWithoutModel === undefined ? {} : { exemptionWithoutModel }), labels, adopted: adoptedClasses(labels), risk: riskClasses(labels), language: model?.language ?? null, modelFailed: model === null, kyc: view.kyc }
+  const out: ClassifyResult = { evidenceExemption: exemption, ...(exemptionWithoutModel === undefined ? {} : { exemptionWithoutModel }), labels, adopted: adoptedClasses(labels), risk: riskClasses(labels), language: model?.language ?? null, modelFailed: model === null && !skipped, ...(skipped ? { modelSkipped: true } : {}), kyc: view.kyc }
   return {
-    inputHash: sha256(JSON.stringify([view.user, system, rules, d.llm?.id, exemption])),
+    inputHash: sha256(JSON.stringify([view.user, system, rules, d.llm?.id, exemption, skipped])),
     result: out,
     kycJudgements: view.judgements,
     async apply(c) {
@@ -709,11 +753,12 @@ async function prepClassify(d: StageDeps, cr: CaseRow): Promise<Prepared> {
           [cr.id, cr.processing_generation, l.classId, l.source, l.confidence, l.adopted, l.reason === null ? null : await putBlob(c, d.k, l.reason)],
         )
       }
+      if (skipped) await markModelSkipped(c, cr.message_id)
       return {
-        audit: { adopted: out.adopted, model_failed: out.modelFailed, attempts: call.attempts.length, kyc_attachments: view.kyc.length, model: d.llm?.id ?? null, prompt: CLASSIFY_PROMPT, evidence_exemption: exemption === null ? null : exemption.applied ? 'applied' : exemption.reason },
+        audit: { adopted: out.adopted, model_failed: out.modelFailed, model_skipped: skipped ? 'tax_id' : null, attempts: call.attempts.length, kyc_attachments: view.kyc.length, model: d.llm?.id ?? null, prompt: CLASSIFY_PROMPT, evidence_exemption: exemption === null ? null : exemption.applied ? 'applied' : exemption.reason },
         // the model's replies are kept in audit_detail, never in the audit row itself (TC-AUD-06b); TC-CLS-01: both attempts
         // the exact request with its schema, and its attempts (tech design §5, round 2 F9)
-        detail: { requests: [{ system, user: view.user, prompt: CLASSIFY_PROMPT, schema: toJSONSchema(classificationSchema(ids)) as Json, attempts: call.attempts.map((a) => ({ raw: a.raw, error: a.error, detail: a.detail, reused: a.reused })) }], labels: labels as unknown as Json },
+        detail: { requests: skipped ? [] : [{ system, user: view.user, prompt: CLASSIFY_PROMPT, schema: toJSONSchema(classificationSchema(ids)) as Json, attempts: call.attempts.map((a) => ({ raw: a.raw, error: a.error, detail: a.detail, reused: a.reused })) }], labels: labels as unknown as Json },
       }
     },
   }
@@ -741,9 +786,11 @@ async function prepFields(d: StageDeps, cr: CaseRow): Promise<Prepared> {
   const fields = fieldsFor(classes, configured)
   const asked = modelFields(fields)
   const view = await modelView(d, cr, gen)
+  // C-RED-1 ⓑ: no model request; the fields are left for a person (R-REV-03)
+  const skipped = cls.modelSkipped === true || modelSkipped(await loadMessage(d, cr.message_id))
   // the provider refuses structured-output schemas past about nine fields: at most eight fields per call
   const chunks: string[][] = []
-  for (let i = 0; i < asked.length; i += 8) chunks.push(asked.slice(i, i + 8))
+  if (!skipped) for (let i = 0; i < asked.length; i += 8) chunks.push(asked.slice(i, i + 8))
   const systemFor = (fs: string[]) => prompt(FIELDS_PROMPT).replace('{{fields}}', fs.map((f) => `- ${f}: ${FIELD_TEXT[f] ?? f}`).join('\n'))
   const calls: Array<ModelCall<unknown>> = []
   for (const fs of chunks) calls.push(await callModel(d, cr.id, { system: systemFor(fs), user: view.user, schema: fieldSchema(fs), promptVersion: FIELDS_PROMPT }))
@@ -776,9 +823,12 @@ async function prepFields(d: StageDeps, cr: CaseRow): Promise<Prepared> {
   const out: FieldsResult = { classes, fields: res, modelFailed: call?.failed ?? false }
   return {
     kycJudgements: view.judgements,
-    inputHash: sha256(JSON.stringify([view.user, system, out.classes, ex, cr.snapshot_id, d.llm?.id])),
+    // the stop is part of the input: a stop found now never takes over an earlier result, so the mark is set (F2)
+    inputHash: sha256(JSON.stringify([view.user, system, out.classes, ex, cr.snapshot_id, d.llm?.id, skipped])),
     result: out,
     async apply(c) {
+      // the stop found here first (a classification kept from before) is kept too (Codex T0 round 1 F2)
+      if (skipped) await markModelSkipped(c, cr.message_id)
       for (const f of res) {
         const value = f.status === 'multiple' ? { candidates: f.candidates } : f.value === null ? null : { value: f.value }
         await c.query(
@@ -788,7 +838,7 @@ async function prepFields(d: StageDeps, cr: CaseRow): Promise<Prepared> {
         )
       }
       return {
-        audit: { fields: res.length, void: res.filter((f) => f.status === 'void').length, multiple: res.filter((f) => f.status === 'multiple').length, conflict: res.filter((f) => f.status === 'conflict').length, model_failed: out.modelFailed, model: d.llm?.id ?? null, prompt: FIELDS_PROMPT },
+        audit: { fields: res.length, void: res.filter((f) => f.status === 'void').length, multiple: res.filter((f) => f.status === 'multiple').length, conflict: res.filter((f) => f.status === 'conflict').length, model_failed: out.modelFailed, model: d.llm?.id ?? null, prompt: FIELDS_PROMPT, ...(skipped ? { model_skipped: 'tax_id' } : {}) },
         // one entry per request actually sent (fields go in chunks of eight), each with its schema and attempts (round 2 F9)
         ...(call ? { detail: { requests: chunks.map((fs, i) => ({ system: systemFor(fs), user: view.user, prompt: FIELDS_PROMPT, schema: toJSONSchema(fieldSchema(fs)) as Json, attempts: calls[i]!.attempts.map((a) => ({ raw: a.raw, error: a.error, detail: a.detail, reused: a.reused })) })) } } : {}),
       }
@@ -831,8 +881,22 @@ export async function runStage(deps: StageDeps, stage: Stage, job: StageJob): Pr
     })
     return 'reused'
   }
+  // a step that asks a model uses a redaction made with the rules in force: one from an earlier release (a Case in flight
+  // at the upgrade, or carried over by a restart) is made again first (Codex T0 round 1 F1)
+  if (stage === 'classify' || stage === 'fields') {
+    const red = await resultOf<Redaction>(d, job.caseId, 'redact', job.generation)
+    if (red && red.rules !== REDACT_RULES) {
+      return tx(d.db, async (c): Promise<'stale'> => {
+        const cr = await caseRow(c, job.caseId, true)
+        if (cr.processing_generation !== job.generation) return 'stale'
+        const { generation } = await restartFrom(c, d.queue, job.caseId, 'redact', 'system')
+        await appendAudit(c, d.k, [{ actor: 'system', type: 'case.redaction_outdated', caseId: job.caseId, payload: { stage, generation } }])
+        return 'stale'
+      })
+    }
+  }
   const prep = await PREP[stage](d, before)
-  const identity = sha256(JSON.stringify({ stage, input: prep.inputHash, config: d.config.sha256, pipeline: PIPELINE_VERSION, snapshot: before.snapshot_id, manual: before.manual_revision }))
+  const identity = sha256(JSON.stringify({ stage, input: prep.inputHash, config: d.config.sha256, pipeline: PIPELINE_VERSION, redact: REDACT_RULES, snapshot: before.snapshot_id, manual: before.manual_revision }))
   return tx(d.db, async (c) => {
     const cr = await caseRow(c, job.caseId, true)
     if (cr.processing_generation !== job.generation) return 'stale' // a newer generation owns the Case now

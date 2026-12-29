@@ -6,7 +6,7 @@ const NAMES: Record<string, string> = {
   payment_query: 'Payment query', payment_evidence: 'Payment confirmation', unreferenced_payment: 'Unreferenced payment',
   kyc_documents: 'KYC documents', withdrawal: 'Withdrawal', commitment_change: 'Commitment change',
   fee_or_terms_change: 'Fee or terms change', closing_confirmation: 'Closing confirmation', legal_documents: 'Legal documents',
-  bank_details: 'Bank details', identity_change: 'Identity change', tax_certificates: 'Tax certificates',
+  bank_details: 'Bank details', identity_change: 'Identity change', tax_certificates: 'Tax certificates', tax_self_certification: 'Tax self-certification',
   exit_distribution: 'Exit distribution', bank_letter_request: 'Bank letter request', account_access: 'Account access',
   complaint: 'Complaint', other_known: 'Other known request', unclassified: 'Unclassified',
   party_role: 'Sender role', account_last4: 'Account ending', change_requested: 'Change requested',
@@ -19,10 +19,10 @@ const NAMES: Record<string, string> = {
   uetr: 'Payment tracking reference (UETR)', new_amount: 'New amount', investor: 'Investor', third_party_payer: 'Third-party payer',
   document_types: 'Document types', entity_type: 'Entity type', consent_evidence: 'Consent evidence', change_type: 'Type of change',
   from_payer: 'From payer', to_payer: 'To payer', confirms: 'Confirms', deal: 'Deal', platform: 'Platform', document_type: 'Document type',
-  change_fields: 'Details to change', certificate_type: 'Certificate type', question_type: 'Question type', issue_type: 'Issue type', subtype: 'Subtype',
+  change_fields: 'Details to change', certificate_type: 'Certificate type', form_types: 'Tax forms', question_type: 'Question type', issue_type: 'Issue type', subtype: 'Subtype',
   notify_old_contact: 'Notify the old contact', payment_need_reference: 'Request a payment reference', unreferenced_ack: 'Acknowledge unreferenced payment',
   kyc_received: 'KYC documents received', withdrawal_ack: 'Acknowledge withdrawal', commitment_change_ack: 'Acknowledge commitment change',
-  closing_ack: 'Acknowledge closing', legal_ack: 'Acknowledge legal documents', tax_cert_info: 'Tax certificate information',
+  closing_ack: 'Acknowledge closing', legal_ack: 'Acknowledge legal documents', tax_cert_info: 'Tax certificate information', tax_form_redirect: 'Tax form: use the investor portal',
   exit_info: 'Exit information', bank_letter_info: 'Bank letter information', account_access_info: 'Account access information', complaint_ack: 'Acknowledge complaint',
 }
 export const displayName = (id: string) => NAMES[id] ?? id
@@ -37,6 +37,7 @@ export const editInput = (field: string): EditInput =>
   : { kind: 'text' }
 const OPTION_NAMES: Record<string, string> = {
   tax_id: 'Tax ID', ubo_register: 'UBO register', seis: 'SEIS', eis: 'EIS', fx: 'FX', us_person: 'US person', nominee_kyc: 'Nominee KYC', investor_cc: 'Investor CC',
+  w8ben: 'W-8BEN', w8ben_e: 'W-8BEN-E', w9: 'W-9', w8_other: 'Other W-8 form', crs_self_certification: 'CRS self-certification',
 }
 export const optionText = (v: string) => OPTION_NAMES[v] ?? (v.charAt(0).toUpperCase() + v.slice(1)).replace(/_/g, ' ')
 /** The value an edit sends: `text` is the typed text, the chosen 'true' / 'false' or the chosen option; nothing chosen clears the field. */
@@ -55,6 +56,7 @@ export const SECOND_APPROVER_NOTE = 'The text was changed from the template, so 
 export const RISK_NOTE = 'Risk reflects handling requirements and warning signals. High does not by itself mean fraud.'
 export const DEMO_DATES = 'Sample received times and deadlines are fixed. Overdue labels do not represent a live backlog.'
 const CLAUSE_TEXT: Record<string, string> = {
+  'C-RSK-2:tax_id_model_skipped': 'Model not called: may contain a tax ID',
   'C-RSK-2:display_name_mismatch': 'Display name matches a contact, address does not',
   'C-RSK-2:lookalike_domain': 'Look-alike domain',
   'C-RSK-2:hidden_text': 'Hidden text',

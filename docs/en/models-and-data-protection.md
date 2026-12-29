@@ -85,13 +85,15 @@ The text sent is:
 - attachment file names
 - the text of attachments that are **not** possible-KYC.
 
+Nothing at all is sent for an email that the tax-number rule holds back (see below).
+
 Before any model call, code replaces sensitive values with placeholders:
 
 | Value | Placeholder |
 |---|---|
 | IBAN-shaped strings (whatever the check digits), UK account numbers near "account", "acc", "a/c" or "sort code" | `[ACCOUNT_n]` |
 | UK sort codes | `[SORTCODE_n]` |
-| UK passport numbers near "passport", UK driving licence numbers, National Insurance numbers | `[ID_n]` |
+| UK passport numbers near "passport", UK driving licence numbers, National Insurance numbers, US SSN / ITIN / ATIN-shaped numbers (`123-45-6789`), UK UTRs followed by `K` (`1234567890K`) | `[ID_n]` |
 | Dates of birth near "born", "DOB" or "date of birth" | `[DOB_n]` |
 | UK postcodes, with their line and up to three address lines above | `[ADDRESS_n]` |
 | Phone numbers | `[PHONE_n]` |
@@ -108,22 +110,65 @@ How the placeholders behave:
 - Amounts, payment references and UETRs are not redacted, because classification needs them. A reference is matched
   on the original text before redaction.
 
+### Emails with a tax-ID keyword and a number go to no model
+
+A tax number is hard to tell apart from a date, an amount or a reference once tables and line breaks mix them, so
+Trunks does not try. Instead, code checks each of these texts on its own for a **tax-ID keyword followed, within 120
+characters, by any digit**: the subject, the sender display name, the plain-text body, the HTML body text, each
+attachment's file name, and each attachment's full text (attached emails included), whether or not the attachment is
+possible-KYC. The file names inside an attached email are checked too, although they are never sent. Keywords include UTR, tax reference, tax ID, taxpayer identification, SSN, ITIN,
+TFN, Steuer-ID, Steuernummer, numéro fiscal, número fiscal and codice fiscale, the same with "number", "no", "nr" or "#"
+after them (tax no, Social Security No., Tax File No., Steuer-ID Nr.), and the upper-case abbreviations TIN, EIN, SIN,
+PAN, NIF, NIE, AHV and AVS (in lower or mixed case only when followed by "no", "number", "nr", "#" or a colon).
+
+If any text matches, **the whole email goes to no model**:
+
+- There is no model classification and no model-extracted detail. Email types and details that fixed rules find still
+  apply (for example a tax form attachment, a payment message's amount and UETR); with none, the type is Unclassified.
+  The Case shows **Model not called: may contain a tax ID**, its risk is High, and the reply is the fixed
+  acknowledgement.
+- A person reads the email, sets the email type and fills in the details. To lower the risk, an approver gives a
+  reason, as for any lowering. After that the reply follows the email types, with the usual limits: a Case with
+  **Bank details** or **Identity change** still gets only the fixed acknowledgement. An MT103 or pacs.008 attached to
+  such an email never qualifies for the [payment message exception](payment-messages.md) (the model was not called),
+  so an IBAN or UK account in it adds **Bank details** for good.
+- The mark stays on the email: replacing an attachment, a retry or processing it again never clears it.
+
+The accepted cost: a keyword followed by any number, even one that is not a tax number ("Tax reference for 2026",
+"TIN: N/A, paid GBP 25000"), sends the email to a person. Most completed W-9 and W-8 forms carry "TIN" near a number,
+and even a blank form usually matches: the W-9's title contains "Taxpayer Identification Number" followed by a
+revision year or web address, and the W-8 forms have taxpayer identification number fields followed by line numbers. Emails with these forms therefore usually go this way, and the portal
+reply comes only after a person has lowered the risk.
+
+What this rule does not cover: a tax number with no keyword in front of it, other than the two shapes in the table
+above, is not caught by the tax-number rules. The other redaction rules and the possible-KYC checks below still apply.
+Public register numbers (company numbers, GIIN, SIREN, Swiss UID, Australian ABN) are not treated as tax numbers when
+they stand alone; after a keyword ("Tax ID: ABN 12 345 678 901") they hold the email back like any other number.
+
 ### Possible-KYC attachments go to no model
 
 Before any model call, code (not a model) decides whether an attachment **may be a KYC document**. It is treated as
 possible-KYC if any of these hold:
 
 1. Its file name contains a KYC word, for example passport, driving licence, utility, bank statement, proof of
-   address, certificate of incorporation, or the listed non-English equivalents.
+   address, certificate of incorporation, or the listed non-English equivalents; or a tax-form word: W-8BEN,
+   W-8BEN-E, W-8IMY, W-8ECI, W-8EXP, W-9 (also as IRS names them, such as fw9), self-certification, FATCA, CRS, tax
+   residency, Selbstauskunft, auto-certification, autocertificación.
 2. Its text contains a passport machine-readable line, a KYC word, or two of "date of birth", "place of birth" and
-   "nationality".
+   "nationality"; or it looks like a tax form: a line that starts with an IRS W-8 or W-9 form title, or a heading such
+   as "Entity Self-Certification" or "Form W-9" together with a birth detail or a field line such as
+   "Country of tax residence:"; or its text matches the tax-number rules above (a keyword followed by a digit, or one
+   of the two shapes in the table).
 3. It is an image, unless it is a small inline signature image (see below).
 4. It is a PDF with no text layer on some or all pages.
 5. It cannot be checked: parsing failed, timed out, was over a limit, was encrypted, was nested too deep, or the type
    is unknown.
 
 The content of a possible-KYC attachment is **never sent to any model**, local or external. The model sees only its
-redacted file name and its type. The Case is marked "possible KYC attachment", and the attachment is transferred to
+redacted file name and its type, with the words "content withheld: possible tax form" for a tax form with no other
+KYC signs, or "content withheld: possible KYC document" otherwise. A form only mentioned in a sentence of a
+subscription agreement ("please provide a Form W-9") does not make the agreement a tax form, though the tax-number
+rules may still hold it back. The Case is marked "possible KYC attachment", and the attachment is transferred to
 your KYC target (see [Retention](retention.md)).
 
 **Small inline signature images** are the one exception. An image is not caught by rule 3 or rule 5 (its file name is still checked by rule 1) when all of these hold:

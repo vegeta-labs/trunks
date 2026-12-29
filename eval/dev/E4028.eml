@@ -1,0 +1,51 @@
+Received: from mail.correo-fernandez.example (mail.correo-fernandez.example
+ [192.0.2.38]) by mx.ops.example with ESMTPS id d0624507b5 for
+ <investors@ops.example>; Thu, 10 Dec 2026 09:40:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=correo-fernandez.example; dkim=pass
+ header.d=correo-fernandez.example; dmarc=pass
+ header.from=correo-fernandez.example
+Message-ID: <E4028.93ca4f666e22@correo-fernandez.example>
+Date: Thu, 10 Dec 2026 09:37:19 +0000
+From: =?utf-8?q?Luc=C3=ADa_Fern=C3=A1ndez?=
+ <lucia.fernandez@correo-fernandez.example>
+To: investors@ops.example
+Subject: CRS self-certification
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4295584035855566098=="
+
+--===============4295584035855566098==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Attached is my completed CRS self-certification form.
+
+Kind regards,
+Lucia Fernandez
+
+--===============4295584035855566098==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMjM4ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihDUlMgSW5kaXZpZHVhbCBTZWxmLUNlcnRpZmljYXRpb24pIFRqIFQqCihOYW1lOiBM
+dWNpYSBGZXJuYW5kZXopIFRqIFQqCihEYXRlIG9mIGJpcnRoOiAxNS8wMS8xOTgwKSBUaiBUKgoo
+UGxhY2Ugb2YgYmlydGg6IEV4YW1wbGV0b3duKSBUaiBUKgooQ291bnRyeSBvZiB0YXggcmVzaWRl
+bmNlOiBTcGFpbikgVGogVCoKKFRJTjogbm90IGlzc3VlZCkgVGogVCoKRVQKZW5kc3RyZWFtCmVu
+ZG9iago2IDAgb2JqCjw8IC9UaXRsZSAoU2NhbikgL1Byb2R1Y2VyIChUMCBzYW1wbGUgd3JpdGVy
+KSA+PgplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAw
+IG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjE4IDAw
+MDAwIG4gCjAwMDAwMDAzNDQgMDAwMDAgbiAKMDAwMDAwMDYzMiAwMDAwMCBuIAp0cmFpbGVyCjw8
+IC9TaXplIDcgL1Jvb3QgMSAwIFIgL0luZm8gNiAwIFIgPj4Kc3RhcnR4cmVmCjY5NgolJUVPRgo=
+
+--===============4295584035855566098==--

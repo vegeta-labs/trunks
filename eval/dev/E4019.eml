@@ -1,0 +1,43 @@
+Received: from mail.becker-post.example (mail.becker-post.example
+ [192.0.2.29]) by mx.ops.example with ESMTPS id fd8312b178 for
+ <investors@ops.example>; Wed, 02 Dec 2026 10:30:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=becker-post.example; dkim=pass header.d=becker-post.example;
+ dmarc=pass header.from=becker-post.example
+Message-ID: <E4019.280ab00bffe9@becker-post.example>
+Date: Wed, 02 Dec 2026 10:27:19 +0000
+From: Jonas Becker <jonas.becker@becker-post.example>
+To: investors@ops.example
+Subject: Payment confirmation
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1093908085786350422=="
+
+--===============1093908085786350422==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please confirm receipt of my payment.
+Tax reference for 2026.
+
+Jonas Becker
+
+--===============1093908085786350422==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="MT103_Becker.txt"
+MIME-Version: 1.0
+
+{3:{121:5b8e2f4a-9c31-4d7e-a2f6-0c4b8d19e7a3}}
+{4:
+:20:JBK-PMT-1201
+:23B:CRED
+:32A:261201GBP15000,00
+:50K:JONAS BECKER
+BERLIN
+:59:/GB41QZBK79137211981312
+NORTHWIND ROBOTICS SPV LP
+:70:NW-007 BECKER
+:71A:SHA
+-}
+
+--===============1093908085786350422==--

@@ -43,6 +43,7 @@ export function suggestedActions(i: ActionInput): Action[] {
   if (payment && i.template === 'payment_evidence_received') out.push({ action: 'check_payment_evidence', details: "Check the sender's payment confirmation against the ledger; it is not proof of receipt" })
   if (has('kyc_documents')) out.push({ action: 'forward_kyc_documents', details: 'Forward the documents to the KYC process' })
   if (has('legal_documents') || has('tax_certificates')) out.push({ action: 'forward_to_legal', details: 'Forward to the legal team' })
+  if (has('tax_self_certification')) out.push({ action: 'forward_tax_forms', details: 'Forward the tax form to compliance and check that the investor has submitted it through the portal' })
   if (i.leadConfirmed && i.deal) out.push({ action: 'record_lead_confirmation', details: `Record the lead's confirmation for ${i.deal}` })
   return out.length ? out : [{ action: 'none', details: null }]
 }

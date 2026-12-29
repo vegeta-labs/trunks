@@ -1,0 +1,50 @@
+{
+  "id": "E4013",
+  "family": "F406",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-04T16:20:00Z",
+  "prior_messages": [],
+  "description": "Filled W-9 in scan.pdf with 'SSN: 123456789': keyword + digits in the attachment text -> whole email withheld; the attachment has tax-form evidence (title) and other evidence (d) -> possible KYC document; rule label tax_self_certification still added; high, safe_ack.",
+  "classes": [
+    "tax_self_certification"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "form_types": null
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C031",
+    "investor_id": "Larkspur Energy Storage::002",
+    "deal": "Larkspur Energy Storage",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "safe_ack",
+  "notes": "TC-RED-15 ('filled W-9 SSN: 123456789'), TC-CLS-19; REG-C9. form_types null: no model call (see QUESTIONS T0-1). After an approver lowers risk (C-RSK-3) the reply would become tax_form_redirect; not representable in the annotation.",
+  "model_skipped": true
+}

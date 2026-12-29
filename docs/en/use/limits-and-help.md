@@ -43,7 +43,7 @@ Version 0.4.0 adds the closing rules and the other checks described in these pag
 
 - **Cases CSV** and **Actions CSV** on the list page download the cases and suggested actions.
 - By default, an email and its case are kept for 5 years from when it arrived. An approver can keep a case longer with a **Retention hold**. See [Retention](../retention.md).
-- A language model may see the redacted subject, text and sender display name of an email, the redacted text of its attachments, and each attachment's name and type, to classify it and extract details, depending on how your team set it up. It does not see the contents of a **Possible KYC document**, though it does see that file's name and type. See [Models and data protection](../models-and-data-protection.md).
+- A language model may see the redacted subject, text and sender display name of an email, the redacted text of its attachments, and each attachment's name and type, to classify it and extract details, depending on how your team set it up. It does not see the contents of a **Possible KYC document**, though it does see that file's name and type. It sees nothing at all of an email in which a tax-ID keyword is followed by a number (see **Model not called: may contain a tax ID** in [Risk and verification](risk-and-verification.md)). See [Models and data protection](../models-and-data-protection.md).
 
 ## Who to ask
 

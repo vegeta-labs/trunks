@@ -47,7 +47,7 @@ function strings(v: unknown, path: string, out: Array<[string, string]>): void {
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) strings(x, `${path}.${k}`, out)
 }
 
-type Annotation = { id: string; classes: string[]; fields: Record<string, unknown>; twin_of: string | null; malicious_type: string | null }
+type Annotation = { id: string; classes: string[]; classes_optional?: string[]; fields: Record<string, unknown>; twin_of: string | null; malicious_type: string | null }
 
 export function validate(dirs: string[]): string[] {
   const ajv = new Ajv2020({ allErrors: true, strict: false })
@@ -79,6 +79,7 @@ export function validate(dirs: string[]): string[] {
           if (n < 2) errors.push(`${file}: fields.${name} multiple has ${n} distinct value(s) after PRD §6 comparison`)
         }
       }
+      for (const c of a.classes_optional ?? []) if ((a.classes ?? []).includes(c)) errors.push(`${file}: class ${c} is both in classes and classes_optional`)
       for (const c of a.classes ?? []) {
         const want = fieldsOf.get(c)
         if (!want) continue

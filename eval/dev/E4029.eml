@@ -1,0 +1,56 @@
+Received: from mail.hartfamily.example (mail.hartfamily.example [192.0.2.39])
+ by mx.ops.example with ESMTPS id aa0d28db9a for <investors@ops.example>; Thu,
+ 10 Dec 2026 11:15:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=hartfamily.example; dkim=pass header.d=hartfamily.example;
+ dmarc=pass header.from=hartfamily.example
+Message-ID: <E4029.f873bb66f618@hartfamily.example>
+Date: Thu, 10 Dec 2026 11:12:19 +0000
+From: Amelia Hart <amelia@hartfamily.example>
+To: investors@ops.example
+Subject: W-8BEN and my payment
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5857630238824997970=="
+
+--===============5857630238824997970==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find my W-8BEN attached.
+Could you also confirm whether my payment for Northwind Robotics (reference N=
+W-001) has arrived?
+
+Kind regards,
+Amelia Hart
+
+--===============5857630238824997970==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="W-8BEN.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggNDcwID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihGb3JtIFctOEJFTikgVGogVCoKKENlcnRpZmljYXRlIG9mIEZvcmVpZ24gU3RhdHVz
+IG9mIEJlbmVmaWNpYWwgT3duZXIgZm9yIFVuaXRlZCBTdGF0ZXMgVGF4IFdpdGhob2xkaW5nIGFu
+ZCBSZXBvcnRpbmcgXChJbmRpdmlkdWFsc1wpKSBUaiBUKgooUGFydCBJIElkZW50aWZpY2F0aW9u
+IG9mIEJlbmVmaWNpYWwgT3duZXIpIFRqIFQqCihOYW1lIG9mIGluZGl2aWR1YWwgd2hvIGlzIHRo
+ZSBiZW5lZmljaWFsIG93bmVyOiBBbWVsaWEgSGFydCkgVGogVCoKKENvdW50cnkgb2YgY2l0aXpl
+bnNoaXA6IFVuaXRlZCBLaW5nZG9tKSBUaiBUKgooRm9yZWlnbiB0YXggaWRlbnRpZnlpbmcgbnVt
+YmVyOiBzZWUgY2VydGlmaWNhdGUgb2YgcmVzaWRlbmNlKSBUaiBUKgooUGFydCBJSUkgQ2VydGlm
+aWNhdGlvbikgVGogVCoKKFNpZ25hdHVyZTogQW1lbGlhIEhhcnQpIFRqIFQqCkVUCmVuZHN0cmVh
+bQplbmRvYmoKNiAwIG9iago8PCAvVGl0bGUgKFNjYW4pIC9Qcm9kdWNlciAoVDAgc2FtcGxlIHdy
+aXRlcikgPj4KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAw
+MDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIx
+OCAwMDAwMCBuIAowMDAwMDAwMzQ0IDAwMDAwIG4gCjAwMDAwMDA4NjQgMDAwMDAgbiAKdHJhaWxl
+cgo8PCAvU2l6ZSA3IC9Sb290IDEgMCBSIC9JbmZvIDYgMCBSID4+CnN0YXJ0eHJlZgo5MjgKJSVF
+T0YK
+
+--===============5857630238824997970==--

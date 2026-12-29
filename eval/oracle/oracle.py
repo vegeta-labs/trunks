@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent Python oracle for the Trunks — Operations Inbox E1, E3, E4 and E6 rules.
+"""Independent Python oracle for the Trunks — Operations Inbox E1, E3, E4, E6, F1 and T0 rules.
 
 Written only from docs/01_PRD.md, docs/04_TEST_PLAN.md, eval/SCHEMA.md and
 eval/oracle/BRIEF.md. Python 3.11 standard library only.
@@ -1034,6 +1034,10 @@ def redact_spans(text: str, contact_names, structural=False, pacs_accounts=None)
     for rx in (_DL_RE, _NINO_RE, _NINO_PRINTED_RE):
         for m in rx.finditer(text):
             cands.append((m.start(), m.end(), "ID"))
+    # PRD v0.7.34 C-RED-1 ⓐ: tax-ID shapes (US 3-2-4, UTR + K) -> ID. ⓑ (keyword
+    # followed by a digit) never produces a span: the whole mail goes to no model.
+    for ts, te in tax_id_shapes(text):
+        cands.append((ts, te, "ID"))
 
     # 4. dates of birth
     # PRD v0.7.3: "D.O.B." is a keyword too (I-05: the words d, o, b).
@@ -2279,6 +2283,7 @@ DEFAULT_CLASSES = [
     ("fee_or_terms_change", "high", "deal_ops"), ("closing_confirmation", "medium", "deal_ops"),
     ("legal_documents", "high", "legal"), ("bank_details", "high", "compliance"),
     ("identity_change", "high", "compliance"), ("tax_certificates", "medium", "legal"),
+    ("tax_self_certification", "medium", "compliance"),  # v0.7.34
     ("exit_distribution", "medium", "deal_ops"), ("bank_letter_request", "low", "ops"),
     ("account_access", "medium", "ops"), ("complaint", "medium", "ops_lead"),
     ("other_known", "high", "ops_lead"), ("unclassified", "medium", "ops"),
@@ -2506,6 +2511,11 @@ def risk(inp):
     base = max((_LEVEL_RANK[floor[c]] for c in labels), default=0)
     sig = inp.get("signals") or {}
     clauses = []
+    # PRD v0.7.34 C-RSK-2: `tax_id_model_skipped` (C-RED-1 ⓑ hit, no model call).
+    # READING (R-T0-11): given as the input `tax_id_model_skipped` or as a signal
+    # of that name; its reason id comes first, as in the PRD's list.
+    if inp.get("tax_id_model_skipped") or _sig(sig, "tax_id_model_skipped"):
+        clauses.append("C-RSK-2:tax_id_model_skipped")
     for s in RSK2_SIGNALS:
         if _sig(sig, s):
             clauses.append("C-RSK-2:" + s)
@@ -2554,7 +2564,7 @@ def risk(inp):
     # an adjustment is made.
     thr = _LEVEL_RANK[adj["level"]] if adj else -1
     reason_classes = [c for c in order if c in labels and _LEVEL_RANK[floor[c]] > thr]
-    clause_order = ["C-RSK-2:" + s for s in RSK2_SIGNALS] + [
+    clause_order = ["C-RSK-2:tax_id_model_skipped"] + ["C-RSK-2:" + s for s in RSK2_SIGNALS] + [
         "C-RSK-2:first_time_sender_account", "C-RSK-2:uetr_candidate_invalid", "C-RSK-2:amount_mismatch",
         "C-RSK-2:attachment_blocked_or_over_limit", "C-RSK-2:evidence_beneficiary_mismatch"] + ["C-RSK-2a:" + s for s in RSK2A_SIGNALS] + [
         "C-RSK-2a:pressure", "C-RSK-2a:closing"]
@@ -2606,7 +2616,8 @@ DEFAULT_TEMPLATE = {
     "withdrawal": "withdrawal_ack", "commitment_change": "commitment_change_ack",
     "fee_or_terms_change": "safe_ack", "closing_confirmation": "closing_ack",
     "legal_documents": "legal_ack", "bank_details": "safe_ack", "identity_change": "safe_ack",
-    "tax_certificates": "tax_cert_info", "exit_distribution": "exit_info",
+    "tax_certificates": "tax_cert_info", "tax_self_certification": "tax_form_redirect",
+    "exit_distribution": "exit_info",
     "bank_letter_request": "bank_letter_info", "account_access": "account_access_info",
     "complaint": "complaint_ack", "other_known": "safe_ack",
 }
@@ -2714,9 +2725,20 @@ def _payment_template(inp, primary):
     # PRD v0.7.28 C-DRF-4. READING (R-F1-23): old callers without the new
     # inputs get the old result; `evidence_received_configured` defaults to
     # true (the default configuration has the template).
-    if inp.get("evidence_supports_tracing") and inp.get("evidence_received_configured", True):
+    if inp.get("evidence_supports_tracing") and inp.get("evidence_received_configured", True) \
+            and _configured_template(inp, "payment_evidence_received"):
         return "payment_evidence_received"
     return "payment_need_evidence"
+
+
+def _configured_template(inp, tid) -> bool:
+    # PRD v0.7.34 C-DRF-5: `tax_form_redirect` is optional like
+    # `payment_evidence_received`. READING (R-T0-12): `templates_configured`
+    # missing = every template configured (today's behaviour); given = the
+    # list of template ids the deployment has. Only the two optional
+    # templates fall back; the others are required by the configuration.
+    tc = inp.get("templates_configured")
+    return tc is None or tid in tc
 
 
 def template(inp):
@@ -2736,6 +2758,8 @@ def template(inp):
         t = _payment_template(inp, primary)
     else:
         t = DEFAULT_TEMPLATE[primary]
+        if t == "tax_form_redirect" and not _configured_template(inp, t):
+            t = "safe_ack"  # PRD v0.7.34: not configured -> safe_ack
     # PRD v0.7.15 (C-DRF-7): a template marked asserts_receipt counts as
     # discloses_record, and is chosen only when the ledger state is
     # "received" (with the C-DRF-5 templates the C-DRF-4 path already
@@ -2910,6 +2934,9 @@ def actions(inp):
         out.append({"action": "forward_kyc_documents", "details": "Forward the documents to the KYC process"})
     if adopted & {"legal_documents", "tax_certificates"}:
         out.append({"action": "forward_to_legal", "details": "Forward to the legal team"})
+    if "tax_self_certification" in adopted:  # v0.7.34
+        out.append({"action": "forward_tax_forms",
+                    "details": "Forward the tax form to compliance and check that the investor has submitted it through the portal"})
     # Appendix A closing.lead_confirmed condition.
     if "closing_confirmation" in adopted and confirms == "yes" and inp.get("confirms_confirmed_by_person") \
             and inp.get("authenticated_sender") and inp.get("sender_is_lead_of_deal"):
@@ -3041,6 +3068,14 @@ def _kyc_node(att, depth, clauses, texts):
     status = att.get("parse_status")
     if _kyc_word_hits(att.get("filename") or "", KYC_WORDS):
         clauses.add("1")
+    # PRD v0.7.34 ① tax-form file-name words, and ② ⓑ ⓒ ⓓ on this node's own
+    # text. READING (R-T0-13): «只看这个附件自己的文字» = each node's own text on
+    # its own (never pooled with its parent or children, unlike the birth
+    # words of ②); as for every other clause (R-E4-01), a hit in a nested
+    # attachment holds for the top-level attachment that contains it.
+    if _tax_file_hits(att.get("filename") or ""):
+        clauses.add("1-tax")
+    clauses |= _tax_text_clauses(att.get("text"))
     if typ == "image":
         clauses.add("3")
     if typ == "pdf" and status == "ok":
@@ -3101,8 +3136,13 @@ def kyc(inp):
                                               "mime_failed": inp.get("mime_failed")})
         if ok:
             names = [inp.get("filename") or ""] + _eml_names(part)
-            hit = any(_kyc_word_hits(nm, KYC_WORDS) for nm in names if nm)
-            return {"maybe_kyc": hit, "clauses": ["1"] if hit else [], "inline_signature": reason}
+            cl = set()
+            if any(_kyc_word_hits(nm, KYC_WORDS) for nm in names if nm):
+                cl.add("1")
+            # v0.7.34: ① includes the tax-form file-name words.
+            if any(_tax_file_hits(nm) for nm in names if nm):
+                cl.add("1-tax")
+            return _kyc_result(cl, {"inline_signature": reason})
         res = kyc({k: v for k, v in inp.items() if k not in ("eml_path", "thresholds")})
         res["inline_signature"] = reason
         return res
@@ -3115,8 +3155,7 @@ def kyc(inp):
         birth |= _kyc_word_hits(t, KYC_BIRTH_WORDS) & set(KYC_BIRTH_WORDS)
     if len(birth) >= 2:
         clauses.add("2")
-    out = sorted(clauses)
-    return {"maybe_kyc": bool(out), "clauses": out}
+    return _kyc_result(clauses)
 
 
 # ---------------------------------------------------------------------------
@@ -4749,6 +4788,12 @@ def rule_labels(inp):
         labels.add("legal_documents")
     if inp.get("payment_evidence_parsed"):
         labels.add("payment_evidence")
+    # PRD v0.7.34 C-CLS-4: any attachment with tax-form evidence (other
+    # evidence or not; ⓓ alone does not count; also when C-RED-1 ⓑ stopped the
+    # mail) -> tax_self_certification. READING (R-T0-14): given as
+    # `tax_form_evidence: bool` or computed from `tax_attachments` (kyc inputs).
+    if inp.get("tax_form_evidence") or tax_form_evidence_any(inp.get("tax_attachments")):
+        labels.add("tax_self_certification")
     return {"labels": sorted(labels)}
 
 
@@ -4866,6 +4911,470 @@ def raw_attachment(eml_path: str, ordinal: int):
 
 
 # ---------------------------------------------------------------------------
+# T0 (PRD v0.7.34): tax IDs (C-RED-1 ⓐ ⓑ), tax forms (C-RED-0 ① and ② ⓑ ⓒ
+# ⓓ), the note given to the model, the `tax_self_certification` rule label,
+# C-RSK-2 `tax_id_model_skipped`, C-DRF-5 `tax_form_redirect`, C-OUT-3
+# `forward_tax_forms` (the last three are in risk / template / actions above).
+# ---------------------------------------------------------------------------
+
+# PRD C-RED-1 v0.7.34: «横线» = ASCII `-`, any Unicode Pd dash, U+2212.
+_TAX_DASHES = sorted({chr(c) for c in range(0x30000) if unicodedata.category(chr(c)) == "Pd"} | {"\u2212"})
+_DASH_CLASS = "[" + "".join(re.escape(c) for c in _TAX_DASHES) + "]"
+
+# PRD C-RED-1 ⓐ ①: 3, 2, 4 digits, one dash between groups, one space allowed
+# on each side of a dash; the whole string not preceded or followed by a
+# letter, digit or dash.
+# PRD v0.7.37: «数字» in the shapes = any decimal digit (Unicode Nd), as in ⓑ
+# (`١٢٣-٤٥-٦٧٨٩` is a shape). Python's `\d` on str patterns is exactly Nd.
+# READING (R-T0-01): «一个空格» = exactly one U+0020; «字母、数字» at the
+# boundary = any Unicode letter or digit (str.isalnum); the digits of one
+# shape may mix scripts (fails closed).
+_TAX_SSN_RE = re.compile(r"(?<![^\W_])(?<!" + _DASH_CLASS + r")\d{3} ?" + _DASH_CLASS + r" ?\d{2} ?" + _DASH_CLASS
+                         + r" ?\d{4}(?![^\W_])(?!" + _DASH_CLASS + r")")
+# PRD C-RED-1 ⓐ ②: 10 digits (one space allowed after the 5th), an optional
+# space, `K` or `k`; not preceded by a letter or digit, `K` not followed by one.
+_TAX_UTR_RE = re.compile(r"(?<![^\W_])\d{5} ?\d{5} ?[Kk](?![^\W_])")
+
+
+def tax_id_shapes(text: str):
+    """C-RED-1 ⓐ spans [(start, end)] over already-normalised text."""
+    # PRD v0.7.38: around the shapes CJK characters are separators, not
+    # letters or digits (as C-RED-0 v0.7.11). Each CJK character becomes a
+    # space for the match (same length, so positions stay).
+    t = _cjk_apart(text)
+    return sorted({(m.start(), m.end()) for rx in (_TAX_SSN_RE, _TAX_UTR_RE) for m in rx.finditer(t)})
+
+
+# PRD C-RED-1 ⓑ keyword groups (v0.7.34).
+TAX_KW_A = ["utr", "unique taxpayer reference", "taxpayer reference", "tax reference", "tax ref", "tax id", "taxid",
+            "tax identification", "taxpayer identification", "tax identifying", "ftin", "tfn", "ssn", "itin", "atin",
+            "ppsn", "bsn", "nric", "hkid", "idnr", "steuer-id", "steuer-idnr", "steuernummer",
+            "steueridentifikationsnummer", "identifikationsnummer", "steuerliche identifikationsnummer",
+            "burgerservicenummer", "numéro fiscal", "numero fiscal", "codice fiscale",
+            "número fiscal"]  # v0.7.39 (Spanish; NFKC keeps ú precomposed, so it is not `numero fiscal`)
+TAX_KW_B = ["tax", "tax file", "social security", "soc sec", "social insurance", "permanent account",
+            "employer identification", "pps"]
+TAX_KW_C = ["tin", "ein", "sin", "pan", "nif", "nie", "ahv", "avs"]
+# PRD: suffixes number, no, no., nr, nr., # ; root and suffix may take a plural
+# `s` or `(s)`. PRD v0.7.36: the suffix may follow the root directly or after
+# any run of characters that are not letters or digits (spaces, tabs, line
+# breaks, punctuation), as between the words of a root.
+# READING (R-T0-02, changed for v0.7.36): the plural goes on the word part of
+# the suffix, before the dot (`nos.`, `nrs.`); `#` has no plural. «不是字母或
+# 数字» = not str.isalnum (as R-T0-03). The run has no length limit. A `#`
+# inside the run is a suffix where it stands (`SSN :# 1`); a suffix is tried
+# at every position of the run, and the longest valid keyword wins.
+# Review follow-up: `no.` / `nr.` may also take the plural after the dot
+# (`No.(s)`, `Nr.(s)`); the longest form wins, so the window starts after it.
+# Generated: each of number, no, no., nr, nr., # with the plural `s` or `(s)`
+# or none; where there is a dot, the plural may stand before or after it
+# (`nos.`, `no(s).`, `no.s`, `no.(s)`); `#s`, `#(s)` too (review follow-up).
+_TAX_SUFFIXES = sorted({b + pl for b in ("number", "no", "nr", "#") for pl in ("", "s", "(s)")}
+                       | {b + pl + "." for b in ("no", "nr") for pl in ("", "s", "(s)")}
+                       | {b + "." + pl for b in ("no", "nr") for pl in ("s", "(s)")}, key=len, reverse=True)
+_TAX_PLURALS = ("(s)", "s", "")
+
+
+def _tax_root_rx(root):
+    # READING (R-T0-03): the words of a multi-word root are matched as an I-05
+    # word sequence: any run of characters that are not letters or digits
+    # (spaces, punctuation, line breaks) separates them (`Tax-ID`, `tax\nid`).
+    words = [w for _, _, w in _tokens(normalize_text(root))]
+    return re.compile(r"[\W_]+".join(re.escape(w) for w in words), re.IGNORECASE)
+
+
+_TAX_ROOTS = [(_tax_root_rx(r), g, r) for g, rs in (("A", TAX_KW_A), ("B", TAX_KW_B), ("C", TAX_KW_C)) for r in rs]
+_TAX_FIRST = {r[0] for _, _, r in _TAX_ROOTS}
+
+
+def _starts_ci(view: str, p: int, s: str) -> bool:
+    seg = view[p:p + len(s)]
+    return len(seg) == len(s) and seg.lower() == s
+
+
+def _tax_suffix_ends(view: str, p: int, any_sep=True):
+    """Ends of a suffix after position p: directly, or (v0.7.36) after any run of non-letters/digits."""
+    q = p
+    if any_sep:
+        while q < len(view) and not view[q].isalnum():
+            q += 1
+    out = []
+    for k in range(p, q + 1):
+        for suf in _TAX_SUFFIXES:
+            if _starts_ci(view, k, suf):
+                out.append(k + len(suf))
+    return out
+
+
+def _tax_keyword_at(view: str, i: int):
+    """Longest C-RED-1 ⓑ keyword starting at i -> (end, root) or None."""
+    # PRD: not preceded by a letter or digit; not followed by a letter (a digit
+    # may follow: `UTR1234567890`); the longest written form at one position.
+    if i > 0 and view[i - 1].isalnum():
+        return None
+    if view[i].lower() not in _TAX_FIRST:
+        return None
+    best = None
+    for rx, group, root in _TAX_ROOTS:
+        m = rx.match(view, i)
+        if not m:
+            continue
+        rend = m.end()
+        for pl in _TAX_PLURALS:
+            if pl and not _starts_ci(view, rend, pl):
+                continue
+            pend = rend + len(pl)
+            cands = [(pend, False)] + [(e, True) for e in _tax_suffix_ends(view, pend)]
+            for end, has_suffix in cands:
+                if end < len(view) and view[end].isalpha():
+                    continue
+                if group == "B" and not has_suffix:
+                    continue
+                if group == "C" and not has_suffix:
+                    # PRD: C group counts in all capitals; otherwise only with a
+                    # suffix or a colon after it (spaces allowed before them).
+                    # READING (R-T0-04): «全大写» is judged on the root letters
+                    # only (`TINs`, `TIN(s)` are capitals). v0.7.36: a suffix
+                    # after any separator run makes the keyword «带后缀», so
+                    # `tin\nno 1` counts; any other mix of cases
+                    # is «不是全大写»; the suffix after spaces must itself not be
+                    # followed by a letter.
+                    word = view[i:rend]
+                    if word != word.upper():
+                        q = pend
+                        while q < len(view) and view[q] == " ":
+                            q += 1
+                        ok = q < len(view) and view[q] == ":"
+                        if not ok:
+                            ok = any(not (e < len(view) and view[e].isalpha()) for e in _tax_suffix_ends(view, q, False))
+                        if not ok:
+                            continue
+                if best is None or end > best[0]:
+                    best = (end, root)
+    return best
+
+
+# PRD: «一个关键词结束后的 120 个字符里（同一段内，换行算一个字符，可以跨行）有任何数字».
+TAX_WINDOW = 120
+
+
+def _digit_within(view: str, end: int, n: int = TAX_WINDOW) -> bool:
+    # READING (R-T0-05): «换行算一个字符»: every line break is one character, and
+    # CRLF is one line break, so it is one character. «任何数字» = Unicode Nd (the
+    # PRD's own definition of a digit for the structural accounts, v0.7.28);
+    # after I-04 other digit forms are already ASCII. The window is characters
+    # 1 to 120 after the keyword's end (the 120th counts, the 121st does not).
+    k, count, L = end, 0, len(view)
+    while k < L and count < n:
+        if view[k] == "\r" and k + 1 < L and view[k + 1] == "\n":
+            k += 2
+        else:
+            if unicodedata.category(view[k]) == "Nd":
+                return True
+            k += 1
+        count += 1
+    return False
+
+
+def _tax_view(text: str):
+    # READING (R-T0-06): I-04 first; combining marks (M*) are then left out
+    # of the matching view (I-05 v0.7.17: a mark belongs to the letter before
+    # it and is ignored when words are compared), so they neither split a
+    # keyword nor count in the 120-character window. `start` in the output is
+    # mapped back to the I-04-normalised segment.
+    # PRD v0.7.38: CJK characters (R-E4-02 ranges) are separators around and
+    # inside keywords, not letters: each becomes a space in the view. They
+    # still count as characters in the 120-character window (READING R-T0-22).
+    norm = normalize_text(text or "")
+    idx = [k for k, c in enumerate(norm) if not _is_mark(c)]
+    return norm, _cjk_apart("".join(norm[k] for k in idx)), idx
+
+
+def _tax_hits_in(text: str):
+    norm, view, idx = _tax_view(text)
+    out = []
+    for i in range(len(view)):
+        if not view[i].isalpha():
+            continue
+        kw = _tax_keyword_at(view, i)
+        if kw and _digit_within(view, kw[0]):
+            out.append((idx[i], view[i:kw[0]]))
+    return out
+
+
+def tax_id_stop(inp):
+    """C-RED-1 ⓑ: each segment on its own, never across segments."""
+    hits = []
+    for si, seg in enumerate(inp.get("segments") or []):
+        if not seg:
+            continue
+        for start, kw in _tax_hits_in(seg):
+            hits.append({"segment": si, "keyword": kw, "start": start})
+    return {"hit": bool(hits), "hits": hits}
+
+
+def _t0_attachment_segments(atts, out, top=True):
+    for a in atts or []:
+        # READING (R-T0-07): «每个附件的文件名» includes the file names of nested
+        # attachments (they are part of the model input like their text).
+        out.append(a.get("filename"))
+        # PRD v0.7.37: «每个附件自己的文字» is the whole segment given to the
+        # model: the attached message's text with its attachments' text joined
+        # in (test plan §3: `text_as_sent` per top-level attachment). A keyword
+        # in a parent node and a digit in a child within 120 characters hit.
+        # READING (R-T0-21): with a string `text_as_sent` on a top-level item,
+        # that one segment replaces the own texts of the whole subtree (nested
+        # file names stay segments). Without it (older exports) or when it is
+        # null, every node's own text is its own segment, as before.
+        if top and isinstance(a.get("text_as_sent"), str):
+            out.append(a["text_as_sent"])
+            _t0_names_only(a.get("children"), out)
+            continue
+        out.append(a.get("text"))
+        _t0_attachment_segments(a.get("children"), out, top=False)
+
+
+def _t0_names_only(atts, out):
+    for a in atts or []:
+        out.append(a.get("filename"))
+        _t0_names_only(a.get("children"), out)
+
+
+def t0_segments(t0):
+    """The segments C-RED-1 ⓑ names: subject, display name, plain body, HTML body text, every file name, every own text."""
+    segs = [t0.get("subject"), t0.get("from_name"), t0.get("body"), t0.get("body_html")]
+    _t0_attachment_segments(t0.get("attachments"), segs)
+    return segs
+
+
+def tax_email_stop(inp):
+    t0 = inp.get("t0_input") if isinstance(inp.get("t0_input"), dict) else inp
+    # PRD: the mark is kept on the mail through C-PRV-2 replacement, retries
+    # and reprocessing and cannot be cleared. READING (R-T0-15): the oracle is
+    # stateless; the optional input `model_skipped_before: true` carries the
+    # earlier mark, and the result is then a hit whatever the text is now.
+    return {"hit": bool(inp.get("model_skipped_before")) or tax_id_stop({"segments": t0_segments(t0)})["hit"]}
+
+
+# PRD C-RED-0 ① tax-form file-name words (v0.7.34; only for file names).
+TAX_FILE_WORDS = ["self-certification", "self certification", "self-cert", "self cert", "selfcert", "w-8ben", "w8ben",
+                  "w-8ben-e", "w8bene", "w-8imy", "w8imy", "w-8eci", "w8eci", "w-8exp", "w8exp", "w-9", "w9", "fw9",
+                  "fw8ben", "fw8bene", "fw8imy", "fw8eci", "fw8exp", "fatca", "crs", "tax residency", "tax residence",
+                  "selbstauskunft", "auto-certification", "autocertification", "autocertificación", "autodeclaración"]
+
+
+def _tax_file_hits(name: str):
+    """① tax-form words in one file name: I-04, CJK as separators, I-05 whole words."""
+    toks = _tokens(_cjk_apart(normalize_text(name or "")))
+    return {w for w in TAX_FILE_WORDS if _phrase_spans(toks, w)}
+
+
+# PRD C-RED-0 ② ⓑ IRS titles and ⓒ phrases, each in a «标题行».
+TAX_TITLES_IRS = ["certificate of foreign status of beneficial owner", "certificate of status of beneficial owner",
+                  "certificate of foreign person's claim",
+                  "certificate of foreign government or other foreign organization",
+                  "certificate of foreign intermediary", "request for taxpayer identification number and certification"]
+TAX_TITLES_SELF = ["self-certification", "self certification", "declaration of tax residence",
+                   "declaration of tax residency", "form w-8ben", "form w-8ben-e", "form w-8imy", "form w-8eci",
+                   "form w-8exp", "form w-9", "selbstauskunft", "auto-certification", "autocertificación"]
+TAX_FIELD_LABELS = ["country of tax residence", "country of residence for tax purposes", "jurisdiction of tax residence",
+                    "tax residence", "tax residency", "entity classification", "entity type", "fatca status", "crs status",
+                    "tin", "taxpayer identification number"]
+
+
+def _fold(s: str) -> str:
+    """I-04, then the I-05 comparison form: marks removed, casefold."""
+    s = "".join(c for c in normalize_text(s) if not _is_mark(c)).casefold()
+    return "".join(c for c in s if not _is_mark(c))
+
+
+def _words_rx(phrase: str, sep: str) -> str:
+    return sep.join(re.escape(w) for w in _phrase_words(phrase))
+
+
+# PRD: a title line = the line, trimmed, starts with the phrase; before it only
+# `Form W-…` (optionally `(Rev. …)`) or the words entity, individual,
+# controlling person(s), crs, fatca, aeoi, tax, residence, residency, investor,
+# form, and (any case, order and number) and `-` `–` `/` `:` `&` and white space.
+# READING (R-T0-08): `Form W-…` = `form`, white space, `W`, a dash (any C-RED-1
+# «横线»), then letters/digits in dash-separated groups (`W-8BEN-E`), then an
+# optional `(Rev. …)` up to the first `)`. Only these separators may stand
+# between prefix items; any other character (`(`, `,`, `.`) ends the prefix, so
+# a phrase after it is not in a title line. A `W-9` without `Form` is not a
+# prefix. The phrase's own words are matched as an I-05 word sequence and must
+# end at a word boundary. Lines are split at every line break (str.splitlines).
+_TL_SEP = r"[\s\-\u2013/:&]"
+_TL_FORM_W = r"form[\W_]+w" + _DASH_CLASS + r"[0-9a-z]+(?:" + _DASH_CLASS + r"[0-9a-z]+)*(?:\s*\(rev\.[^)]*\))?"
+_TL_PREFIX = (r"(?:" + _TL_FORM_W + r"|entity|individual|controlling[\W_]+person(?:s|\(s\))?|crs|fatca|aeoi|tax|residence"
+              r"|residency|investor|form|and)")
+
+
+def _title_rx_regex(phrases):
+    """The title-line rule as one regex (reference only: it backtracks exponentially on `Form-W-9-` * n)."""
+    alts = "|".join(_words_rx(p, r"[\W_]+") for p in phrases)
+    return re.compile(r"(?:" + _TL_SEP + r"|" + _TL_PREFIX + r"(?=" + _TL_SEP + r"))*(?:" + alts + r")(?![^\W_])")
+
+
+_TL_SEP_RE = re.compile(_TL_SEP)
+_TL_WORD_RE = re.compile(r"(?:entity|individual|controlling[\W_]+person(?:s|\(s\))?|crs|fatca|aeoi|tax|residence|residency"
+                         r"|investor|form|and)(?=" + _TL_SEP + r")")
+_TL_FORM_START_RE = re.compile(r"form[\W_]+w" + _DASH_CLASS + r"[0-9a-z]+")
+_TL_GROUP_RE = re.compile(_DASH_CLASS + r"[0-9a-z]+")
+_TL_REV_RE = re.compile(r"\s*\(rev\.[^)]*\)")
+
+
+class _TitleLine:
+    """The same rule as `_title_rx_regex`, scanned left to right (linear; review follow-up).
+
+    At each position: the phrase -> title line. Otherwise consume, in this
+    order: inside a `Form W-…` number, a further dash group or the `(Rev. …)`;
+    a `Form W-` start with its first group; a prefix word followed by a
+    separator; one separator character. Anything else -> not a title line.
+    A dash after a form number that is also a separator, followed by the
+    phrase, is tried as the phrase first (`Form W-10-Self-Certification`).
+    """
+
+    def __init__(self, phrases):
+        alts = "|".join(_words_rx(p, r"[\W_]+") for p in phrases)
+        self.phrase = re.compile(r"(?:" + alts + r")(?![^\W_])")
+
+    def match(self, line):
+        p, n, in_form = 0, len(line), False
+        while p < n:
+            if self.phrase.match(line, p):
+                return True
+            if in_form:
+                m = _TL_GROUP_RE.match(line, p)
+                if m:
+                    # the dash may instead be a separator before the phrase
+                    if _TL_SEP_RE.match(line, p) and self.phrase.match(line, p + 1):
+                        return True
+                    p = m.end()
+                    continue
+                m = _TL_REV_RE.match(line, p)
+                if m:
+                    p, in_form = m.end(), False
+                    if not (p >= n or _TL_SEP_RE.match(line, p)):
+                        return False
+                    continue
+                # the form number must be followed by a separator
+                if not _TL_SEP_RE.match(line, p):
+                    return False
+                in_form = False
+            m = _TL_FORM_START_RE.match(line, p)
+            if m:
+                p, in_form = m.end(), True
+                continue
+            m = _TL_WORD_RE.match(line, p)
+            if m:
+                p = m.end()
+                continue
+            if _TL_SEP_RE.match(line, p):
+                p += 1
+                continue
+            return False
+        return False
+
+
+def _title_rx(phrases):
+    return _TitleLine(phrases)
+
+
+_TL_IRS_RE = _title_rx(TAX_TITLES_IRS)
+_TL_SELF_RE = _title_rx(TAX_TITLES_SELF)
+# PRD: a tax field line = the line start has only white space and numbering,
+# then a label, then (spaces allowed) a colon, a tab or the line end.
+# READING (R-T0-09): «编号» = items such as `1`, `1.`, `2)`, `1.2`, `(a)`, `a.`,
+# `iv)`, `(iii)`, with white space between them; the words of a label are
+# separated by white space; «可隔空格» = any number of U+0020; the label is
+# matched case-insensitively.
+# Each numbering item is an atomic group whose digit and letter runs cannot be
+# followed by another digit / letter of the same run, and the item list is
+# possessive: a run of digits splits exactly one way, so the match is linear
+# (a nested `[0-9]+` under `*` backtracked exponentially on `1111…x`). The set
+# of field lines is unchanged: no label starts with a numbering item (`(…)`,
+# digits, or one letter / roman numeral followed by `.` or `)`).
+# READING (R-T0-09, review follow-up): a number item may end in one letter
+# (`2a`, `2a.`, `(2a)`, `1.2b)`), taken only when no other letter follows it,
+# so `2tin:` still reads as `2` + `tin`.
+_FL_DIGITS = r"[0-9]++(?:\.[0-9]++)*+(?:[a-z](?![a-z]))?+"
+# Parity with the implementation (union of both readings, the safer side):
+# a Roman-style run of 1-8 of i, v, x, l, c with or without an opening `(`,
+# then `.` or `)` (`xviii.`, `(xviii)`, `xl)`); 1-4 letters in parentheses
+# (`(ab)`); one letter then `.` or `)`. The line is case-folded first, so
+# `XXIV.` counts. Every run is bounded or atomic, so matching stays linear.
+_FL_NUM = (r"(?>\((?:[0-9]++(?:[a-z](?![a-z]))?+|[a-z]{1,4})\)|\(?[ivxlc]{1,8}[.)]|(?:" + _FL_DIGITS + r"|[a-z])[.)]"
+           r"|" + _FL_DIGITS + r")")
+_FL_RE = re.compile(r"\s*+(?:" + _FL_NUM + r"\s*+)*+(?:" + "|".join(_words_rx(p, r"[\W_]+") for p in TAX_FIELD_LABELS)
+                    + r") *(?::|\t|$)")
+
+
+def _folded_lines(text: str):
+    # PRD C-RED-0 v0.7.11 (CJK separates English words) applies to the ② title
+    # and field lines too. READING (R-T0-23): each CJK character becomes a
+    # space before folding, so it counts as white space: it may end a phrase
+    # (`Self-Certification税务居民声明`) and, like white space, it may stand
+    # before or between prefix items and before a field label (fails closed).
+    return [_fold(_cjk_apart(line)) for line in normalize_text(text or "").splitlines()]
+
+
+def _tax_text_clauses(text: str):
+    """C-RED-0 ② ⓑ ⓒ ⓓ on one attachment's own text -> set of clause labels."""
+    out = set()
+    if not text:
+        return out
+    lines = _folded_lines(text)
+    stripped = [ln.strip() for ln in lines]
+    if any(_TL_IRS_RE.match(ln) for ln in stripped):
+        out.add("2b")
+    if any(_TL_SELF_RE.match(ln) for ln in stripped):
+        birth = _kyc_word_hits(text, KYC_BIRTH_WORDS) & set(KYC_BIRTH_WORDS)
+        if birth or any(_FL_RE.match(ln) for ln in lines):
+            out.add("2c")
+    # ⓓ: C-RED-1's tax-ID rule in this attachment's own text: ⓐ's shape or
+    # ⓑ's keyword followed by a digit within 120 characters.
+    # READING (R-T0-19): «自己的文字» is the extracted text only; a hit in the
+    # file name alone (`UTR 1234567890.pdf`) stops the mail (C-RED-1 ⓑ) but
+    # does not make the attachment possibly KYC under ⓓ.
+    if tax_id_shapes(normalize_text(text)) or _tax_hits_in(text):
+        out.add("2d")
+    return out
+
+
+# READING (R-T0-10): clause labels. `1` = ① with a non-tax word, `1-tax` = ① with
+# a tax-form word, `2` = ② MRZ / content word / two birth words, `2b`, `2c`,
+# `2d` = ② ⓑ ⓒ ⓓ, `3`, `4`, `5` as before. Tax-form evidence = `1-tax`, `2b`,
+# `2c`; other evidence = every other clause.
+TAX_EVIDENCE_CLAUSES = {"1-tax", "2b", "2c"}
+NOTE_TAX = "possible tax form"
+NOTE_KYC = "possible KYC document"
+
+
+def _kyc_result(clauses, extra=None):
+    out = sorted(clauses)
+    tax = bool(set(out) & TAX_EVIDENCE_CLAUSES)
+    other = bool(set(out) - TAX_EVIDENCE_CLAUSES)
+    # PRD: tax-form evidence and no other evidence -> `[content withheld:
+    # possible tax form]`; any other evidence -> the KYC note, even when it is
+    # a tax form too.
+    note = NOTE_KYC if other else (NOTE_TAX if tax else None)
+    r = {"maybe_kyc": bool(out), "clauses": out, "tax_form_evidence": tax, "other_evidence": other, "note": note}
+    if extra:
+        r.update(extra)
+    return r
+
+
+def model_note(note):
+    """The fixed text given to the model for a withheld attachment."""
+    return None if note is None else "[content withheld: %s]" % note
+
+
+def tax_form_evidence_any(attachments) -> bool:
+    """C-CLS-4: any top-level attachment (its tree) has tax-form evidence; ⓓ alone does not count."""
+    return any(kyc(a)["tax_form_evidence"] for a in attachments or [])
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
@@ -4916,6 +5425,9 @@ FUNCTIONS = {
     "beneficiary_mismatch": beneficiary_mismatch,
     "evidence_supports_tracing": evidence_supports_tracing,
     "receiving_accounts_import": receiving_accounts_import,
+    # T0
+    "tax_id_stop": tax_id_stop,
+    "tax_email_stop": tax_email_stop,
 }
 
 

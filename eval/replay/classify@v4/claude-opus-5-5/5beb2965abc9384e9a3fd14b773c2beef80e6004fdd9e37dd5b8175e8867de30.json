@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"tax_self_certification\",\"confidence\":\"medium\",\"reason\":\"Investor sends a completed 'Selbstauskunft' (self-certification), attachment flagged as possible tax form.\"},{\"class\":\"kyc_documents\",\"confidence\":\"low\",\"reason\":\"A 'Selbstauskunft' could also be a KYC self-disclosure form for the investment.\"}],\"language\":\"de\"}",
+ "usage": {
+  "inputTokens": 2263,
+  "outputTokens": 135
+ }
+}

@@ -1,0 +1,48 @@
+Received: from mail.smithfamily.example (mail.smithfamily.example
+ [192.0.2.22]) by mx.ops.example with ESMTPS id 1def6539c9 for
+ <investors@ops.example>; Fri, 04 Dec 2026 14:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=smithfamily.example; dkim=pass header.d=smithfamily.example;
+ dmarc=pass header.from=smithfamily.example
+Message-ID: <E4012.a36150aeb852@smithfamily.example>
+Date: Fri, 04 Dec 2026 13:57:19 +0000
+From: James Smith <jsmith@smithfamily.example>
+To: investors@ops.example
+Subject: Letter you asked for
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4500857996286266645=="
+
+--===============4500857996286266645==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Attached is the letter you asked for.
+
+James Smith
+
+--===============4500857996286266645==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="UTR 1234567890.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMjA0ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihUYXggT2ZmaWNlKSBUaiBUKgooU2VsZiBBc3Nlc3NtZW50IHJlZ2lzdHJhdGlvbikg
+VGogVCoKKFRoaXMgbGV0dGVyIGNvbmZpcm1zIHRoYXQgeW91IGFyZSByZWdpc3RlcmVkIGZvciBT
+ZWxmIEFzc2Vzc21lbnQuKSBUaiBUKgooUGxlYXNlIGtlZXAgaXQgd2l0aCB5b3VyIHJlY29yZHMu
+KSBUaiBUKgpFVAplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwgL1RpdGxlIChTY2FuKSAvUHJv
+ZHVjZXIgKFQwIHNhbXBsZSB3cml0ZXIpID4+CmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1
+NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIx
+IDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAKMDAwMDAwMDM0NCAwMDAwMCBuIAowMDAwMDAw
+NTk4IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAxIDAgUiAvSW5mbyA2IDAgUiA+
+PgpzdGFydHhyZWYKNjYyCiUlRU9GCg==
+
+--===============4500857996286266645==--

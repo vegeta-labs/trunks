@@ -1,0 +1,48 @@
+{
+  "id": "E4010",
+  "family": "F406",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-04T09:10:00Z",
+  "prior_messages": [],
+  "description": "Sender display name 'Example Investor - UTR 1234567890', subject 'Documents', body 'Please review my documents.' -> hit in the display name, whole email withheld; unknown first-time sender; unclassified, high, safe_ack.",
+  "classes": [
+    "unclassified"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": true,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {},
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": null,
+    "investor_id": null,
+    "deal": null,
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": false,
+  "draft_template": "safe_ack",
+  "notes": "TC-RED-15 (display name); REG-A16. Domain changed from the regression row's investor.example to pinecrest-mail.example: investor.example is at Damerau-Levenshtein distance 1 from the directory domain investors.example and would also set lookalike_domain. first_time_sender alone does not raise risk (no account shape).",
+  "model_skipped": true
+}

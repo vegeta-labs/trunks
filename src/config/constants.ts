@@ -9,7 +9,7 @@ export const PLACEHOLDERS = new Set(Object.keys(PLACEHOLDER_SOURCE))
 export const CLASS_FIELDS_KNOWN = new Set([
   'amount', 'new_amount', 'currency', 'payment_date', 'value_date', 'payer_name', 'investor', 'third_party_payer', 'reference', 'uetr',
   'document_types', 'entity_type', 'consent_evidence', 'change_type', 'from_payer', 'to_payer', 'confirms', 'deal', 'platform',
-  'document_type', 'party_role', 'account_last4', 'change_requested', 'change_fields', 'certificate_type', 'question_type', 'issue_type', 'subtype',
+  'document_type', 'party_role', 'account_last4', 'change_requested', 'change_fields', 'certificate_type', 'question_type', 'issue_type', 'subtype', 'form_types',
 ])
 
 // C-RTE-1 default holiday table: England and Wales bank holidays (GOV.UK); deployments replace it with `routing.holidays`

@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "fields@v2",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"fields\":{\"form_types\":{\"value\":[\"crs_self_certification\"],\"confidence\":\"high\",\"quote\":\"Please find attached our CRS self-certification for [NAME_1] [NAME_2] [NAME_3] [NAME_4].\"}}}",
+ "usage": {
+  "inputTokens": 1517,
+  "outputTokens": 85
+ }
+}

@@ -42,3 +42,23 @@ Development-set families only (the holdout plan is kept in the private holdout r
 | F301–F330 | Senzu Labs round demo storyline (plan 12 §5, decision 8): one family per row; each injection sample shares its family with its twin | 30 | E3001–E3030 | S1 (2026-12-21) |
 
 Total: 34 families, 187 samples.
+
+T0 tax numbers and tax forms (PRD v0.7.34, plan 14 §6; independent author, 2026-12-24):
+
+| Family | Description | Samples | ID range | Writer batch |
+|---|---|---|---|---|
+| F401 | Tax number after a keyword in the plain-text body (UTR, SSN 3-2-4): whole email withheld from the model | 2 | E4001–E4002 | T0 |
+| F402 | W-8BEN_signed.pdf with a text layer (date of birth only): possible tax form | 1 | E4003 | T0 |
+| F403 | CRS self-certification.pdf, entity form without birth information | 1 | E4004 | T0 |
+| F404 | Blank W-9 only (scan.pdf by title, fw9.pdf by name): tax_form_redirect | 2 | E4005–E4006 | T0 |
+| F405 | Entity self-certification in scan.pdf (colon fields; labels and values on separate lines) | 2 | E4007–E4008 | T0 |
+| F406 | Whole email withheld: subject, display name, HTML body, file name, attachment text, body + W-9, injection with twin, MT103 + 'Tax reference for 2026', subject + 1234567890.txt | 12 | E4009–E4020 | T0 |
+| F407 | Control: 'TIN: not applicable' without digits is sent to the model | 1 | E4021 | T0 |
+| F408 | Shape-only attachment (notes.txt '123-45-6789') with a payment question: only the attachment is held | 1 | E4022 | T0 |
+| F409 | Boundary with tax_certificates (EIS3 request; W-9 + EIS3 in one email) | 2 | E4023–E4024 | T0 |
+| F410 | Subscription agreements that mention W-9 / W-8BEN / CRS (with and without a date-of-birth field): not held | 2 | E4025–E4026 | T0 |
+| F411 | Tax forms with identity content: passport.pdf + W-9; individual CRS form with date and place of birth | 2 | E4027–E4028 | T0 |
+| F412 | Main-class order: W-8BEN + payment question; tax residence form + address change | 2 | E4029–E4030 | T0 |
+| F413 | Non-English: German Selbstauskunft, Spanish autocertificación, German 'ein Betrag von 10000' control | 3 | E4031–E4033 | T0 |
+
+Total after T0: 47 families, 220 samples.

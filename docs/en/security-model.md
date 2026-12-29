@@ -22,7 +22,7 @@ account (see [Mailboxes](mailboxes.md#imap)).
 - The model only classifies and extracts fields from redacted text.
 - It has no tools, writes no outbound text and chooses no template.
 - Its output is checked against a schema and can never lower risk.
-- Possible-KYC attachment content goes to no model.
+- Possible-KYC attachment content goes to no model, and an email in which a tax-ID keyword is followed by a number goes to no model at all.
 
 See [Models and data protection](models-and-data-protection.md).
 
@@ -186,6 +186,7 @@ Completing a task only records that the process was followed. The app changes no
 | Look-alike domain detection can give false positives. | It only raises risk; it never blocks. |
 | Small inline signature images are not treated as possible-KYC (within `kyc.inline_image`). | They stay in the stored email under normal retention and are not transferred; so would an ID document scaled down to fit the limits, or encoded data hidden in an allowed image's text or metadata (at most 16,384 bytes in total). Wider limits widen this. Their content never reaches a model. Other images still count as possible-KYC. |
 | No OCR. | Image and scan content is never read. |
+| The tax-number rules catch a tax number only after a keyword (UTR, TIN, SSN and others), or in two shapes (US `123-45-6789`, UK UTR followed by `K`). | A tax number with no keyword and another shape is handled only by the other redaction and possible-KYC rules, and may reach the model. Use a local model if that matters. |
 | PostgreSQL's own server log can record the `DETAIL` of a constraint error, which may hold values from an email. The app's own error logs carry only fixed reason codes. | Keep the database log under the same access control and retention as the database. |
 | Gmail's handling of forged `Authentication-Results` must be checked by you. | See the pre-go-live check in [Mailboxes](mailboxes.md#before-going-live-gmail-authentication-headers). |
 | Microsoft 365 and Gmail Pub/Sub were tested only against simulated services. | Test with your own tenant before going live. |

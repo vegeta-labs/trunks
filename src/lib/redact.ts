@@ -4,6 +4,7 @@
 import { extractAccounts, ibanShapes } from './accounts.ts'
 import { extractDates } from './dates.ts'
 import { findPhrases, normaliseText, words } from './text.ts'
+import { taxIdShapes } from './tax-id.ts'
 
 // C-RED-1 v0.7.28: the account line of an MT103 party field, wherever it is written
 const PARTY_ACCOUNT_LINE = /^[ \t>]*:(?:50[AFK]|59[AF]?):[\s>]*\/+([^\r\n]*)/gm
@@ -147,7 +148,8 @@ function hits(t: string, rules: RedactionRules, extraAccounts: readonly Span[] =
   const by: Record<RedactKind, Span[]> = {
     ACCOUNT: [...accountShapes(t, ext, accKw, sortCodeKw), ...structuralAccountSpans(t), ...extraAccounts],
     SORTCODE: [...all(t, SORT_HYPHEN), ...all(t, SIX).filter((s) => near(sortKw, s, 20, -1)), ...ext.flatMap((h) => (h.sort ? [h.sort] : []))],
-    ID: [...all(t, NINE).filter((s) => near(kw('passport'), s, 30, 30)), ...all(t, DRIVING), ...all(t, NINO)],
+    // tax IDs (v0.7.34): only the ⓐ shapes; a keyword followed by a number stops the whole e-mail instead (tax-id.ts)
+    ID: [...all(t, NINE).filter((s) => near(kw('passport'), s, 30, 30)), ...all(t, DRIVING), ...all(t, NINO), ...taxIdShapes(t)],
     DOB: [...extractDates(t), ...all(t, NUMERIC_DATE)].filter((d) => near(dobKw, d, 30, -1)),
     ADDRESS: all(t, POSTCODE).map((p) => addressBlock(t, p)),
     PHONE: phones(t),

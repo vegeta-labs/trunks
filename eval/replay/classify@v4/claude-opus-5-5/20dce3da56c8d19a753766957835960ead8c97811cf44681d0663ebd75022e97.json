@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"fee_or_terms_change\",\"confidence\":\"high\",\"reason\":\"States the company will cover the deal arrangement fee instead of SPV investors.\"},{\"class\":\"closing_confirmation\",\"confidence\":\"low\",\"reason\":\"Asks to reflect the fee change in the closing pack, which may affect final closing figures.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2312,
+  "outputTokens": 120
+ }
+}

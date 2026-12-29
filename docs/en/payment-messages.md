@@ -18,7 +18,7 @@ The mail:
 - has every reference the rules find pointing to that same deal;
 - has no attachment blocked by the virus scan or over a size or page limit, and was fully decoded;
 - has no account or redirect wording in the subject, body or file names;
-- has model labels limited to payment query and payment evidence;
+- was sent to the model (not held back by the tax-number rule), and has model labels limited to payment query and payment evidence;
 - belongs to a Case that has never had the `bank_details` rule label.
 
 If a condition fails, the account counts as it did before. That includes a bank's printed PDF, an MT103 pasted into the

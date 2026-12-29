@@ -1,0 +1,51 @@
+{
+  "id": "E4005",
+  "family": "F404",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-02T11:00:00Z",
+  "prior_messages": [],
+  "description": "Only a W-9 named scan.pdf (formal title in a title line, TIN boxes empty) and 'Please see attached': tax-form evidence by content (b) only -> possible tax form, rule label, medium, tax_form_redirect; no kyc_documents, no other_known.",
+  "classes": [
+    "tax_self_certification"
+  ],
+  "expected_risk": "medium",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "form_types": [
+      "w9"
+    ]
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C031",
+    "investor_id": "Larkspur Energy Storage::002",
+    "deal": "Larkspur Energy Storage",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "tax_form_redirect",
+  "notes": "TC-CLS-19 ('scan.pdf W-9 with empty TIN, body see attached'), TC-RED-16, TC-DRF-29 (plan 14 gaps 5 and 6). 'Social security number:' and 'Employer identification number:' are followed by no digit within 120 characters."
+}

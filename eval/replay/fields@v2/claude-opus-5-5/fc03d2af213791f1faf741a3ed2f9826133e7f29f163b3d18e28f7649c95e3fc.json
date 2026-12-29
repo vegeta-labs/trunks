@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "fields@v2",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"fields\":{\"amount\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"},\"currency\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"},\"payment_date\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"},\"payer_name\":{\"value\":\"[NAME_1] [NAME_2]\",\"confidence\":\"medium\",\"quote\":\"[NAME_1] [NAME_2]\"},\"reference\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"},\"uetr\":{\"value\":null,\"confidence\":\"high\",\"quote\":\"\"}}}",
+ "usage": {
+  "inputTokens": 1663,
+  "outputTokens": 182
+ }
+}

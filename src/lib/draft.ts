@@ -31,16 +31,19 @@ export const DEFAULT_TEMPLATE: Readonly<Record<string, string>> = {
   fee_or_terms_change: SAFE_ACK, closing_confirmation: 'closing_ack', legal_documents: 'legal_ack', bank_details: SAFE_ACK, identity_change: SAFE_ACK,
   tax_certificates: 'tax_cert_info', exit_distribution: 'exit_info', bank_letter_request: 'bank_letter_info', account_access: 'account_access_info',
   complaint: 'complaint_ack', other_known: SAFE_ACK,
+  tax_self_certification: 'tax_form_redirect', // v0.7.34
 }
 export const PAYMENT_CLASSES = ['payment_query', 'payment_evidence']
 export const PAYMENT_TEMPLATES = ['payment_need_reference', 'payment_received', 'payment_wait', 'payment_need_evidence']
 export const EVIDENCE_RECEIVED = 'payment_evidence_received' // C-DRF-4 v0.7.28; optional, so a deployment's own template set still loads
+export const TAX_FORM_REDIRECT = 'tax_form_redirect' // C-DRF-5 v0.7.34; optional the same way: not configured → safe_ack
+const OPTIONAL_TEMPLATES = new Set([EVIDENCE_RECEIVED, TAX_FORM_REDIRECT])
 // C-DRF-5 lists; the loader also marks any template that uses a directory or ledger placeholder (C-DRF-1)
 export const DISCLOSES_RECORD = ['payment_received', 'payment_wait', 'payment_need_evidence', EVIDENCE_RECEIVED, 'exit_info', 'withdrawal_ack', 'commitment_change_ack']
 export const ASSERTS_RECEIPT = ['payment_received']
 const DRF5_TEMPLATES = new Set([SAFE_ACK, ...PAYMENT_TEMPLATES, EVIDENCE_RECEIVED, ...Object.values(DEFAULT_TEMPLATE)])
 /** Template ids the configuration must provide. */
-export const REQUIRED_TEMPLATES = [...new Set([SAFE_ACK, NOTIFY_OLD_CONTACT, ...PAYMENT_TEMPLATES, ...Object.values(DEFAULT_TEMPLATE)])]
+export const REQUIRED_TEMPLATES = [...new Set([SAFE_ACK, NOTIFY_OLD_CONTACT, ...PAYMENT_TEMPLATES, ...Object.values(DEFAULT_TEMPLATE)])].filter((id) => !OPTIONAL_TEMPLATES.has(id))
 
 export interface TemplateDef {
   id: string
@@ -146,7 +149,9 @@ export function selectTemplate(i: SelectInput): Selection {
   if (i.risk === 'high') return { template: SAFE_ACK, primary: null, step: '2' }
   const primary = primaryClass(i.classes, i.adopted)
   if (primary === null) return { template: null, primary: null, step: '3' } // only unclassified
-  const chosen = PAYMENT_CLASSES.includes(primary) ? paymentTemplate(i) : DEFAULT_TEMPLATE[primary] ?? SAFE_ACK
+  const byClass = PAYMENT_CLASSES.includes(primary) ? paymentTemplate(i) : DEFAULT_TEMPLATE[primary] ?? SAFE_ACK
+  // an optional template the deployment did not configure falls back to safe_ack (v0.7.34)
+  const chosen = byClass === TAX_FORM_REDIRECT && !i.templates.has(byClass) ? SAFE_ACK : byClass
   if (i.templates.get(chosen)?.discloses && !i.mayDisclose) return { template: SAFE_ACK, primary, step: '5' }
   // a template that asserts receipt only when the snapshot ledger shows it received in full (C-DRF-7 v0.7.15)
   if (i.templates.get(chosen)?.asserts && i.ledger !== 'received') return { template: SAFE_ACK, primary, step: '5' }

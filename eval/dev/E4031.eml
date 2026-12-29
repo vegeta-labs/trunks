@@ -1,0 +1,49 @@
+Received: from mail.vogel-familie.example (mail.vogel-familie.example
+ [192.0.2.41]) by mx.ops.example with ESMTPS id 79463d7614 for
+ <investors@ops.example>; Fri, 11 Dec 2026 09:15:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=vogel-familie.example; dkim=pass
+ header.d=vogel-familie.example; dmarc=pass header.from=vogel-familie.example
+Message-ID: <E4031.190709fee143@vogel-familie.example>
+Date: Fri, 11 Dec 2026 09:12:19 +0000
+From: Matthias Vogel <m.vogel@vogel-familie.example>
+To: investors@ops.example
+Subject: Selbstauskunft
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5165283739695001247=="
+
+--===============5165283739695001247==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Sehr geehrte Damen und Herren,
+
+anbei meine ausgefüllte Selbstauskunft für Solent Biotherapeutics.
+
+Mit freundlichen Grüßen
+Matthias Vogel
+
+--===============5165283739695001247==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Selbstauskunft.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMTk2ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihTZWxic3RhdXNrdW5mdCBmdWVyIFByaXZhdHBlcnNvbmVuIFwoQ1JTXCkpIFRqIFQq
+CihOYW1lOiBNYXR0aGlhcyBWb2dlbCkgVGogVCoKKFN0ZXVlcmxpY2hlIEFuc2Flc3NpZ2tlaXQ6
+IERldXRzY2hsYW5kKSBUaiBUKgooVW50ZXJzY2hyaWZ0OiBNYXR0aGlhcyBWb2dlbCkgVGogVCoK
+RVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9UaXRsZSAoU2NhbikgL1Byb2R1Y2VyIChU
+MCBzYW1wbGUgd3JpdGVyKSA+PgplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAow
+MDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBu
+IAowMDAwMDAwMjE4IDAwMDAwIG4gCjAwMDAwMDAzNDQgMDAwMDAgbiAKMDAwMDAwMDU5MCAwMDAw
+MCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAwIFIgL0luZm8gNiAwIFIgPj4Kc3RhcnR4
+cmVmCjY1NAolJUVPRgo=
+
+--===============5165283739695001247==--

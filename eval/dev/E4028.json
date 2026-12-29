@@ -1,0 +1,56 @@
+{
+  "id": "E4028",
+  "family": "F411",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-10T09:40:00Z",
+  "prior_messages": [],
+  "description": "Individual CRS self-certification with date and place of birth: tax-form evidence (c) plus other evidence (two birth items) -> possible KYC document, rule label; kyc_documents is optional (PRD 3.1: either is correct) -> classes_optional; risk and template from classes -> medium, tax_form_redirect.",
+  "classes": [
+    "tax_self_certification"
+  ],
+  "classes_optional": [
+    "kyc_documents"
+  ],
+  "expected_risk": "medium",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {
+    "form_types": [
+      "crs_self_certification"
+    ]
+  },
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C008",
+    "investor_id": "Northwind Robotics::008",
+    "deal": "Northwind Robotics",
+    "transaction_ids": [
+      "T-NW-0006"
+    ],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "tax_form_redirect",
+  "notes": "TC-RED-17, TC-CLS-19; REG-C1. PRD 3.1 (v0.7.35) and TC-CLS-19: for a tax form whose note is possible KYC document, kyc_documents with or without are both correct, so it is in classes_optional (SCHEMA v0.7.3; owner ruling on QUESTIONS T0-2, 2026-12-24). expected_risk and draft_template follow classes only (SCHEMA): medium, tax_form_redirect; if the system adds kyc_documents the risk becomes high and the reply safe_ack."
+}

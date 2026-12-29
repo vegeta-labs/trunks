@@ -1,0 +1,48 @@
+{
+  "id": "E4012",
+  "family": "F406",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-04T14:00:00Z",
+  "prior_messages": [],
+  "description": "Attachment file name 'UTR 1234567890.pdf' (letter text has no keyword, no digits) -> hit in the file name, whole email withheld; the attachment itself is not possible-KYC (file names are not the attachment's own text, no tax-form word); unclassified, high, safe_ack.",
+  "classes": [
+    "unclassified"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {},
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C010",
+    "investor_id": "Northwind Robotics::010",
+    "deal": "Northwind Robotics",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "safe_ack",
+  "notes": "TC-RED-15 (attachment file name 'UTR 1234567890.pdf'). C-RED-0 (d) looks only at the attachment's own text, so maybe_kyc is false for this PDF.",
+  "model_skipped": true
+}

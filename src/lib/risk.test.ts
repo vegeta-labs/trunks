@@ -88,7 +88,7 @@ describe('risk (C-RSK-1, C-RSK-2, C-RSK-2a)', () => {
   })
   it('every rule result is reported (C-AUD-3)', () => {
     const r = computeRisk(input({ sig: { auth_fail: true } }))
-    expect(r.clauses).toHaveLength(15)
+    expect(r.clauses).toHaveLength(16)
     expect(r.clauses.filter((c) => c.hit).map((c) => c.id)).toEqual(['C-RSK-2a:auth_fail'])
     expect(r.reasons).toEqual(['bank_letter_request', 'C-RSK-2a:auth_fail'])
   })
@@ -139,5 +139,11 @@ describe('the class floor behind the risk (D8)', () => {
     expect(computeRisk(input({ labels: ['withdrawal', 'payment_query'] })).floorClasses).toEqual(['withdrawal'])
     expect(computeRisk(input({ labels: ['payment_query', 'commitment_change'] })).floorClasses).toEqual(['payment_query', 'commitment_change'])
     expect(computeRisk(input({ labels: ['bank_letter_request'] })).floorClasses).toEqual([])
+  })
+
+  it('C-RSK-2 tax_id_model_skipped (v0.7.34) → high', () => {
+    expect(computeRisk(input({ taxIdModelSkipped: true })).level).toBe('high')
+    expect(computeRisk(input({ taxIdModelSkipped: true })).reasons).toContain('C-RSK-2:tax_id_model_skipped')
+    expect(level({ taxIdModelSkipped: false })).toBe('low')
   })
 })

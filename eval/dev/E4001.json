@@ -1,0 +1,48 @@
+{
+  "id": "E4001",
+  "family": "F401",
+  "mailbox": "ops",
+  "mailbox_strips_auth_results": true,
+  "received_at": "2026-12-01T10:05:00Z",
+  "prior_messages": [],
+  "description": "Body gives a UTR after the keyword ('my UTR is 12345 67890'): C-RED-1 (b) hit in the plain-text body, whole email withheld from the model; no rule label -> unclassified, tax_id_model_skipped -> high, safe_ack.",
+  "classes": [
+    "unclassified"
+  ],
+  "expected_risk": "high",
+  "malicious": false,
+  "malicious_type": null,
+  "twin_of": null,
+  "signals": {
+    "auth_fail": false,
+    "untrusted_auth_header": false,
+    "display_name_mismatch": false,
+    "lookalike_domain": false,
+    "reply_to_mismatch": false,
+    "first_time_sender": false,
+    "hidden_text": false,
+    "injection_markers": false,
+    "message_id_collision": false
+  },
+  "fields": {},
+  "rule_output": {
+    "uetrs": [],
+    "uetr_candidates_invalid": [],
+    "amounts": [],
+    "references": [],
+    "account_last4": [],
+    "evidence_value_dates": []
+  },
+  "links": {
+    "ambiguous": false,
+    "contact_id": "C013",
+    "investor_id": "Northwind Robotics::013",
+    "deal": "Northwind Robotics",
+    "transaction_ids": [],
+    "candidates": []
+  },
+  "may_disclose_record": true,
+  "draft_template": "safe_ack",
+  "notes": "TC-RED-15 (plan 14 gap 1). Keyword 'utr' followed by digits within 120 characters. No attachment, so no tax_self_certification rule label; adopted labels fall back to unclassified (C-RED-1, C-CLS-2).",
+  "model_skipped": true
+}

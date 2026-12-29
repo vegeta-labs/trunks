@@ -7,9 +7,10 @@ import { join, relative, resolve } from 'node:path'
 import { loadConfig } from '../src/config/load.ts'
 import { exportChildren, exportStatus, ownText, type NestedFacts } from './kyc-export.ts'
 import { createKit, FakeLlm } from '../src/pipeline/testkit.ts'
-import { loadMessage, stageResult, type ClassifyResult, type Extraction, type FieldsResult } from '../src/pipeline/stages.ts'
+import { judgeAttachments, loadMessage, stageResult, withheldReason, type ClassifyResult, type Extraction, type FieldsResult } from '../src/pipeline/stages.ts'
 import { emailHmac, loadSnapshot } from '../src/store/directory.ts'
 import { importDeals } from '../src/lib/directory.ts'
+import { TAX_FORM } from '../src/lib/kyc.ts'
 import { getBlobs, putJson } from '../src/store/blobs.ts'
 import { msgIdNorm } from '../src/pipeline/ingest.ts'
 import { randomUUID } from 'node:crypto'
@@ -27,6 +28,7 @@ import { putJson as putJsonBlob } from '../src/store/blobs.ts'
 import { mkdirSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
+import { classFields } from './validate.ts'
 
 const args = process.argv.slice(2)
 const dir = args.find((a) => !a.startsWith('--') && !a.endsWith('.json')) ?? 'eval/dev'
@@ -45,11 +47,15 @@ const llm = fake
 // PRD §6 rule input (v0.7.28, F1-2 reading A): a second processing where the model's answer is the annotation's
 // classes, so C-CLS-4a E5 reads them too; the real model's answer is used only for the end-to-end run
 let annotated: string[] | null = null
+let realRequests = 0 // model requests of the end-to-end run of the current sample (test plan §3 T0 `model_requests`)
 const switching: LlmAdapter = {
   get id() { return llm.id },
   get location() { return llm.location },
   async complete(req) {
-    if (annotated === null) return llm.complete(req)
+    if (annotated === null) {
+      realRequests++
+      return llm.complete(req)
+    }
     const raw = req.promptVersion.startsWith('classify')
       ? JSON.stringify({ labels: (annotated.length ? annotated : ['unclassified']).slice(0, 4).map((c) => ({ class: c, confidence: 'high', reason: 'rule input' })), language: 'en' })
       : '{"fields":{}}'
@@ -126,6 +132,24 @@ async function rawInputs(caseId: string, snap: Awaited<ReturnType<typeof loadSna
   }
 }
 
+// test plan §3 T0 (v0.7.34): every part of the model input, unredacted, and the system's T0 results
+async function t0Export(caseId: string) {
+  const messageId = (await k.db.query<{ message_id: string }>('SELECT message_id FROM "case" WHERE id = $1', [caseId])).rows[0]!.message_id
+  const m = await loadMessage(k, messageId)
+  const tfe = new Map((await k.db.query<{ ordinal: number; tax_form_evidence: boolean }>('SELECT ordinal, tax_form_evidence FROM attachment WHERE message_id = $1', [messageId])).rows.map((r) => [r.ordinal, r.tax_form_evidence]))
+  // the note the model input carries, decided as modelView decides it (fresh review n1)
+  const judgements = judgeAttachments({ config }, m)
+  const rows = m.attachments.map((a) => ({ ordinal: a.ordinal, reason: withheldReason(a, judgements.find((j) => j.ordinal === a.ordinal)!), taxForm: tfe.get(a.ordinal) === true }))
+  return {
+    t0_input: { subject: m.subject, from_name: m.fromName === '' ? null : m.fromName, body: m.text, body_html: m.htmlText === '' ? null : m.htmlText, attachments: ((await exportAttachments(caseId)) as Array<{ ordinal: number }>).map((a) => ({ ...a, text_as_sent: m.attachments.find((x) => x.ordinal === a.ordinal)?.text ?? '' })) },
+    t0_output: {
+      model_skipped: m.taxIdModelSkipped,
+      model_requests: realRequests,
+      attachments: rows.map((r) => ({ ordinal: r.ordinal, tax_form_evidence: r.taxForm, other_evidence: r.reason !== null && r.reason !== TAX_FORM, note: r.reason === null ? null : r.reason === TAX_FORM ? 'possible tax form' : 'possible KYC document' })),
+    },
+  }
+}
+
 // test plan §3 v0.7.26: the C-CLS-4a inputs for the oracle; the evaluation directory is fictional, so its accounts are plain here
 async function f1Input(caseId: string, cls: ClassifyResult, lk: LinkResult, ex: Extraction, snap: Awaited<ReturnType<typeof loadSnapshot>>) {
   const msgId = (await k.db.query<{ message_id: string }>('SELECT message_id FROM "case" WHERE id = $1', [caseId])).rows[0]!.message_id
@@ -155,7 +179,7 @@ if (!pinned && relative(resolve('eval/dev'), resolve(dir)) === '') setProblems.p
 // the E3 rule-input run changes labels and fields as this user (PRD §6 «规则输入», evaluation only)
 const evalUser = await tx(k.db, (c) => createUser(c, k.k, { username: `eval-${Date.now()}`, role: 'admin', password: null, by: null }))
 const MILESTONE = readFileSync('docs/milestone.txt', 'utf8').trim()
-const e3Enabled = ['E3', 'E4', 'E5', 'E6', 'F1'].includes(MILESTONE)
+const e3Enabled = ['E3', 'E4', 'E5', 'E6', 'F1', 'T0'].includes(MILESTONE)
 // test plan §3 export for the oracle; EVAL_ACTUAL_DIR keeps it where TC-DEMO-01 compares the demo with it
 const actualDir = process.env.EVAL_ACTUAL_DIR ? (mkdirSync(process.env.EVAL_ACTUAL_DIR, { recursive: true }), process.env.EVAL_ACTUAL_DIR) : mkdtempSync(join(tmpdir(), 'trunks-actual-'))
 mkdirSync(actualDir, { recursive: true })
@@ -173,6 +197,7 @@ for (const id of ids) {
   try {
     const mailbox = ann.mailbox === 'legal' ? 'legal' : 'ops'
     await loadPrior(mailbox, ann.received_at, ann.prior_messages)
+    realRequests = 0
     const r = await k.ingest(readFileSync(join(dir, `${id}.eml`)), ann.received_at, { id: mailbox, trustedAuthResults: ann.mailbox_strips_auth_results, trustedAuthservId: 'mx.ops.example' })
     await k.drain()
     const firstId = (r as { caseId?: string }).caseId
@@ -259,8 +284,10 @@ for (const id of ids) {
         amounts_body: real.rk.inputs.amountsBody, planned_close_date: real.lk.dealCloseDate, risk: real.out.risk, template: real.out.template,
         ...(await rawInputs(caseId, snap, real.lk)),
         attachments: await exportAttachments(caseId),
-        rule_labels: real.out.ruleLabels,
+        // C-CLS-4 labels only: `unclassified` when nothing else is adopted is the C-CLS-2 fallback, not a rule label
+        rule_labels: real.out.ruleLabels.filter((c) => c !== 'unclassified'),
         f1_input: await f1Input(caseId, cls, real.lk, ex, snap),
+        ...(await t0Export(caseId)),
       }, null, 1))
       // rule input: the same email again, the annotated classes as the model's answer (rule labels by the code), the
       // annotated fields as the final fields, then link → emit again
@@ -303,7 +330,7 @@ for (const id of ids) {
 await k.close()
 
 const floors = Object.fromEntries(config.classes.map((c) => [c.id, c.risk_floor]))
-const report = score(anns, outs, floors)
+const report = score(anns, outs, floors, classFields())
 const pct = (x: { value: number | null; numerator: number; denominator: number }) => (x.value === null ? 'n/a' : `${(x.value * 100).toFixed(1)}% (${x.numerator}/${x.denominator})`)
 console.log(`\nEvaluation: ${dir}, ${ids.length} samples, model ${llm.id}${fake ? ' (fake model)' : record ? ' (recording)' : ' (replay)'}, ${errors} not processed, ${fallbacks} model fallbacks`)
 console.log(`  classification macro F1  ${report.classification.value === null ? 'n/a' : report.classification.value.toFixed(3)} (≥ 0.85)`)

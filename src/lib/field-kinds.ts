@@ -13,6 +13,7 @@ export const ENUMS: Record<string, readonly string[]> = {
   party_role: ['investor', 'company', 'seller', 'lead', 'other'],
   change_fields: ['name', 'email', 'postal_address', 'phone'],
   certificate_type: ['seis', 'eis', 'other'],
+  form_types: ['w8ben', 'w8ben_e', 'w9', 'w8_other', 'crs_self_certification', 'other'],
   question_type: ['timing', 'amount', 'tax', 'other'],
   issue_type: ['login', 'permissions', 'other'],
   subtype: ['secondary', 'liquidation', 'nominee_kyc', 'us_person', 'fx', 'rolling_close', 'other'],
@@ -20,6 +21,6 @@ export const ENUMS: Record<string, readonly string[]> = {
 export const KIND: Record<string, Kind> = {
   amount: 'money', new_amount: 'money', currency: 'currency', payment_date: 'date', value_date: 'date',
   payer_name: 'text', investor: 'text', third_party_payer: 'text', reference: 'reference', uetr: 'uetr',
-  document_types: 'enums', change_fields: 'enums', deal: 'deal', platform: 'platform', account_last4: 'last4', change_requested: 'boolean',
-  ...Object.fromEntries(Object.keys(ENUMS).filter((f) => f !== 'document_types' && f !== 'change_fields').map((f) => [f, 'enum' as const])),
+  document_types: 'enums', change_fields: 'enums', form_types: 'enums', deal: 'deal', platform: 'platform', account_last4: 'last4', change_requested: 'boolean',
+  ...Object.fromEntries(Object.keys(ENUMS).filter((f) => f !== 'document_types' && f !== 'change_fields' && f !== 'form_types').map((f) => [f, 'enum' as const])),
 }

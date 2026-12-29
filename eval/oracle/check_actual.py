@@ -21,7 +21,13 @@ with the C-RED-0 ③ inline-signature exception judged from the raw message
 exported parse_status, default thresholds. When a file has `f1_input` (test
 plan §3 v0.7.26), it also recomputes C-CLS-4a, the rule labels, the C-RSK-2
 mismatch and the C-DRF-4 step, reading raw XML from the same .eml, and compares
-`rule_labels` as well. Prints one line per mismatch ("<id> risk|template|
+`rule_labels` as well. When a file has `t0_input` / `t0_output` (test plan
+§3, T0 paragraph, PRD v0.7.34), it reads `Subject` and the `From` display
+name from the .eml itself and compares them with `t0_input`, recomputes the
+C-RED-1 ⓑ stop (against `model_skipped`, and `model_requests` 0 / > 0), each
+top-level attachment's tax-form evidence, other evidence, `maybe_kyc` and
+note, the `tax_self_certification` rule label, and uses the stop and the
+label for risk and template. Prints one line per mismatch ("<id> risk|template|
 rule_labels ..." or "<id> attachment <ordinal> maybe_kyc ...") and a summary;
 exits 1 on any mismatch, 2 on a usage error. Written only from the
 PRD, the test plan, eval/SCHEMA.md and eval/oracle/BRIEF.md (independent of
@@ -34,6 +40,8 @@ import glob
 import json
 import os
 import sys
+from email import policy as _policy
+from email.parser import BytesParser as _BytesParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import oracle as O  # noqa: E402
@@ -190,10 +198,92 @@ def recompute_f1(a, eml_path, calendar):
     return {"exemption": ex, "labels": labels, "mismatch": mismatch, "tracing": tracing}
 
 
-def recompute(a, classes, calendar, f1=None):
+def eml_subject_from(eml_path):
+    """(Subject, From display name) read from the raw .eml, RFC 2047-decoded; None when absent."""
+    with open(eml_path, "rb") as fh:
+        msg = _BytesParser(policy=_policy.default).parse(fh, headersonly=True)
+    subj = msg["Subject"]
+    subj = None if subj is None else str(subj)
+    name = None
+    frm = msg["From"]
+    if frm is not None:
+        try:
+            addrs = frm.addresses
+            name = addrs[0].display_name if addrs else None
+        except Exception:  # noqa: BLE001 - fall back to a plain parse
+            name = O.parseaddr(str(frm))[0]
+    # READING (R-T0-16): an empty display name and a missing one are both
+    # null; a missing Subject and an empty one are both "" for the comparison.
+    # READING (R-T0-20): RFC 5322 §2.2.3 unfolding removes only the CRLF, so a
+    # Subject folded right after the colon keeps a leading space. The field
+    # body's leading and trailing white space is not part of the text (RFC
+    # 5322 §3.2.2 folding white space; it cannot change a C-RED-1 ⓑ hit: a
+    # keyword boundary and the 120-character window only look after the
+    # keyword, and white space is no digit). Both sides are compared without
+    # leading / trailing white space; white space inside is compared exactly
+    # (`Tax  No` vs `Tax No` can change a hit).
+    subj = None if subj is None else subj.strip()
+    name = None if name is None else name.strip()
+    return subj, (name or None)
+
+
+def recompute_t0(a, eml_path):
+    """{stop, tax_label, lines}: the T0 checks of test plan §3 (T0 paragraph)."""
+    t0 = a["t0_input"]
+    out = a.get("t0_output") or {}
+    sid = a.get("id")
+    lines = []
+    if eml_path is not None:
+        subj, name = eml_subject_from(eml_path)
+        if (subj or "") != (t0.get("subject") or "").strip():
+            lines.append("%s t0_input subject eml=%s export=%s" % (sid, json.dumps(subj, ensure_ascii=False),
+                                                                  json.dumps(t0.get("subject"), ensure_ascii=False)))
+        if name != ((t0.get("from_name") or "").strip() or None):
+            lines.append("%s t0_input from_name eml=%s export=%s" % (sid, json.dumps(name, ensure_ascii=False),
+                                                                    json.dumps(t0.get("from_name"), ensure_ascii=False)))
+    else:
+        lines.append("%s t0_input eml missing" % sid)
+    stop = O.tax_email_stop({"t0_input": t0})["hit"]
+    if out.get("model_skipped") is not stop:
+        lines.append("%s model_skipped system=%s oracle=%s" % (sid, json.dumps(out.get("model_skipped")), json.dumps(stop)))
+    req = out.get("model_requests")
+    # Test plan §3: stopped -> model_requests must be 0; not stopped -> > 0.
+    if not isinstance(req, int) or isinstance(req, bool) or (req != 0 if stop else req <= 0):
+        lines.append("%s model_requests=%s stop=%s" % (sid, json.dumps(req), json.dumps(stop)))
+    sys_atts = {x.get("ordinal"): x for x in out.get("attachments") or []}
+    exp_atts = {x.get("ordinal"): x for x in a.get("attachments") or []}
+    tax_label = False
+    for i, att in enumerate(t0.get("attachments") or []):
+        ordinal = att.get("ordinal", i)
+        inp = dict(att)
+        if eml_path is not None:
+            inp["eml_path"] = eml_path
+            inp["mime_failed"] = a.get("mime_failed")
+        r = O.kyc(inp)
+        tax_label = tax_label or r["tax_form_evidence"]
+        # READING (R-T0-17): the system's maybe_kyc is the item's own value in
+        # the t0_input tree, else the same ordinal in the `attachments` export.
+        theirs_kyc = att["maybe_kyc"] if "maybe_kyc" in att else (exp_atts.get(ordinal) or {}).get("maybe_kyc")
+        if theirs_kyc is not r["maybe_kyc"]:
+            lines.append("%s attachment %s t0 maybe_kyc system=%s oracle=%s" % (sid, ordinal, json.dumps(theirs_kyc), json.dumps(r["maybe_kyc"])))
+        so = sys_atts.get(ordinal)
+        if so is None:
+            lines.append("%s attachment %s t0_output missing" % (sid, ordinal))
+            continue
+        for k in ("tax_form_evidence", "other_evidence", "note"):
+            if so.get(k) != r[k] or (k != "note" and not isinstance(so.get(k), bool)):
+                lines.append("%s attachment %s %s system=%s oracle=%s" % (sid, ordinal, k, json.dumps(so.get(k)), json.dumps(r[k])))
+    sys_tax = "tax_self_certification" in (a.get("rule_labels") or [])
+    if sys_tax != tax_label:
+        lines.append("%s rule_label tax_self_certification system=%s oracle=%s" % (sid, json.dumps(sys_tax), json.dumps(tax_label)))
+    return {"stop": stop, "tax_label": tax_label, "lines": lines}
+
+
+def recompute(a, classes, calendar, f1=None, t0=None):
     ro = a.get("rule_output") or {}
     fields = a.get("fields") or {}
     adopted = list(a.get("classes") or [])
+    low = list(a.get("low_labels") or [])
     if f1 is not None:
         # READING (R-F1-29): adopted = the system's labels without its rule
         # labels, plus the oracle's rule labels; `unclassified` only when
@@ -202,10 +292,32 @@ def recompute(a, classes, calendar, f1=None):
         adopted = [c for c in adopted if c not in sys_rule and c != "unclassified"]
         adopted = adopted + [c for c in sorted(f1["labels"]) if c not in adopted]
         adopted = adopted or ["unclassified"]
+    if t0 is not None:
+        # READING (R-T0-18): as R-F1-29 for the one T0 rule label: the
+        # system's rule-sourced `tax_self_certification` is replaced by the
+        # oracle's. When the oracle says the mail is stopped (C-RED-1 ⓑ), the
+        # adopted labels are the rule labels only (no model, no human in an
+        # evaluation run) and there are no low labels.
+        sys_rule = set(a.get("rule_labels") or [])
+        rule = set(f1["labels"]) if f1 is not None else (sys_rule - {"tax_self_certification"})
+        rule.discard("tax_self_certification")
+        if t0["tax_label"]:
+            rule.add("tax_self_certification")
+        if t0["stop"]:
+            adopted = sorted(rule)
+            low = []
+        else:
+            if "tax_self_certification" in sys_rule:
+                adopted = [c for c in adopted if c != "tax_self_certification"]
+            if t0["tax_label"] and "tax_self_certification" not in adopted:
+                adopted.append("tax_self_certification")
+            adopted = [c for c in adopted if c != "unclassified"]
+        adopted = adopted or ["unclassified"]
     # READING (R-E3-26): set B is `amounts_body`, set A is
     # rule_output.amounts_attachment.
     r = O.risk({
-        "classes": classes, "adopted": adopted, "low": list(a.get("low_labels") or []),
+        "classes": classes, "adopted": adopted, "low": low,
+        "tax_id_model_skipped": bool(t0 and t0["stop"]),
         "signals": a.get("signals") or {}, "account_present": account_present(a),
         "uetr_candidates_invalid": ro.get("uetr_candidates_invalid") or [],
         "amounts_body": a.get("amounts_body") or [], "amounts_attachment": ro.get("amounts_attachment") or [],
@@ -289,15 +401,23 @@ def main(argv):
         sid = a.get("id") or os.path.basename(path).split(".")[0]
         mism = False
         f1 = None
+        t0 = None
         try:
+            if a.get("t0_input") is not None:
+                t0 = recompute_t0(a, eml_for(eml_dir, sid))
+                for line in t0["lines"]:
+                    print(line)
+                    mism = True
             if a.get("f1_input") is not None:
                 f1 = recompute_f1(a, eml_for(eml_dir, sid), calendar)
+                if t0 is not None and t0["tax_label"]:
+                    f1["labels"].add("tax_self_certification")
                 if f1["labels"] != set(a.get("rule_labels") or []):
                     print("%s rule_labels system=%s oracle=%s exemption=%s" % (
                         sid, json.dumps(sorted(a.get("rule_labels") or [])), json.dumps(sorted(f1["labels"])),
                         json.dumps({k: f1["exemption"][k] for k in ("applied", "deal", "reason")})))
                     mism = True
-            risk, tmpl = recompute(a, classes, calendar, f1)
+            risk, tmpl = recompute(a, classes, calendar, f1, t0)
         except Exception as e:  # noqa: BLE001 - reported per sample
             print("%s error %s: %s" % (sid, type(e).__name__, e))
             risk = tmpl = None

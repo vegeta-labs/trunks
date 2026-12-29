@@ -75,4 +75,10 @@ describe('duplicate classes in a reply (Codex E2 re-run F7)', () => {
     expect(l.filter((x) => x.source === 'model')).toEqual([{ classId: 'payment_query', source: 'model', confidence: 'high', adopted: true, reason: 'b' }])
     expect(l.some((x) => x.classId === 'unclassified')).toBe(false)
   })
+
+  it('TC-CLS-19 rule label tax_self_certification from tax-form evidence, adopted whatever the model says', () => {
+    expect(ruleLabels({ ...none, taxFormAttachment: true })).toEqual(['tax_self_certification'])
+    expect(ruleLabels({ ...none, taxFormAttachment: false })).toEqual([])
+    expect(adoptedClasses(adoptLabels(null, ['tax_self_certification']))).toEqual(['tax_self_certification'])
+  })
 })

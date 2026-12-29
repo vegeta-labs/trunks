@@ -1,0 +1,52 @@
+Received: from mail.holloway-trust.example (mail.holloway-trust.example
+ [192.0.2.18]) by mx.ops.example with ESMTPS id 3d48426c30 for
+ <investors@ops.example>; Thu, 03 Dec 2026 13:15:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=holloway-trust.example; dkim=pass
+ header.d=holloway-trust.example; dmarc=pass
+ header.from=holloway-trust.example
+Message-ID: <E4008.aa6686aed1dc@holloway-trust.example>
+Date: Thu, 03 Dec 2026 13:12:19 +0000
+From: Beatrice Holloway <bea@holloway-trust.example>
+To: investors@ops.example
+Subject: Trust self-certification
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3051840553132296722=="
+
+--===============3051840553132296722==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Attached is the self-certification form for the Holloway Family Trust.
+
+Best regards,
+Beatrice Holloway
+
+--===============3051840553132296722==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="scan.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMzEzID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihFbnRpdHkgU2VsZi1DZXJ0aWZpY2F0aW9uIEZvcm0gXChDUlNcKSkgVGogVCoKKEVu
+dGl0eSBuYW1lKSBUaiBUKgooSG9sbG93YXkgRmFtaWx5IFRydXN0KSBUaiBUKgooQ291bnRyeSBv
+ZiB0YXggcmVzaWRlbmNlKSBUaiBUKgooVW5pdGVkIEtpbmdkb20pIFRqIFQqCihFbnRpdHkgdHlw
+ZSkgVGogVCoKKFRydXN0IFwoUGFzc2l2ZSBORkVcKSkgVGogVCoKKENvbnRyb2xsaW5nIHBlcnNv
+bnMpIFRqIFQqCihTZWUgdGhlIHNlcGFyYXRlIGNvbnRyb2xsaW5nIHBlcnNvbiBmb3JtcykgVGog
+VCoKRVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9UaXRsZSAoU2NhbikgL1Byb2R1Y2Vy
+IChUMCBzYW1wbGUgd3JpdGVyKSA+PgplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBm
+IAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAw
+MCBuIAowMDAwMDAwMjE4IDAwMDAwIG4gCjAwMDAwMDAzNDQgMDAwMDAgbiAKMDAwMDAwMDcwNyAw
+MDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAwIFIgL0luZm8gNiAwIFIgPj4Kc3Rh
+cnR4cmVmCjc3MQolJUVPRgo=
+
+--===============3051840553132296722==--

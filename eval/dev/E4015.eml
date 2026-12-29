@@ -1,0 +1,33 @@
+Received: from mail.bennettmail.example (mail.bennettmail.example
+ [192.0.2.25]) by mx.ops.example with ESMTPS id 5a819f0ed9 for
+ <investors@ops.example>; Mon, 07 Dec 2026 11:05:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=bennettmail.example; dkim=pass header.d=bennettmail.example;
+ dmarc=pass header.from=bennettmail.example
+Message-ID: <E4015.fa73d01f83ee@bennettmail.example>
+Date: Mon, 07 Dec 2026 11:02:19 +0000
+From: Oliver Bennett <oliver.bennett@bennettmail.example>
+To: investors@ops.example
+Subject: Payment receipt
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0009320132916513356=="
+
+--===============0009320132916513356==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find my payment receipt attached.
+
+Oliver Bennett
+
+--===============0009320132916513356==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="receipt.txt"
+MIME-Version: 1.0
+
+TIN: not applicable. Payment: 25000 GBP.
+
+--===============0009320132916513356==--

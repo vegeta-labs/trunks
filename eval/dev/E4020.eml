@@ -1,0 +1,33 @@
+Received: from mail.vandijk-mail.example (mail.vandijk-mail.example
+ [192.0.2.30]) by mx.ops.example with ESMTPS id 79ba9e8d27 for
+ <investors@ops.example>; Tue, 08 Dec 2026 09:50:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=vandijk-mail.example; dkim=pass header.d=vandijk-mail.example;
+ dmarc=pass header.from=vandijk-mail.example
+Message-ID: <E4020.28d19757ac83@vandijk-mail.example>
+Date: Tue, 08 Dec 2026 09:47:19 +0000
+From: Pieter van Dijk <pieter@vandijk-mail.example>
+To: investors@ops.example
+Subject: Details for 1234567890
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0606920912098062300=="
+
+--===============0606920912098062300==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please see the attached file.
+
+Pieter van Dijk
+
+--===============0606920912098062300==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="1234567890.txt"
+MIME-Version: 1.0
+
+UTR: 1234567890
+
+--===============0606920912098062300==--

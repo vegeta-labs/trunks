@@ -24,6 +24,7 @@ export const DEFAULT_CLASS_FIELDS: Record<string, string[]> = {
   bank_details: ['party_role', 'account_last4', 'change_requested'],
   identity_change: ['change_fields'],
   tax_certificates: ['certificate_type', 'deal'],
+  tax_self_certification: ['form_types'],
   exit_distribution: ['deal', 'question_type'],
   bank_letter_request: ['deal'],
   account_access: ['issue_type'],

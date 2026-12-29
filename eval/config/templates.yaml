@@ -121,6 +121,13 @@ templates:
 
       {deployment_name}
 
+  - id: tax_form_redirect
+    subject: "Re: {case_number}"
+    body: |
+      Thank you for your email. To keep your tax details secure, please do not send tax forms or tax identification numbers by email. Please submit your tax self-certification through the investor portal instead.
+
+      {deployment_name}
+
   - id: exit_info
     subject: "Re: {case_number}"
     body: |

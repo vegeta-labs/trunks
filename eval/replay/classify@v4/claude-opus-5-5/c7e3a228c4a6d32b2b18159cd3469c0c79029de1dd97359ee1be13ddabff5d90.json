@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"complaint\",\"confidence\":\"high\",\"reason\":\"Sender complains this is the third email without acknowledgement and is disappointed with responsiveness.\"},{\"class\":\"tax_certificates\",\"confidence\":\"high\",\"reason\":\"Original request asks when the SEIS compliance paperwork for Northwind Robotics will be issued.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2684,
+  "outputTokens": 123
+ }
+}

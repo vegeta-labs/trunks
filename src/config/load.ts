@@ -289,7 +289,7 @@ export function loadConfig(dir: string): Config {
   if (errors.length) throw new ConfigError(errors.join('\n'))
 
   const sha256 = configHash(dir)
-  return { ...dep.value, classes: cases.value.classes, templates: tpl.value.templates, templateMeta, sha256, dir }
+  return { ...dep.value, classes: withTaxClass(cases.value.classes), templates: tpl.value.templates, templateMeta, sha256, dir }
 }
 
 /** SHA-256 over every YAML file in the directory (names and contents, sorted by name). */
@@ -299,4 +299,17 @@ export function configHash(dir: string): string {
     h.update(f).update('\0').update(readFileSync(join(dir, f))).update('\0')
   }
   return h.digest('hex')
+}
+
+/**
+ * T0 (PRD v0.7.34, plan 14 R4 «老部署升级不报错»): the rule label `tax_self_certification` needs its class. A cases.yaml
+ * from before T0 does not list it: the default entry is added after `tax_certificates` (else before `unclassified`), so
+ * an upgrade keeps working and the label gets its medium floor and compliance queue (Codex T0 round 1 F6).
+ */
+export function withTaxClass<C extends { id: string }>(classes: C[]): C[] {
+  if (classes.some((c) => c.id === 'tax_self_certification')) return classes
+  const entry = { id: 'tax_self_certification', risk_floor: 'medium', queue: 'compliance', fields: ['form_types'] } as unknown as C
+  const after = classes.findIndex((c) => c.id === 'tax_certificates')
+  const at = after >= 0 ? after + 1 : Math.max(0, classes.findIndex((c) => c.id === 'unclassified'))
+  return [...classes.slice(0, at), entry, ...classes.slice(at)]
 }

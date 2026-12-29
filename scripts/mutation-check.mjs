@@ -29,6 +29,11 @@ import { execSync } from 'node:child_process'
 // namespace check fails), and the declaration has its own prefix check.
 // v0.7.29 equivalent: the bound-revision condition in carryVerificationBinding: the carry needs a complete generation, whose
 // reply step has already moved every live task to the current revision; kept as defence in depth.
+// T0 equivalent: taking the first keyword spelling instead of the longest in tax-id.ts: every pattern takes its own suffix
+// greedily, and a shorter root that is the start of a longer one (`tax id` / `tax identification`, `tax ref` / `tax reference`,
+// `steuer-id` / `steuer-idnr`) is followed by a letter there, which the boundary refuses; kept for the stated rule.
+// T0 equivalent: REDACT_RULES in the step identity: within one release it never changes, and a release that changes it
+// also bumps PIPELINE_VERSION (an earlier result never has the same identity); kept in case only the rules are bumped.
 // a mutant may name its own test command (the database tests for the pipeline and the review actions)
 const DB = 'npx vitest run src/pipeline/e3.test.ts --reporter=dot'
 const R4 = 'npx vitest run src/maintenance/retention.test.ts --reporter=dot'
@@ -50,6 +55,7 @@ const GT = 'npx vitest run src/pipeline/gates.test.ts src/pipeline/kyc-e6.test.t
 const DEMO = 'npm run demo:snapshot --silent -- http://127.0.0.1:8080 && npx playwright test -c playwright.demo.config.ts --reporter=dot'
 const F1U = 'npx vitest run src/lib/payment-message.test.ts --reporter=dot'
 const F1P = 'npx vitest run src/pipeline/f1.test.ts --reporter=dot'
+const T0P = 'npx vitest run src/pipeline/t0.test.ts --reporter=dot'
 const MUTANTS = [
   ['src/pipeline/stages-e3.ts', "if (!fieldsAsked.includes('bank_details')) await restartFrom(c, d.queue, cr.id, 'fields', 'system')", '', 'F1 fields not asked after the risk step label', F1P],
   ['src/lib/payment-message.ts', "const forWords = (folded: string) => folded.replace(CJK, ' ')", 'const forWords = (folded: string) => folded', 'F1 CJK text hides an English word', F1U],
@@ -589,6 +595,64 @@ const MUTANTS = [
   ['src/pipeline/stages-e3.ts', 'AND (t.bound_fields_sha256 IS NOT NULL OR NOT EXISTS', 'AND (false OR NOT EXISTS', 'confirming an unchanged value voids a bound task after a fields run (D4)', GT],
   ['src/pipeline/rollout.ts', "      failed++\n", "      throw e\n", 'one bad Case stops the start-up (D5)', GT],
   ['src/store/migrations/009_fraud_gates.sql', "approved_manual_revision = NULL WHERE status = 'approved';", "approved_manual_revision = NULL WHERE status = 'approved' AND case_id IN (SELECT id FROM \"case\" WHERE closed_at IS NULL);", 'an approval on a closed Case kept after the upgrade (D6)', GT],
+
+  // T0 (PRD v0.7.34, plan 14): tax IDs and tax forms
+  ['src/lib/tax-id.ts', 'const SUFFIX = String.raw`(?:[^\\p{L}\\p{N}]*${SUFFIX_WORDS})`', 'const SUFFIX = String.raw`(?:[ \\p{Pd}\\u2212]?${SUFFIX_WORDS})`', 'T0 M1 only one space or dash before the suffix'],
+  // Codex T0 round 1
+  ['src/pipeline/stages.ts', 'if (red && red.rules !== REDACT_RULES) {', 'if (false) {', 'T0 F1 a redaction from an earlier release used for a model request', T0P],
+  ['src/pipeline/stages.ts', '      if (skipped) await markModelSkipped(c, cr.message_id)\n      for (const f of res) {', '      for (const f of res) {', 'T0 F2 the fields step does not keep the mark', T0P],
+  ['src/pipeline/stages.ts', 'd.llm?.id, skipped])),', 'd.llm?.id])),', 'T0 F2 a stop found by the fields step reuses an earlier result', T0P],
+  ['src/lib/kyc.ts', "join(String.raw`[^\\p{L}\\p{N}]+`)", "join(String.raw`\\s+`)", 'T0 F3 title words only separated by white space'],
+  ['src/lib/kyc.ts', '|\\(?[ivxlc]{1,8}[.)]', '', 'T0 F4 roman numbering'],
+  ['src/lib/kyc.ts', 'taxFormContent(ownText(a.text, a.facts))', 'taxFormContent(a.text)', 'T0 F5 tax-form evidence across nested nodes'],
+  ['src/lib/kyc.ts', 'taxIdInText(normaliseText(ownText(a.text, a.facts)))', 'taxIdInText(normaliseText(a.text))', 'T0 F5 ⓓ across nested nodes'],
+  ['src/config/load.ts', 'classes: withTaxClass(cases.value.classes),', 'classes: cases.value.classes,', 'T0 F6 an old cases.yaml without the new class', 'npx vitest run src/config --reporter=dot'],
+  ['src/lib/tax-id.ts', 'const GROUP_C_UPPER = C.map((r) => sticky(`${r}(?:[sS]|\\\\([sS]\\\\))?(?:${SUFFIX})?${AFTER}`', 'const GROUP_C_UPPER = C.map((r) => sticky(`${r}(?=(?:[sS]|\\\\([sS]\\\\))?(?:${SUFFIX})?${AFTER})(?:[sS]|\\\\([sS]\\\\))?(?:${SUFFIX})?`', 'T0 F7 the boundary not on the consumed keyword'],
+  // Codex T0 round 2
+  ['src/lib/tax-id.ts', "const t = withoutMarks(segment.replace(/\\r\\n/g, '\\n'))", "const t = segment.replace(/\\r\\n/g, '\\n')", 'T0 R2 F1 combining marks hide a keyword'],
+  ['src/lib/kyc.ts', "const lines = (t: string) => withoutMarks(t).replace(CJK, ' ').split(LINE_BREAK)", "const lines = (t: string) => t.replace(CJK, ' ').split(LINE_BREAK)", 'T0 R2 F1 combining marks hide a title'],
+  ['src/lib/kyc.ts', ".split(LINE_BREAK).map((l) => l.trim())\n", ".split(LINE_BREAK).map((l) => l.trim().slice(0, 400))\n", 'T0 R2 F2 a long title line cut'],
+  ['src/lib/kyc.ts', "const phrase = new RegExp(`(?:${phrases.map(phraseRe).join('|')})(?![\\\\p{L}\\\\p{N}])`, 'iuy')", "const phrase = new RegExp(`(?:${phrases.map(phraseRe).join('|')})`, 'iuy')", 'T0 R2 F4 a title phrase not ending a word'],
+  // Codex T0 round 3
+  ['src/lib/kyc.ts', 'controlling${W}person(?:s|\\(s\\))?', 'controlling\\s+persons?', 'T0 R3 F2 Controlling Person(s) / Controlling-Person not a prefix'],
+  ['src/lib/kyc.ts', "withoutMarks(t).replace(CJK, ' ').split(LINE_BREAK)", 'withoutMarks(t).split(LINE_BREAK)', 'T0 R3 F3 CJK after a title'],
+  ['src/lib/tax-id.ts', 'const WORD = String.raw`(?:(?![${CJK_CHARS}])[\\p{L}\\p{N}])`', 'const WORD = String.raw`[\\p{L}\\p{N}]`', 'T0 R3 F3 CJK around a shape or keyword'],
+  ['src/lib/tax-id.ts', 'const LETTER = String.raw`(?:(?![${CJK_CHARS}])\\p{L})`', 'const LETTER = String.raw`\\p{L}`', 'T0 R3 F3 CJK right after a keyword'],
+  ['src/lib/kyc.ts', 'const CHUNK = /[\\p{L}\\p{N}]+/uy', 'const CHUNK = /[\\p{L}\\p{N}\\p{Pd}\\u2212]+/uy', 'T0 R3 F1 a form number swallows the title after a dash'],
+  ['src/lib/kyc.ts', 'if (formNumber && i > 0 && DASH_CHAR.test(line[i - 1]!)) {', 'if (false) {', 'T0 R4 a dash-joined form number not read piece by piece'],
+  // Codex T0 round 4
+  ['src/lib/tax-id.ts', "(?<!${WORD})(?=${[...A, ...B, ...C].map(rootRe).join('|')})`, 'giu')", "(?<!${WORD})(?:${[...A, ...B, ...C].map(rootRe).join('|')})`, 'giu')", 'T0 R4 F1 a failed candidate consumes a longer keyword'],
+  ['src/lib/kyc.ts', "p.split(/[\\s'-]+/)", 'p.split(/[\\s-]+/)', 'T0 R4 F2 the apostrophe in a title'],
+  ['src/lib/tax-id.ts', '(?:\\.${PLURAL}|${PLURAL}\\.?)', '\\.?${PLURAL}', 'T0 R5 F1 the dot after a plural abbreviation not counted'],
+  ['src/lib/tax-id.ts', 'export const WINDOW = 120', 'export const WINDOW = 119', 'T0 the 120th character after the keyword not seen'],
+  ['src/lib/tax-id.ts', 'DIGIT.test(chars(t, end, WINDOW))', 'DIGIT.test(t.slice(end, end + WINDOW))', 'T0 the window counted in UTF-16 units'],
+  ['src/lib/kyc.ts', '(?:\\(?\\d{1,3}(?!\\d)[a-z]?', '(?:\\(?\\d{1,3}[a-z]?', 'T0 B1 a number split into two numbering tokens (backtracking)', 'npx vitest run src/lib/kyc.test.ts --reporter=dot'],
+  ['src/lib/tax-id.ts', "const t = withoutMarks(segment.replace(/\\r\\n/g, '\\n'))", 'const t = withoutMarks(segment)', 'T0 CRLF counted as two characters'],
+  ['src/lib/tax-id.ts', 'const DIGIT = /\\p{Nd}/u', 'const DIGIT = /\\p{Nd}{4}/u', 'T0 four digits needed (v1.3 rule)'],
+  ['src/lib/tax-id.ts', 'const AFTER = String.raw`(?!${LETTER})`', 'const AFTER = String.raw`(?!${WORD})`', 'T0 a keyword running into a digit not counted (UTR1234567890)'],
+  ['src/lib/tax-id.ts', "const GROUP_C_OTHER = C.map((r) => sticky(`${rootRe(r)}${PLURAL}(?:${SUFFIX}${AFTER}|(?=[ \\\\t]*:))`, 'iu'))", "const GROUP_C_OTHER = C.map((r) => sticky(`${rootRe(r)}${PLURAL}${AFTER}`, 'iu'))", 'T0 lower-case C group without suffix or colon (ein Betrag)'],
+  ['src/lib/tax-id.ts', "const GROUP_C_OTHER = C.map((r) => sticky(`${rootRe(r)}${PLURAL}(?:${SUFFIX}${AFTER}|(?=[ \\\\t]*:))`, 'iu'))", "const GROUP_C_OTHER = C.map((r) => sticky(`${rootRe(r)}${PLURAL}${SUFFIX}${AFTER}`, 'iu'))", 'T0 the colon no longer counts for a lower-case C group (tin:)'],
+  ['src/lib/tax-id.ts', "const GROUP_B = B.map((r) => sticky(`${rootRe(r)}${PLURAL}${SUFFIX}${AFTER}`, 'iu'))", "const GROUP_B = B.map((r) => sticky(`${rootRe(r)}${PLURAL}${SUFFIX}?${AFTER}`, 'iu'))", 'T0 B group without a suffix (tax 2026)'],
+  ['src/lib/tax-id.ts', 'const UTR_K = new RegExp(String.raw`(?<!${WORD})\\p{Nd}{5} ?\\p{Nd}{5} ?[Kk](?!${WORD})`', 'const UTR_K = new RegExp(String.raw`\\p{Nd}{5} ?\\p{Nd}{5} ?[Kk]`', 'T0 UTR+K boundaries'],
+  ['src/lib/tax-id.ts', '(?<!${WORD}|${DASH})\\p{Nd}{3}', '(?<!${WORD})\\p{Nd}{3}', 'T0 a dash before a 3-2-4 shape'],
+  ['src/lib/redact.ts', ', ...taxIdShapes(t)],', '],', 'T0 shapes not redacted'],
+  ['src/lib/kyc.ts', "  if (taxIdInText(normaliseText(ownText(a.text, a.facts)))) return 'tax_id'\n", '', 'T0 ⓓ tax ID in an attachment not withheld'],
+  ['src/lib/kyc.ts', "  if (hasTaxFileWord(a.filename)) return 'tax_file_name'\n", '', 'T0 tax-form file names'],
+  ['src/lib/kyc.ts', "  return birth || lines(n).some((l) => FIELD_LINE.test(l)) ? 'tax_title' : null", "  return 'tax_title'", 'T0 ⓒ without a second signal'],
+  ['src/lib/kyc.ts', "  return birth || lines(n).some((l) => FIELD_LINE.test(l)) ? 'tax_title' : null", "  return birth ? 'tax_title' : null", 'T0 ⓒ tax field line not a second signal'],
+  ['src/lib/kyc.ts', "        } else return false\n", "        } else i++\n", 'T0 a title phrase in the middle of a sentence'],
+  ['src/lib/kyc.ts', "  return { reason: other ?? (taxForm ? TAX_FORM : null), taxForm }", "  return { reason: (taxForm ? TAX_FORM : null) ?? other, taxForm }", 'T0 tax-form note hides identity-document evidence'],
+  ['src/lib/kyc.ts', "export const withheldNote = (reason: string) => (reason === TAX_FORM ? '[content withheld: possible tax form]' : '[content withheld: possible KYC document]')", "export const withheldNote = (reason: string) => (reason === TAX_FORM ? '[content withheld: possible KYC document]' : '[content withheld: possible KYC document]')", 'T0 one note for every withheld attachment'],
+  ['src/lib/classify.ts', "  if (i.taxFormAttachment) out.add('tax_self_certification')\n", '', 'T0 no rule label'],
+  ['src/lib/risk.ts', "['C-RSK-2:tax_id_model_skipped', i.taxIdModelSkipped === true],", "['C-RSK-2:tax_id_model_skipped', false],", 'T0 a stopped e-mail not high'],
+  ['src/lib/draft.ts', "  const chosen = byClass === TAX_FORM_REDIRECT && !i.templates.has(byClass) ? SAFE_ACK : byClass", '  const chosen = byClass', 'T0 an unconfigured optional template chosen'],
+  ['src/lib/actions.ts', "  if (has('tax_self_certification')) out.push", "  if (false) out.push", 'T0 no forward_tax_forms'],
+  ['src/pipeline/stages.ts', "const call: ModelCall<unknown> = skipped ? { parsed: null, attempts: [] } :", "const call: ModelCall<unknown> = false ? { parsed: null, attempts: [] } :", 'T0 classify asks the model when stopped', T0P],
+  ['src/pipeline/stages.ts', "  if (!skipped) for (let i = 0; i < asked.length; i += 8)", "  for (let i = 0; i < asked.length; i += 8)", 'T0 fields asks the model when stopped', T0P],
+  ['src/pipeline/stages.ts', "export const modelSkipped = (m: MessageView): boolean => m.taxIdModelSkipped || taxIdStop(", "export const modelSkipped = (m: MessageView): boolean => taxIdStop(", 'T0 the mark forgotten after a restart', T0P],
+  ['src/pipeline/stages.ts', "[m.subject, m.fromName, m.text, m.htmlText, ...m.attachments.flatMap", "[m.subject, m.text, m.htmlText, ...m.attachments.flatMap", 'T0 the display name not checked', T0P],
+  ['src/pipeline/stages.ts', "    taxFormAttachment: view.judgements.some((j) => j.taxForm) || m.attachments.some((a) => a.taxFormEvidence),", "    taxFormAttachment: false,", 'T0 rule label lost in the pipeline', T0P],
+  ['src/store/migrations/012_t0.sql', "  IF OLD.tax_id_model_skipped AND NOT NEW.tax_id_model_skipped THEN", "  IF false THEN", 'T0 the mark can be cleared', T0P],
 ]
 
 // the parity test with the Python oracle is a separate CI step; its result must not count as a catch here

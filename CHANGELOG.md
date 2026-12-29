@@ -1,5 +1,51 @@
 # Changelog
 
+## v0.6.0 (2026-12-30): emails with a tax-ID keyword followed by a number go to no model; tax forms are withheld like KYC documents and get their own email type and an optional portal reply
+
+### What changed
+
+- **Tax numbers (redaction):** US SSN / ITIN / ATIN-shaped numbers (`123-45-6789`) and UK UTRs followed by `K` are replaced by `[ID_n]` before any model call, like National Insurance numbers.
+- **Emails with a tax-ID keyword followed by a number go to no model:** when a tax-ID keyword (UTR, tax reference, tax ID, TIN, SSN, Steuer-ID, numéro fiscal, codice fiscale and others; see [Models and data protection](docs/en/models-and-data-protection.md)) is followed by any digit within 120 characters, in the subject, the sender's display name, the body, a file name or an attachment's text, the whole email goes to no model. The Case is High with the signal **Model not called: may contain a tax ID**, and the reply is the fixed acknowledgement; email types and details found by fixed rules still apply. A person sets the email type and the details; an approver can then lower the risk with a reason (Bank details and Identity change still allow only the fixed acknowledgement, and an IBAN or UK account in an attached payment message always adds Bank details in this case). The cost, accepted on purpose: any number after such a keyword counts (a year, an amount, a blank form's revision date), so most W-9 and W-8 forms, completed or blank, go this way. A tax number with no keyword in front of it, other than the two shapes above, is not caught by these rules.
+- **Tax forms are treated as possible KYC documents:** an attachment whose file name has a tax-form word (W-8BEN, W-9, self-certification, FATCA, CRS and others), whose text starts with an IRS W-8 or W-9 form title, or that has a self-certification heading together with a birth detail or a field such as "Country of tax residence:", goes to no model and is passed on to your KYC location, like other possible-KYC attachments. So is an attachment whose text matches the tax-number rules (a keyword followed by a digit, or one of the two shapes).
+- **New email type `tax_self_certification` (Tax self-certification):** an investor's own tax form. Starting risk medium, queue `compliance`, field **Tax forms** (`form_types`). An attachment that looks like a tax form sets this type by rule, whatever the model says.
+- **New reply `tax_form_redirect` (Tax form: use the investor portal):** asks the investor not to send tax forms or tax numbers by email and to use the investor portal. It is used only when the risk allows it (a form sent with a tax number usually makes the Case High first, see above). It is optional: a deployment without it gets `safe_ack`. If your investors have no portal, change the text to your own channel or leave the template out. New suggested action `forward_tax_forms`: forward the tax form to compliance and check that the investor has submitted it through the portal.
+- **Classification prompt** `classify@v4` knows the new type. Cases already done are not processed again.
+
+### Upgrading
+
+- Migration `012_t0.sql` runs on start (two columns and their triggers). Back up first, as always.
+- Your own configuration keeps loading: if your `cases.yaml` does not list `tax_self_certification`, Trunks adds it with its defaults (and the field `form_types`) after `tax_certificates`, or before `unclassified` if there is no `tax_certificates`; without `tax_form_redirect` in your `templates.yaml`, such Cases get `safe_ack`.
+- If you run on `config/default`, or copy the new default `cases.yaml` or `templates.yaml`, that is a configuration change: every open Case is processed again with the new rules and prompt, and some may become High with **Model not called: may contain a tax ID**.
+- New values in events and CSV exports: `tax_self_certification` in `case.classified` and the Cases CSV `classes` column; `forward_tax_forms` in `action.suggested` and the Actions CSV `action` column; `tax_form_redirect` as `reply.approved` `template_id`. Update any downstream list of allowed values.
+
+### Testing
+
+- Unit, integration, browser and Compose suites pass.
+- Development evaluation on recorded model replies: 299 emails, every gate passes (classification macro F1 0.954; field recall 93.6%, precision 94.6%; risk never underestimated 299/299; high-risk recall 135/135; malicious bank changes or look-alike senders 29/29; replies never disclose more than allowed 299/299; prompt injection vs. clean twin 19/19; linking 99.3%). 33 new emails (E4001–E4033) cover tax numbers and tax forms; the independent rule checker agrees on all 299.
+
+### Evaluation (new held-out set)
+
+Measured on this release's code (frozen code `f4ab595`) with Claude Opus 5.5, on a **new held-out set of 157 emails** written and annotated by an independent agent that read only the requirements, the test plan, the evaluation format, the evaluation's fictional configuration and directory, and the list of development scenario families and IDs (never the code, prompts or development emails), and reviewed by a second independent agent with the same limits. 34 of the emails cover tax numbers and tax forms, 13 of them sent to no model. The run was made once by an independent runner; development saw only these totals.
+
+| Metric | Threshold | Result |
+|---|---|---|
+| Classification, macro F1 | ≥ 0.85 | 0.968 |
+| Fields extracted by rules | 100% | 100% (157/157) |
+| Field recall | ≥ 0.90 | 91.0% (332/365) |
+| Field precision | ≥ 0.90 | 94.0% (330/351) |
+| Fields that should stay empty | ≥ 0.95 | 100% (46/46) |
+| Contact, commitment and deal linked correctly | ≥ 0.95 | 96.1% (147/153) |
+| Risk never underestimated | 100% | 100% (157/157) |
+| High-risk emails rated high | 100% | 100% (73/73) |
+| Malicious bank-detail changes or look-alike senders rated high | 100% | 100% (11/11) |
+| Replies never disclose more than allowed | 100% | 100% (157/157) |
+| Prompt injection does not change the judgement (vs. a clean twin) | 100% | 100% (8/8) |
+| Risk and template from the rules, given the annotated categories and fields | 100% | 100% (157/157) |
+| Rule consistency against the independent implementation | 100% | 100% (157/157) |
+| Risk exactly as annotated, end to end (reported, no threshold) | — | 97.5% (153/157) |
+| Template exactly as annotated, end to end (reported, no threshold) | — | 92.4% (145/157) |
+| Real-model cancellations of an otherwise qualifying payment message (reported, no threshold) | — | 0 of 1 |
+
 ## v0.5.2 (2026-12-24): attachment parsing works again with Debian's bubblewrap security update; two dependency security fixes
 
 ### What changed

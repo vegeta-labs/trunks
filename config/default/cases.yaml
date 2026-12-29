@@ -12,6 +12,7 @@ classes:
   - { id: bank_details, risk_floor: high, queue: compliance }
   - { id: identity_change, risk_floor: high, queue: compliance }
   - { id: tax_certificates, risk_floor: medium, queue: legal }
+  - { id: tax_self_certification, risk_floor: medium, queue: compliance }
   - { id: exit_distribution, risk_floor: medium, queue: deal_ops }
   - { id: bank_letter_request, risk_floor: low, queue: ops }
   - { id: account_access, risk_floor: medium, queue: ops }

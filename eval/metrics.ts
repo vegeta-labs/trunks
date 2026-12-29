@@ -6,6 +6,8 @@ export type AnnValue = null | string | boolean | string[] | { minor: number; cur
 export interface Annotation {
   id: string
   classes: string[]
+  // SCHEMA v0.7.3: classes the system may adopt or not (PRD «两种都算对»); not counted either way
+  classes_optional?: string[]
   fields: Record<string, AnnValue>
   rule_output: { uetrs: string[]; uetr_candidates_invalid: string[]; amounts: Array<{ minor: number; currency: string }>; references: string[]; account_last4: string[]; evidence_value_dates: string[] }
 }
@@ -72,7 +74,7 @@ export interface Report {
   fieldFailures: Array<{ id: string; field: string; expected: AnnValue; actual: SystemField | null }>
 }
 
-export function score(anns: Annotation[], outs: SystemOutput[], classFloors: Record<string, 'low' | 'medium' | 'high'>): Report {
+export function score(anns: Annotation[], outs: SystemOutput[], classFloors: Record<string, 'low' | 'medium' | 'high'>, classFields: ReadonlyMap<string, readonly string[]> = new Map()): Report {
   const byId = new Map(outs.map((o) => [o.id, o]))
   // classification: binary F1 per class whose risk floor is not high (not unclassified, only classes with positives)
   const perClass: Report['classification']['perClass'] = {}
@@ -80,6 +82,7 @@ export function score(anns: Annotation[], outs: SystemOutput[], classFloors: Rec
     if (floor === 'high' || c === 'unclassified') continue
     let tp = 0, fp = 0, fn = 0
     for (const a of anns) {
+      if (a.classes_optional?.includes(c)) continue
       const want = a.classes.includes(c)
       const got = byId.get(a.id)?.adopted.includes(c) ?? false
       if (want && got) tp++
@@ -115,8 +118,11 @@ export function score(anns: Annotation[], outs: SystemOutput[], classFloors: Rec
   for (const a of anns) {
     const o = byId.get(a.id)
     const names = new Set([...Object.keys(a.fields), ...Object.keys(o?.fields ?? {})])
+    // a field only an optional class asks for, and the annotation does not list, is not counted
+    const optionalOnly = new Set((a.classes_optional ?? []).flatMap((c) => classFields.get(c) ?? []))
     for (const f of names) {
       const listed = f in a.fields
+      if (!listed && optionalOnly.has(f)) continue
       const ann = a.fields[f] ?? null
       const sys = o?.fields[f]
       const correct = fieldCorrect(ann, sys)

@@ -97,7 +97,7 @@ describe('TC-REV-19 a person chooses a single-choice field from its allowed valu
   it('offers exactly the allowed values of every single-choice field, and each one passes the server check', () => {
     const choices = Object.keys(KIND).filter((f) => KIND[f] === 'enum')
     expect(choices).toEqual(expect.arrayContaining(['party_role', 'entity_type', 'confirms', 'subtype']))
-    expect(choices).toHaveLength(Object.keys(ENUMS).length - 2)
+    expect(choices).toHaveLength(Object.keys(ENUMS).length - 3) // document_types, change_fields, form_types are lists
     for (const f of choices) {
       const input = editInput(f)
       expect(input).toEqual({ kind: 'choice', options: ENUMS[f] })

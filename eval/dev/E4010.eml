@@ -1,0 +1,17 @@
+Received: from mail.pinecrest-mail.example (mail.pinecrest-mail.example
+ [192.0.2.20]) by mx.ops.example with ESMTPS id 4078c68235 for
+ <investors@ops.example>; Fri, 04 Dec 2026 09:10:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=pinecrest-mail.example; dkim=pass
+ header.d=pinecrest-mail.example; dmarc=pass
+ header.from=pinecrest-mail.example
+Message-ID: <E4010.328c68466f86@pinecrest-mail.example>
+Date: Fri, 04 Dec 2026 09:07:19 +0000
+From: Example Investor - UTR 1234567890 <e.investor@pinecrest-mail.example>
+To: investors@ops.example
+Subject: Documents
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Please review my documents.

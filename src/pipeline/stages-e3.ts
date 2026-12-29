@@ -278,6 +278,7 @@ export async function prepRisk(d: StageDeps, cr: CaseRow): Promise<Prepared> {
     classes: d.config.classes,
     labels: evidenceBeneficiaryMismatch ? [...new Set([...labels.risk, 'bank_details'])] : labels.risk,
     evidenceBeneficiaryMismatch,
+    taxIdModelSkipped: m.taxIdModelSkipped || cls?.modelSkipped === true,
     signals: sig,
     accountPresent: inputs.accountPresent,
     uetrCandidatesInvalid: ex.uetrCandidatesInvalid.length,

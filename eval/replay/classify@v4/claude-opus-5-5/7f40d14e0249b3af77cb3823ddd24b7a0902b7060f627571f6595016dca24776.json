@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"other_known\",\"confidence\":\"high\",\"reason\":\"Investor asks whether they can pay the remaining balance from a euro account, a currency exchange question.\"},{\"class\":\"bank_details\",\"confidence\":\"low\",\"reason\":\"Question concerns payment instructions for paying in a different currency.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2219,
+  "outputTokens": 109
+ }
+}

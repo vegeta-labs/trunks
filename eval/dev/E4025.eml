@@ -1,0 +1,55 @@
+Received: from mail.larkspur-energy.example (mail.larkspur-energy.example
+ [192.0.2.35]) by mx.ops.example with ESMTPS id 2f085847ed for
+ <investors@ops.example>; Wed, 09 Dec 2026 11:00:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=larkspur-energy.example; dkim=pass
+ header.d=larkspur-energy.example; dmarc=pass
+ header.from=larkspur-energy.example
+Message-ID: <E4025.bdd7695fcaf1@larkspur-energy.example>
+Date: Wed, 09 Dec 2026 10:57:19 +0000
+From: Noah Fischer <noah.fischer@larkspur-energy.example>
+To: investors@ops.example
+Subject: Larkspur Energy Storage subscription agreement
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8678684393967468399=="
+
+--===============8678684393967468399==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find the subscription agreement for Larkspur Energy Storage attached f=
+or circulation to investors.
+
+Best regards,
+Noah Fischer
+
+--===============8678684393967468399==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Subscription Agreement.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggNDU0ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihTVUJTQ1JJUFRJT04gQUdSRUVNRU5UKSBUaiBUKgooTGFya3NwdXIgRW5lcmd5IFN0
+b3JhZ2UpIFRqIFQqCihUYXggZm9ybXMpIFRqIFQqCihFYWNoIG5vbi1VLlMuIGludmVzdG9yIG11
+c3QgZGVsaXZlciBhIGNvbXBsZXRlZCBGb3JtIFctOEJFTiBhbmQgYSBDUlMgc2VsZi1jZXJ0aWZp
+Y2F0aW9uLikgVGogVCoKKEVhY2ggVS5TLiBpbnZlc3RvciBtdXN0IGRlbGl2ZXIgYSBjb21wbGV0
+ZWQgRm9ybSBXLTkpIFRqIFQqCihcKFJlcXVlc3QgZm9yIFRheHBheWVyIElkZW50aWZpY2F0aW9u
+IE51bWJlciBhbmQgQ2VydGlmaWNhdGlvblwpLikgVGogVCoKKFRoaXMgYWdyZWVtZW50IGlzIGdv
+dmVybmVkIGJ5IEVuZ2xpc2ggbGF3LikgVGogVCoKKFNpZ25lZCBmb3IgTGFya3NwdXIgRW5lcmd5
+IFN0b3JhZ2U6IE5vYWggRmlzY2hlcikgVGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago2IDAgb2Jq
+Cjw8IC9UaXRsZSAoU2NhbikgL1Byb2R1Y2VyIChUMCBzYW1wbGUgd3JpdGVyKSA+PgplbmRvYmoK
+eHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAw
+NjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjE4IDAwMDAwIG4gCjAwMDAw
+MDAzNDQgMDAwMDAgbiAKMDAwMDAwMDg0OCAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jv
+b3QgMSAwIFIgL0luZm8gNiAwIFIgPj4Kc3RhcnR4cmVmCjkxMgolJUVPRgo=
+
+--===============8678684393967468399==--

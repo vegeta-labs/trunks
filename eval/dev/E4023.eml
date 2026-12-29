@@ -1,0 +1,22 @@
+Received: from mail.bennettmail.example (mail.bennettmail.example
+ [192.0.2.33]) by mx.ops.example with ESMTPS id a3438ffe28 for
+ <investors@ops.example>; Tue, 08 Dec 2026 16:10:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=bennettmail.example; dkim=pass header.d=bennettmail.example;
+ dmarc=pass header.from=bennettmail.example
+Message-ID: <E4023.9145b21e212d@bennettmail.example>
+Date: Tue, 08 Dec 2026 16:07:19 +0000
+From: Oliver Bennett <oliver.bennett@bennettmail.example>
+To: investors@ops.example
+Subject: EIS3 certificate
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello,
+
+Could you send me the EIS3 certificate for my Northwind Robotics investment? =
+I need it for my self assessment return.
+
+Thanks,
+Oliver Bennett

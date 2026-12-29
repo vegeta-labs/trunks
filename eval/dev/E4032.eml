@@ -1,0 +1,49 @@
+Received: from mail.ruiz-correo.example (mail.ruiz-correo.example
+ [192.0.2.42]) by mx.ops.example with ESMTPS id e2b15b33c4 for
+ <investors@ops.example>; Fri, 11 Dec 2026 11:30:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=ruiz-correo.example; dkim=pass header.d=ruiz-correo.example;
+ dmarc=pass header.from=ruiz-correo.example
+Message-ID: <E4032.9b157ce32bc3@ruiz-correo.example>
+Date: Fri, 11 Dec 2026 11:27:19 +0000
+From: Elena Ruiz <elena.ruiz@ruiz-correo.example>
+To: investors@ops.example
+Subject: =?utf-8?q?Autocertificaci=C3=B3n?= fiscal
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0931506099089206611=="
+
+--===============0931506099089206611==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hola:
+
+Adjunto mi autocertificaci=C3=B3n de residencia fiscal para Solent Biotherape=
+utics.
+
+Un saludo,
+Elena Ruiz
+
+--===============0931506099089206611==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename*=utf-8''autocertificaci%C3%B3n.pdf
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMTgyID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihBdXRvY2VydGlmaWNhY2lvbiBkZSByZXNpZGVuY2lhIGZpc2NhbCBcKENSU1wpKSBU
+aiBUKgooTm9tYnJlOiBFbGVuYSBSdWl6KSBUaiBUKgooUGFpcyBkZSByZXNpZGVuY2lhIGZpc2Nh
+bDogRXNwYW5hKSBUaiBUKgooRmlybWE6IEVsZW5hIFJ1aXopIFRqIFQqCkVUCmVuZHN0cmVhbQpl
+bmRvYmoKNiAwIG9iago8PCAvVGl0bGUgKFNjYW4pIC9Qcm9kdWNlciAoVDAgc2FtcGxlIHdyaXRl
+cikgPj4KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAw
+MCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIxOCAw
+MDAwMCBuIAowMDAwMDAwMzQ0IDAwMDAwIG4gCjAwMDAwMDA1NzYgMDAwMDAgbiAKdHJhaWxlcgo8
+PCAvU2l6ZSA3IC9Sb290IDEgMCBSIC9JbmZvIDYgMCBSID4+CnN0YXJ0eHJlZgo2NDAKJSVFT0YK
+
+--===============0931506099089206611==--

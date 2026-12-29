@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"other_known\",\"confidence\":\"high\",\"reason\":\"Founding shareholder asks about a secondary sale/transfer of a further 5% block of shares and whether the SPV can buy it.\"},{\"class\":\"legal_documents\",\"confidence\":\"medium\",\"reason\":\"Asks whether the signed pre-emption waiver covers the additional share transfer.\"},{\"class\":\"exit_distribution\",\"confidence\":\"low\",\"reason\":\"Question concerns a sale of shares, a partial exit by the founder.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2305,
+  "outputTokens": 175
+ }
+}

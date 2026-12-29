@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"tax_self_certification\",\"confidence\":\"high\",\"reason\":\"Sender attaches a self-certification form for a trust, likely a tax (CRS/FATCA) self-certification.\"},{\"class\":\"kyc_documents\",\"confidence\":\"low\",\"reason\":\"Self-certification for a trust entity could form part of entity onboarding/KYC documentation.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2233,
+  "outputTokens": 131
+ }
+}

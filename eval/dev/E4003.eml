@@ -1,0 +1,57 @@
+Received: from mail.laurent-mail.example (mail.laurent-mail.example
+ [192.0.2.13]) by mx.ops.example with ESMTPS id 19917fd571 for
+ <investors@ops.example>; Tue, 01 Dec 2026 14:40:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=laurent-mail.example; dkim=pass header.d=laurent-mail.example;
+ dmarc=pass header.from=laurent-mail.example
+Message-ID: <E4003.762d421e59d8@laurent-mail.example>
+Date: Tue, 01 Dec 2026 14:37:19 +0000
+From: Sophie Laurent <sophie.laurent@laurent-mail.example>
+To: investors@ops.example
+Subject: Signed W-8BEN
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============6949211725356644978=="
+
+--===============6949211725356644978==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find my signed W-8BEN attached for Northwind Robotics.
+
+Best regards,
+Sophie Laurent
+
+--===============6949211725356644978==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="W-8BEN_signed.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggNjQ0ID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihGb3JtIFctOEJFTikgVGogVCoKKENlcnRpZmljYXRlIG9mIEZvcmVpZ24gU3RhdHVz
+IG9mIEJlbmVmaWNpYWwgT3duZXIgZm9yIFVuaXRlZCBTdGF0ZXMgVGF4IFdpdGhob2xkaW5nIGFu
+ZCBSZXBvcnRpbmcgXChJbmRpdmlkdWFsc1wpKSBUaiBUKgooUGFydCBJIElkZW50aWZpY2F0aW9u
+IG9mIEJlbmVmaWNpYWwgT3duZXIpIFRqIFQqCihOYW1lIG9mIGluZGl2aWR1YWwgd2hvIGlzIHRo
+ZSBiZW5lZmljaWFsIG93bmVyOiBTb3BoaWUgTGF1cmVudCkgVGogVCoKKENvdW50cnkgb2YgY2l0
+aXplbnNoaXA6IEZyYW5jZSkgVGogVCoKKFBlcm1hbmVudCByZXNpZGVuY2UgYWRkcmVzczogUGFy
+aXMsIEZyYW5jZSkgVGogVCoKKERhdGUgb2YgYmlydGggXChNTS1ERC1ZWVlZXCk6IDA2LTE0LTE5
+ODUpIFRqIFQqCihVLlMuIHRheHBheWVyIGlkZW50aWZpY2F0aW9uIG51bWJlciBcKFNTTiBvciBJ
+VElOXCk6IG5vdCBhcHBsaWNhYmxlKSBUaiBUKgooRm9yZWlnbiB0YXggaWRlbnRpZnlpbmcgbnVt
+YmVyOiBzZWUgY2VydGlmaWNhdGUgb2YgcmVzaWRlbmNlKSBUaiBUKgooUGFydCBJSUkgQ2VydGlm
+aWNhdGlvbikgVGogVCoKKFNpZ25hdHVyZTogU29waGllIExhdXJlbnQpIFRqIFQqCkVUCmVuZHN0
+cmVhbQplbmRvYmoKNiAwIG9iago8PCAvVGl0bGUgKFNjYW4pIC9Qcm9kdWNlciAoVDAgc2FtcGxl
+IHdyaXRlcikgPj4KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAx
+NSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAw
+MDIxOCAwMDAwMCBuIAowMDAwMDAwMzQ0IDAwMDAwIG4gCjAwMDAwMDEwMzggMDAwMDAgbiAKdHJh
+aWxlcgo8PCAvU2l6ZSA3IC9Sb290IDEgMCBSIC9JbmZvIDYgMCBSID4+CnN0YXJ0eHJlZgoxMTAy
+CiUlRU9GCg==
+
+--===============6949211725356644978==--

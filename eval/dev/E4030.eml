@@ -1,0 +1,54 @@
+Received: from mail.oneill-home.example (mail.oneill-home.example
+ [192.0.2.40]) by mx.ops.example with ESMTPS id 6a090f5b95 for
+ <investors@ops.example>; Thu, 10 Dec 2026 14:50:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=oneill-home.example; dkim=pass header.d=oneill-home.example;
+ dmarc=pass header.from=oneill-home.example
+Message-ID: <E4030.b2a90485a0eb@oneill-home.example>
+Date: Thu, 10 Dec 2026 14:47:19 +0000
+From: Margaret O'Neill <moneill@oneill-home.example>
+To: investors@ops.example
+Subject: New address and tax form
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3330050624529995940=="
+
+--===============3330050624529995940==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+I have moved house. Please change my postal address on file to:
+12 Example Road
+Exampletown
+EX9 9XX
+
+I also attach my tax residence self-certification.
+
+Margaret O'Neill
+
+--===============3330050624529995940==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="Tax residence self-certification.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nID4+CmVuZG9iago0IDAgb2JqCjw8
+IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNTk1IDg0Ml0gL1Jlc291
+cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDUgMCBSID4+CmVuZG9i
+ago1IDAgb2JqCjw8IC9MZW5ndGggMTkwID4+CnN0cmVhbQpCVAovRjEgMTAgVGYKMTQgVEwKNTAg
+NzkwIFRkCihJbmRpdmlkdWFsIFRheCBSZXNpZGVuY2UgU2VsZi1DZXJ0aWZpY2F0aW9uKSBUaiBU
+KgooTmFtZTogTWFyZ2FyZXQgTydOZWlsbCkgVGogVCoKKENvdW50cnkgb2YgdGF4IHJlc2lkZW5j
+ZTogSXJlbGFuZCkgVGogVCoKKFRJTjogcHJvdmlkZWQgc2VwYXJhdGVseSkgVGogVCoKRVQKZW5k
+c3RyZWFtCmVuZG9iago2IDAgb2JqCjw8IC9UaXRsZSAoU2NhbikgL1Byb2R1Y2VyIChUMCBzYW1w
+bGUgd3JpdGVyKSA+PgplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAw
+MDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAw
+MDAwMjE4IDAwMDAwIG4gCjAwMDAwMDAzNDQgMDAwMDAgbiAKMDAwMDAwMDU4NCAwMDAwMCBuIAp0
+cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAwIFIgL0luZm8gNiAwIFIgPj4Kc3RhcnR4cmVmCjY0
+OAolJUVPRgo=
+
+--===============3330050624529995940==--

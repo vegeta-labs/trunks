@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "prompt_version": "classify@v4",
+ "settings": {
+  "max_tokens": 4096,
+  "effort": "low",
+  "betas": [
+   "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default"
+ },
+ "answered_by": "claude-opus-5-5",
+ "raw": "{\"labels\":[{\"class\":\"withdrawal\",\"confidence\":\"high\",\"reason\":\"Adviser states the investor has decided to withdraw from Northwind Robotics before closing and asks for refund of £15,000.\"},{\"class\":\"payment_query\",\"confidence\":\"low\",\"reason\":\"Mentions the investor has already paid £15,000, without a payment confirmation.\"}],\"language\":\"en\"}",
+ "usage": {
+  "inputTokens": 2298,
+  "outputTokens": 126
+ }
+}

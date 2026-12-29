@@ -1,0 +1,21 @@
+Received: from mail.ramanfamily.example (mail.ramanfamily.example
+ [192.0.2.19]) by mx.ops.example with ESMTPS id 208c401cbb for
+ <investors@ops.example>; Thu, 03 Dec 2026 15:30:00 +0000
+Authentication-Results: mx.ops.example; spf=pass
+ smtp.mailfrom=ramanfamily.example; dkim=pass header.d=ramanfamily.example;
+ dmarc=pass header.from=ramanfamily.example
+Message-ID: <E4009.0ea952ee2817@ramanfamily.example>
+Date: Thu, 03 Dec 2026 15:27:19 +0000
+From: Priya Raman <priya@ramanfamily.example>
+To: investors@ops.example
+Subject: My UTR: 1234567890
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi,
+
+Please add this to my investor record for Northwind Robotics.
+
+Thanks,
+Priya Raman

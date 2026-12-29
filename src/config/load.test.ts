@@ -23,7 +23,7 @@ const err = (d: string) => {
 describe('R-CFG-01 configuration checks', () => {
   it('the default configuration loads', () => {
     const c = loadConfig('config/default')
-    expect(c.classes).toHaveLength(18)
+    expect(c.classes).toHaveLength(19)
     expect(c.sha256).toMatch(/^[0-9a-f]{64}$/)
   })
   it('TC-CFG-01 missing required key, duplicate class id, unknown placeholder → file and line', () => {
@@ -135,4 +135,15 @@ it('TC-RED-11 inline image thresholds default conservatively and reject values b
     edit(d, 'deployment.yaml', (s) => s.replace(`${key}: ${cap}`, `${key}: ${cap + 1}`))
     expect(err(d)).toContain(`kyc.inline_image.${key}`)
   }
+})
+
+describe('T0 upgrade (Codex T0 round 1 F6)', () => {
+  it('a cases.yaml from before T0 still loads, and gets tax_self_certification after tax_certificates', () => {
+    const d = copy()
+    edit(d, 'cases.yaml', (s) => s.split('\n').filter((l) => !l.includes('tax_self_certification')).join('\n'))
+    const ids = loadConfig(d).classes.map((c) => c.id)
+    expect(ids[ids.indexOf('tax_certificates') + 1]).toBe('tax_self_certification')
+    expect(loadConfig(d).classes.find((c) => c.id === 'tax_self_certification')).toEqual({ id: 'tax_self_certification', risk_floor: 'medium', queue: 'compliance', fields: ['form_types'] })
+    expect(loadConfig(copy()).classes.filter((c) => c.id === 'tax_self_certification')).toHaveLength(1)
+  })
 })
